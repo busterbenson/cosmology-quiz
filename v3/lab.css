@@ -233,3 +233,4 @@ footer{flex-wrap:wrap}
 
 }
 
+@media(max-width:410px){.bar nav{gap:.22rem}nav button{font-size:.8rem;padding-inline:0}}

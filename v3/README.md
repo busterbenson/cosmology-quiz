@@ -36,3 +36,12 @@ The mappings and example answers are editorial drafts. Testing the mappings agai
 ## Coverage and conditional follow-ups
 
 Run `node v3/tests/coverage.mjs --list` to identify entries that survive every possible conflict under the default cutoff with strict mode enabled. It also tests asking Q120 first and following up with Q108 either always or only after No. A skipped follow-up adds no inferred evidence. Each complete path has equal weight in the reported mean. The experiment leaves the automatic selector unchanged.
+
+## Feature and split audit
+
+Open **Splits** at the start to try the unscored God question and inspect the written V2 routes. Revisit the tab after any answers to rank features and explore the next two prompts. The four wording choices only preview possible follow-ups. They do not inherit Q128's narrower mappings.
+
+- The local split score is the lesser of two shares on the weaker side, by viable count and by viable weight. A six-versus-six split gets 50% among twelve equally weighted entries and 5.66% among 106. This measures exposure to a conflict. The actual amount lost depends on the penalty and strict mode.
+- The two-step comparison maximizes the smallest total weight reduction over the four possible binary answer pairs. It allows a different follow-up after each answer. It evaluates 20,412 trees at the initial 28-question bank size. The automatic selector remains separate.
+- The placement test considers every unused question at every automatic decision point through step ten. The adjustable 25% bar is exploratory. Meeting the bar does not validate wording or philosophical claims. Manual tests and skipped answers can reach other states.
+- The legacy feature index preserves required, opposed, neutral and missing annotations. Unmatched rows stay open. Regenerate with `node v3/tests/index-features.mjs` from the repository root after reviewing any matrix changes. Use `--check` for a read-only check. Run `node v3/tests/splits.mjs` to verify the comparisons, grouping counts and paths.

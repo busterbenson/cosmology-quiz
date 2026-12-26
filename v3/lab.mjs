@@ -1,3 +1,4 @@
+import {measure, featureSplits, plans, auditPaths, routeGroups, writtenOpener} from './splits.mjs';
 import { model } from './engine.mjs';
 
 async function read(path) {
@@ -7,16 +8,16 @@ async function read(path) {
 }
 
 async function boot() {
-  const files = ['data/worldviews.json', 'data/questions.json', 'tests/answers.json', 'cosmology-v3-reference.json'];
+  const files = ['data/worldviews.json', 'data/questions.json', 'tests/answers.json', 'cosmology-v3-reference.json','data/feature-index.json'];
   const data = await Promise.all(files.map(read));
-  mount(document.getElementById('cosmology-lab'), model(...data), data[3]);
+  mount(document.getElementById('cosmology-lab'), model(...data.slice(0,4)), data[3], data[4]);
 }
 
 boot().catch(error => {
   document.querySelector('#app').textContent = 'The lab could not load. Serve the v3 folder over HTTP and try again. ' + error.message;
 });
 
-function mount(root, engine, reference) {
+function mount(root, engine, reference, index) {
   const {cases, views, qs, tree, lookup, base, update, follow, choose, ready, viable, active, rank, evaluate, branches, veto, originals} = engine;
   const links = reference.sources;
   const $ = selector => root.querySelector(selector);
@@ -36,7 +37,7 @@ function mount(root, engine, reference) {
     <span class="score">${v}</span>
     <small>${t}</small></div>`;
   const strategy={balanced:'Balanced',rivals:'Closest rivals',reach:'Broadest reach'};
-  const home=['Explore','Compare','Tests','Profile'];
+  const home=['Explore','Splits','Compare','Tests','Profile'];
   let o={...base},page='Explore',tab='Weights',historyData=[],pos=0,forced=0,preview='Now',pin=-1,target=Math.max(0,startCase),mode='profile',routeIdx=0,bench=[],scan=null,search='',viewFilter='all',testFilter='all',testSearch='',live=null;
   const now=()=>historyData.slice(0,pos);
   const head=(title,desc,right='')=>`<div class="flex intro">
@@ -62,13 +63,13 @@ function mount(root, engine, reference) {
 
   // Local mapping edits and strategy changes invalidate the full test run.
 
-  function resetBench(){bench=cases.map(c=>evaluate(c,o,mode));scan=null}
+  function resetBench(){bench=cases.map(c=>evaluate(c,o,mode));scan=null;audit=null}
 
   function go(v){page=v;render();root.scrollIntoView({block:'start'})}
 
   function render(){
    $('nav').innerHTML=home.map(k=>act('page',k,page===k?'active':'',k)).join('');
-   app.innerHTML=({Explore:explore,Compare:compare,Tests:tests,Profile:profile})[page]();
+   app.innerHTML=({Explore:explore,Splits:splitLab,Compare:compare,Tests:tests,Profile:profile})[page]();
    if(page==='Explore'){paint();fillTable();let t=$('.trail');t.scrollLeft=t.scrollWidth}
    if(page==='Tests')fillTests();
   }
@@ -270,6 +271,99 @@ function mount(root, engine, reference) {
    <p class="sub">V2 asks you to select a named answer. V3 tries to infer a shortlist. These step counts measure different tasks. <a target="_blank" rel="noopener" href="${esc(links.post2)}">Read the V2 interview</a>.</p>`
   }
 
+
+  let threshold=.25, audit=null;
+  const written=writtenOpener(reference);
+  const godChoices=[
+    ['Yes','Do you believe in one God or more than one?'],
+    ['No','Do you think there’s anything sacred about the universe itself?'],
+    ['It depends what you mean by God','Do you think the universe exists inside a larger mind?'],
+    ['I’m not sure','Leave this open. Try a different topic without changing any weights.']
+  ];
+  function wordingTest(){
+    const q=lookup[128];
+    const groups=routeGroups(written.sets);
+    return `<section class="card">
+      <div class="flex"><h2>Do you believe in God?</h2>${chip('Wording test · unscored','purple')}</div>
+      <div class="actions wide">${godChoices.map(([a],i)=>act('wording',a,'',i)).join('')}</div>
+      <div id="follow" class="note wide" aria-live="polite">Select an answer to preview a follow-up. Your interview stays unchanged.</div>
+      <p class="sub">No confirmed mappings for this wording. ${q?`Q128 asks a narrower question about a personal God who knows you. Its draft has ${q.yes.length} Yes, ${q.no.length} No and ${views.length-q.yes.length-q.no.length} unmapped. A deist could answer Yes here and No there.`:''}</p>
+      <details class="wide"><summary>How much could more choices help?</summary>
+        <p class="sub">Regrouping V2’s existing routes gives these best cases for the largest branch. Different wording needs a new test.</p>
+        ${table(['Choices','~Groupings','~Largest branch'],[2,3,4,5].map(n=>{
+          const options=groups.filter(x=>x.groups.length===n);
+          return `<tr><td>${n}</td><td class="num">${options.length}</td><td class="num">${options[0].max}</td></tr>`;
+        }).join(''))}
+      </details>
+    </section>`;
+  }
+
+  function compareRoot(){
+    const {sets,splits,count}=written;
+    const labels=['Spiritual or divine powers','Physical laws','Consciousness or mind','Information','Open or multiple perspectives'];
+    const join=list=>list.map(i=>labels[i]).join(' + ');
+    const best=splits[0];
+    const bar=(v,n)=>`<div class="meter"><i style="width:${100*v/n}%"></i></div>`;
+    const ids=new Set(Object.keys(reference.routes));
+    const oldOnly={w:views.map(v=>Number(ids.has(v.id)))};
+    const root=plans(engine,engine.initial(),o)[0];
+    const split=measure(oldOnly,o,root.t.effects);
+    const counts=root.outcomes.map(s=>views.filter(c=>ids.has(c.id)&&s.w[c.row]>=o.cut).length);
+    return `<section class="card">
+      <h2>Opening comparison</h2>
+      <p class="sub">Same ${count} entries · ${proposals} proposals set aside</p>
+      <div class="grid wide">
+        <div><h3>V2 · ${esc(tree[1].text)}</h3>
+          ${table(['Starting point','~Reachable'],sets.map((set,i)=>`<tr><td><details><summary>${labels[i]}</summary>${esc(tree[1].opts[i].text)}</details></td>
+            <td class="num">${set.size}${bar(set.size,count)}</td></tr>`).join(''))}
+          <small>Routes overlap. ${[...sets[1]].filter(id=>sets[4].has(id)).length} views can start with either physical laws or open inquiry.</small>
+        </div>
+        <div><h3>V3 · ${esc(root.t.text)}</h3>
+          ${table(['Answer','~Lose weight','~Stay viable'],['Yes','No'].map((a,i)=>`<tr><td>${a}</td><td class="num">${i?split.no:split.yes}</td><td class="num">${counts[i]}${bar(counts[i],count)}</td></tr>`).join(''))}
+          <p class="sub">V2 routes you into a section. V3 adjusts weights. ${split.unmapped} of the original entries have no mapped preference here.</p>
+        </div>
+      </div>
+      <section class="note wide"><h3>A two-choice test for the V2 opening</h3>
+        <p>“When you try to explain the universe, do you start with mind or spirit?”</p>
+        <p><b>${best.left}</b> · ${join(best.a)}</p><p><b>${best.right}</b> · ${join(best.b)}</p>
+        <small>The most even grouping of the ${splits.length} ways to divide the five existing choices, minimizing the larger branch. ${best.shared} entries cross sides. This is a routing hypothesis. The wording has no assigned answers or scoring effects.</small>
+        <details class="wide"><summary>All groupings</summary>
+        ${table(['First group','~A','~B','~Both'],splits.map(x=>`<tr><td>${join(x.a)}</td><td class="num">${x.left}</td><td class="num">${x.right}</td><td class="num">${x.shared}</td></tr>`).join(''))}</details>
+      </section></section>`;
+  }
+
+  function splitLab(){
+    const s=follow(now(),o),ranked=plans(engine,s,o);
+    const features=featureSplits(engine,index,s,o);
+    if(!audit)audit=auditPaths(engine,o);
+    const qualified=audit.rows.filter(row=>row.best?.score>=threshold).length;
+    const options=(row,k)=>row.branches[k].slice(0,3).map(({t})=>
+      act('followup','Q'+t.id+' · '+esc(t.text),'link',[row.t.id,k?'N':'Y',t.id].join(','))).join('<br>');
+    const candidates=ranked.map((r,i)=>`<details class="wide" ${i===0?'open':''}>
+      <summary>Q${r.t.id} · ${esc(r.t.text)} · ${pct(r.split.score)}</summary>
+      <p>${r.split.yes} lose weight on Yes · ${r.split.no} on No · ${r.split.unmapped} unmapped or neutral.</p>
+      <small>Weaker side · ${pct(r.split.byCount)} of entries · ${pct(r.split.byWeight)} of viable weight. Minimum weight lost after both steps · ${fmt(r.floor)}.</small>
+      <div class="grid wide">${['Yes','No'].map((a,k)=>`<div><h3>After ${a} · ${viable(r.outcomes[k],o)} viable</h3>${options(r,k)||'No unused questions'}</div>`).join('')}</div>
+      <div class="wide">${act('force','Try Q'+r.t.id,'mini',r.t.id)}</div></details>`).join('');
+    return head('Split analysis',strategyLabel(),act('page','Explore this path','','Explore'))+
+      (pos?'':wordingTest()+'<div class="wide">'+compareRoot()+'</div>')+
+      `<section class="card wide"><h2>Step ${pos+1} · ${viable(s,o)} viable views</h2>
+      <p class="sub">Feature signals from the legacy matrix, ordered by weaker side. Missing rows, blanks and neutral entries stay open. The old rules have no effect on V3 scores.</p>
+      ${table(['Feature','~For','~Against','~Open','~Share'],features.map(f=>`<tr><td>${esc(f.key)}</td>
+      <td class="num">${f.no}</td><td class="num">${f.yes}</td><td class="num">${f.unmapped}</td><td class="num">${pct(f.score)}</td></tr>`).join(''))}</section>
+      <section class="card wide"><h2>Next two questions</h2>
+      <p class="sub">Ranked by the minimum total weight lost across all four answer pairs, using the best follow-up on each branch. Percentages show the weaker side on the first step alone. Select a follow-up to try that path.</p>
+      ${candidates||'No unused questions'}</section>
+      <section class="card wide">
+        <div class="flex"><h2>Where each prompt works best</h2>
+        <label class="label">Trial minimum on each side${sel('threshold',[.1,.15,.2,.25,.3,.4,.5].map(x=>[x,pct(x)]),threshold,'Trial minimum')}</label></div>
+        <p><b>${qualified} of ${qs.length}</b> meet this bar somewhere in ${fmt(audit.nodes)} automatic decision points through step 10.</p>
+        <p class="sub">Both answers must affect that share of viable entries and their weight. The share measures weight exposed to a penalty. Every prompt remains tentative until its meaning and mappings are reviewed. Select a row to replay the strongest placement.</p>
+        ${table(['Prompt','~Step','~Yes / No','~Field','~Share'],audit.rows.filter(r=>r.best).map(({t,best:b})=>`<tr><td>${act('witness','Q'+t.id+' · '+esc(t.topic),'link',t.id)}<small>${b.score>=threshold?'Meets trial bar':'Below bar'} · ${b.picked?'Selected':'Alternative'}</small></td>
+        <td class="num">${b.path.length+1}</td><td class="num">${b.yes} / ${b.no}</td><td class="num">${b.count}</td><td class="num">${pct(b.score)}</td></tr>`).join(''))}
+      </section>`;
+  }
+
   function coverageReport(){
     const rows=views.map(c=>{
       const known=qs.filter(t=>'+-'.includes(t.effects[c.row]));
@@ -456,6 +550,40 @@ function mount(root, engine, reference) {
    switch(a){
     case 'page':go(v);break;
     case 'openers':openers();break;
+    case 'wording':
+      root.querySelectorAll('[data-a="wording"]').forEach(button=>{
+        button.classList.toggle('primary',button===el);
+        button.setAttribute('aria-pressed',String(button===el));
+      });
+      $('#follow').textContent=godChoices[i][1];
+      if(i===2){
+        $('#follow').insertAdjacentHTML('beforeend',`<div class="actions wide">
+          ${['Yes','No','I’m not sure'].map((a,k)=>act('mind',a,'',k)).join('')}
+          </div><p id="intent"></p>`);
+      }
+      break;
+    case 'mind':
+      root.querySelectorAll('[data-a="mind"]').forEach(button=>{
+        button.classList.toggle('primary',button===el);
+        button.setAttribute('aria-pressed',String(button===el));
+      });
+      $('#intent').textContent=[
+        'Do you think that mind makes deliberate choices about what happens in the universe?',
+        'Would you call the universe itself God?',
+        'Leave the larger mind question open. No answer about intention is assumed.'
+      ][i];
+      break;
+    case 'followup':{
+      const [first,answer,second]=v.split(',');
+      const path=[...now(),[+first,answer]];
+      replay(path,path.length);
+      forced=+second;render();break;
+    }
+    case 'witness':{
+      const {path}=audit.rows.find(r=>r.t.id===i).best;
+      replay(path,path.length);
+      forced=i;render();break;
+    }
     case 'opener':
       o={...o,strict:true};
       forced=i;
@@ -507,6 +635,7 @@ function mount(root, engine, reference) {
   root.addEventListener('change',e=>{
    let v=e.target.value;
    switch(e.target.id){
+   case 'threshold':threshold=+v;render();break;
    case 'casepick':target=+v;routeIdx=0;render();break;
    case 'basis':mode=v;resetBench();render();break;
    case 'limit':o.limit=+v;resetBench();render();break;
