@@ -39,7 +39,19 @@ Run `node v3/tests/coverage.mjs --list` to identify entries that survive every p
 
 ## Feature and split audit
 
-Open **Splits** at the start to try the unscored God question and inspect the written V2 routes. Revisit the tab after any answers to rank features and explore the next two prompts. The four wording choices only preview possible follow-ups. They do not inherit Q128's narrower mappings.
+Open **Splits** at the start to compare possible origin claims and inspect the written V2 routes. Revisit the tab after answering to rank features and explore the next two prompts.
+
+### Questions to avoid
+
+“Do you belong to an organization that represents your beliefs?” measures affiliation. Two people can share the same beliefs and give opposite answers. Leave this question out of the interview, ranking and exclusions. Apply the same test to names, religious identity, vocabulary and community membership. A possible follow-up should ask about a concrete belief that distinguishes the remaining views. Allow overlapping matches.
+
+### Vocabulary and origin claims
+
+[data/vocabulary.json](data/vocabulary.json) links exact phrases to roles for each worldview. Empty lists indicate missing evidence. The separate Brahman note is contextual, with sources. It makes no assignment to all Hindus. Words can inspire an option but never score an answer.
+
+The opening experiment previews specific claims without changing the automatic interview. The design and self-unfolding claims use opposite sides of Q108. The mind claim uses No on Q101. The simulation claim tests deliberate creation at the level of the world we experience and limits explicit support to the four simulation entries. The two open responses provide no evidence. Selecting a claim does not imply rejection of the others. These are illustrative proxies, not validated interpretations. Do not credit the same evidence again in a follow-up.
+
+Run `node v3/tests/vocabulary.mjs` to verify the roster, phrase evidence, membership of each result group and soft versus strict previews.
 
 - The local split score is the lesser of two shares on the weaker side, by viable count and by viable weight. A six-versus-six split gets 50% among twelve equally weighted entries and 5.66% among 106. This measures exposure to a conflict. The actual amount lost depends on the penalty and strict mode.
 - The two-step comparison maximizes the smallest total weight reduction over the four possible binary answer pairs. It allows a different follow-up after each answer. It evaluates 20,412 trees at the initial 28-question bank size. The automatic selector remains separate.

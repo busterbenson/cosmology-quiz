@@ -1,3 +1,4 @@
+import {previewClaim} from './vocabulary.mjs';
 import {measure, featureSplits, plans, auditPaths, routeGroups, writtenOpener} from './splits.mjs';
 import { model } from './engine.mjs';
 
@@ -8,16 +9,16 @@ async function read(path) {
 }
 
 async function boot() {
-  const files = ['data/worldviews.json', 'data/questions.json', 'tests/answers.json', 'cosmology-v3-reference.json','data/feature-index.json'];
+  const files = ['data/worldviews.json', 'data/questions.json', 'tests/answers.json', 'cosmology-v3-reference.json','data/feature-index.json','data/vocabulary.json'];
   const data = await Promise.all(files.map(read));
-  mount(document.getElementById('cosmology-lab'), model(...data.slice(0,4)), data[3], data[4]);
+  mount(document.getElementById('cosmology-lab'), model(...data.slice(0,4)), data[3], data[4], data[5]);
 }
 
 boot().catch(error => {
   document.querySelector('#app').textContent = 'The lab could not load. Serve the v3 folder over HTTP and try again. ' + error.message;
 });
 
-function mount(root, engine, reference, index) {
+function mount(root, engine, reference, index, vocab) {
   const {cases, views, qs, tree, lookup, base, update, follow, choose, ready, viable, active, rank, evaluate, branches, veto, originals} = engine;
   const links = reference.sources;
   const $ = selector => root.querySelector(selector);
@@ -38,7 +39,7 @@ function mount(root, engine, reference, index) {
     <small>${t}</small></div>`;
   const strategy={balanced:'Balanced',rivals:'Closest rivals',reach:'Broadest reach'};
   const home=['Explore','Splits','Compare','Tests','Profile'];
-  let o={...base},page='Explore',tab='Weights',historyData=[],pos=0,forced=0,preview='Now',pin=-1,target=Math.max(0,startCase),mode='profile',routeIdx=0,bench=[],scan=null,search='',viewFilter='all',testFilter='all',testSearch='',live=null;
+  let o={...base},page=location.hash==='#splits'?'Splits':'Explore',tab='Weights',historyData=[],pos=0,forced=0,preview='Now',pin=-1,target=Math.max(0,startCase),mode='profile',routeIdx=0,bench=[],scan=null,search='',viewFilter='all',testFilter='all',testSearch='',live=null;
   const now=()=>historyData.slice(0,pos);
   const head=(title,desc,right='')=>`<div class="flex intro">
     <div>
@@ -193,7 +194,7 @@ function mount(root, engine, reference, index) {
    return `<section class="note">
     <div class="flex">
     <h3>Name &amp; origin</h3>${chip(c.naming)}</div>
-   <p>${esc(c.name_review)}</p>
+   <p>${esc(c.name_review)}</p>${recordTerms(c)}
    ${c.aliases.length?'<small>Also listed as '+esc(c.aliases.join(', '))+'</small>':''}
    ${sources.map(item=>`<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label)}</a>`).join(' · ')}
    <div class="flex wide">
@@ -274,28 +275,57 @@ function mount(root, engine, reference, index) {
 
   let threshold=.25, audit=null;
   const written=writtenOpener(reference);
-  const godChoices=[
-    ['Yes','Do you believe in one God or more than one?'],
-    ['No','Do you think there’s anything sacred about the universe itself?'],
-    ['It depends what you mean by God','Do you think the universe exists inside a larger mind?'],
-    ['I’m not sure','Leave this open. Try a different topic without changing any weights.']
-  ];
+  const tagged = views.filter(c=>vocab.by_id[c.id].length);
+  function recordTerms(c){
+    const items=vocab.by_id[c.id],context=vocab.context.filter(x=>x.related.includes(c.id));
+    return `<details class="wide"><summary>Vocabulary · ${items.length} phrases</summary>
+      ${items.map(t=>`<p><b>${esc(t.term)}</b> · ${esc(vocab.roles[t.role])}</p>`).join('')||'No relevant wording identified in this description.'}
+      ${context.map(termNote).join('')}</details>`;
+  }
+  function termNote(x){
+    return `<p><b>${esc(x.term)} · ${esc(x.role)}</b></p><p>${esc(x.note)}</p>
+      ${x.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')}`;
+  }
+  function claimPreview(i){
+    const choice=vocab.choices[i],r=previewClaim(engine,choice,o);
+    const display=(label,list)=>`<details><summary>${label} · ${list.length}</summary>
+      ${list.map(c=>`<p>${act('target',esc(c.name),'link',c.row)} · ${esc(c.family)}</p>`).join('')||'None'}</details>`;
+    const texts=tagged.filter(c=>vocab.by_id[c.id].some(t=>choice.terms.some(a=>a.toLowerCase()===t.term.toLowerCase())));
+    return `<h3>${esc(choice.claim)}</h3>
+      <p>Possible follow-up · ${esc(choice.prompt)}</p>
+      <p class="sub">${choice.proxy?'Q'+choice.proxy+' · '+describe(choice.answer)+' · '+esc(choice.note):'No evidence assumed.'}</p>
+      <div class="wide">${display('Direct support',r.support)}${display('Lower weight',r.dim)}${display('Ruled out',r.excluded)}${display('Still open',r.open)}</div>
+      ${choice.terms.length?display('Descriptions using related terms',texts):''}`;
+  }
   function wordingTest(){
-    const q=lookup[128];
     const groups=routeGroups(written.sets);
+    const rows=vocab.choices.map((c,i)=>{
+      const r=previewClaim(engine,c,o);
+      return `<tr><td>${act('claim',esc(c.label),'link',i)}</td>
+      <td class="num">${r.support.length}</td><td class="num">${r.dim.length}</td>
+      <td class="num">${r.excluded.length}</td><td class="num">${r.open.length}</td>
+      <td class="num">${r.viable}</td></tr>`;
+    }).join('');
     return `<section class="card">
-      <div class="flex"><h2>Do you believe in God?</h2>${chip('Wording test · unscored','purple')}</div>
-      <div class="actions wide">${godChoices.map(([a],i)=>act('wording',a,'',i)).join('')}</div>
-      <div id="follow" class="note wide" aria-live="polite">Select an answer to preview a follow-up. Your interview stays unchanged.</div>
-      <p class="sub">No confirmed mappings for this wording. ${q?`Q128 asks a narrower question about a personal God who knows you. Its draft has ${q.yes.length} Yes, ${q.no.length} No and ${views.length-q.yes.length-q.no.length} unmapped. A deist could answer Yes here and No there.`:''}</p>
+      <div class="flex"><h2>Try an opening question</h2>${chip('Draft · separate from interview','purple')}</div>
+      <h3 class="wide">${esc(vocab.question)}</h3>
+      <div class="actions wide">${vocab.choices.map((c,i)=>act('claim',esc(c.claim),'',i)).join('')}</div>
+      <div id="follow" class="note wide" aria-live="polite">Pick a claim to preview its follow-up and proposed effects. The interview stays unchanged.</div>
+      <div class="flex wide"><h3>Opening effects</h3>${act('setup',o.strict?'Deal-breakers on':'Deal-breakers off','mini')}</div>
+      <p class="sub">Each estimate starts with all ${views.length} entries. The short labels below refer to the full claims above. No label or affiliation changes a score. Matches keep full weight and add support. Soft conflicts retain ${pct(o.retain)}. Viability includes everyone at or above ${pct(o.cut)}.</p>
+      ${table(['Answer','~Support','~Lower','~Out','~Open','~Viable'],rows)}
+      <details class="wide"><summary>Where the words come from</summary>
+        <p>We identified relevant language in ${tagged.length} of ${views.length} descriptions. ${views.length-tagged.length} are untagged. Counts reflect wording in the drafts and cannot establish what practitioners call themselves.</p>
+        ${vocab.context.map(termNote).join('')}
+        ${table(['Worldview','Terms in the description'],views.map(c=>`<tr><td>${act('target',esc(c.name),'link',c.row)}</td><td>${recordTerms(c)}</td></tr>`).join(''))}
+      </details>
       <details class="wide"><summary>How much could more choices help?</summary>
-        <p class="sub">Regrouping V2’s existing routes gives these best cases for the largest branch. Different wording needs a new test.</p>
+        <p class="sub">These are the smallest possible largest branches when regrouping V2’s written routes. New wording needs a separate test.</p>
         ${table(['Choices','~Groupings','~Largest branch'],[2,3,4,5].map(n=>{
           const options=groups.filter(x=>x.groups.length===n);
           return `<tr><td>${n}</td><td class="num">${options.length}</td><td class="num">${options[0].max}</td></tr>`;
         }).join(''))}
-      </details>
-    </section>`;
+      </details></section>`;
   }
 
   function compareRoot(){
@@ -550,29 +580,16 @@ function mount(root, engine, reference, index) {
    switch(a){
     case 'page':go(v);break;
     case 'openers':openers();break;
-    case 'wording':
-      root.querySelectorAll('[data-a="wording"]').forEach(button=>{
-        button.classList.toggle('primary',button===el);
-        button.setAttribute('aria-pressed',String(button===el));
+    case 'claim':{
+      root.querySelectorAll('[data-a="'+a+'"]').forEach(button=>{
+        const selected=button.dataset.v===v;
+        if(!button.classList.contains('link'))button.classList.toggle('primary',selected);
+        button.setAttribute('aria-pressed',String(selected));
       });
-      $('#follow').textContent=godChoices[i][1];
-      if(i===2){
-        $('#follow').insertAdjacentHTML('beforeend',`<div class="actions wide">
-          ${['Yes','No','I’m not sure'].map((a,k)=>act('mind',a,'',k)).join('')}
-          </div><p id="intent"></p>`);
-      }
+      $('#follow').innerHTML=claimPreview(i);
+      if(el.closest('table'))$('#follow').scrollIntoView({block:'nearest'});
       break;
-    case 'mind':
-      root.querySelectorAll('[data-a="mind"]').forEach(button=>{
-        button.classList.toggle('primary',button===el);
-        button.setAttribute('aria-pressed',String(button===el));
-      });
-      $('#intent').textContent=[
-        'Do you think that mind makes deliberate choices about what happens in the universe?',
-        'Would you call the universe itself God?',
-        'Leave the larger mind question open. No answer about intention is assumed.'
-      ][i];
-      break;
+    }
     case 'followup':{
       const [first,answer,second]=v.split(',');
       const path=[...now(),[+first,answer]];

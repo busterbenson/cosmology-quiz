@@ -1,0 +1,943 @@
+{
+  "basis": "Exact phrases from data/worldviews.json descriptions, reviewed in context. Draft editorial readings only. No practitioner preference or scoring effect is implied. An empty array means no relevant term was identified.",
+  "roles": {
+    "reality": "Reality or the universe",
+    "origin": "Origin or source",
+    "creator": "Maker",
+    "sustainer": "Sustaining presence",
+    "sacred": "Divinity or other beings",
+    "analogy": "Metaphor or comparison",
+    "qualification": "Limit on the origin claim",
+    "framework": "Cosmic order or process"
+  },
+  "choices": [
+    {
+      "label": "God or a Creator",
+      "terms": [
+        "God",
+        "Creator",
+        "Demiurge"
+      ],
+      "claim": "God or a creator made our universe on purpose.",
+      "prompt": "Do you think it still needs a creator to keep it going?",
+      "proxy": 108,
+      "answer": "Y",
+      "note": "Tests intentional creation, including nonreligious makers."
+    },
+    {
+      "label": "Source, nature or the universe itself",
+      "terms": [
+        "source",
+        "Nature",
+        "self-generating"
+      ],
+      "claim": "The universe unfolded on its own, without anyone planning it.",
+      "prompt": "Do you think that source is conscious?",
+      "proxy": 108,
+      "answer": "N",
+      "note": "Only the absence of deliberate creation is tested. A source can also be personal."
+    },
+    {
+      "label": "A larger mind or consciousness",
+      "terms": [
+        "cosmic consciousness",
+        "greater mind",
+        "awareness"
+      ],
+      "claim": "The universe couldn’t exist without a mind.",
+      "prompt": "Does that mind make deliberate choices about what happens?",
+      "proxy": 101,
+      "answer": "N",
+      "note": "Tests dependence on mind. It leaves the number of minds and their intentions open."
+    },
+    {
+      "label": "A simulator or programmer",
+      "terms": [
+        "simulators",
+        "programmer",
+        "advanced civilization",
+        "god-like entity"
+      ],
+      "claim": "Someone built our world as a simulation.",
+      "prompt": "Could the world outside the simulation follow entirely different rules?",
+      "proxy": 108,
+      "answer": "Y",
+      "support": [
+        "view_599d7279bc",
+        "view_01963379d5",
+        "view_f2c94d51f0",
+        "view_cf4ac9fe90"
+      ],
+      "note": "Only the simulation entries receive explicit support. Conflicts test deliberate creation of this world. If the answer refers to another level of reality, leave it open."
+    },
+    {
+      "label": "I don’t assume a beginning",
+      "terms": [
+        "uncreated and endless"
+      ],
+      "claim": "I don’t assume the universe had a beginning.",
+      "prompt": "Do you think the universe has always existed, or do you leave that open?"
+    },
+    {
+      "label": "Something else or not sure",
+      "terms": [],
+      "claim": "Something else, or I’m not sure.",
+      "prompt": "Leave this open and try a different topic."
+    }
+  ],
+  "by_id": {
+    "view_d62373f871": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_576178c210": [],
+    "view_fa858c75c7": [
+      {
+        "role": "reality",
+        "term": "ultimate reality"
+      }
+    ],
+    "view_ae7edd1933": [
+      {
+        "role": "reality",
+        "term": "ultimate reality"
+      }
+    ],
+    "view_0ca081fc89": [],
+    "view_5dca953259": [],
+    "view_42b2a030fb": [],
+    "view_548db8ac56": [],
+    "view_39d84ef3cd": [],
+    "view_143e07ef78": [
+      {
+        "role": "sacred",
+        "term": "spirits"
+      }
+    ],
+    "view_1d26d70b43": [
+      {
+        "role": "sacred",
+        "term": "natural entities"
+      }
+    ],
+    "view_186cdb37f7": [
+      {
+        "role": "reality",
+        "term": "universe"
+      }
+    ],
+    "view_97233789c0": [
+      {
+        "role": "reality",
+        "term": "mind"
+      }
+    ],
+    "view_a4e8ddb838": [
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "reality",
+        "term": "emptiness and aware presence"
+      },
+      {
+        "role": "origin",
+        "term": "ground of all things"
+      },
+      {
+        "role": "origin",
+        "term": "consciousness"
+      }
+    ],
+    "view_e0bb0ad5be": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "cosmic consciousness"
+      },
+      {
+        "role": "reality",
+        "term": "greater mind"
+      },
+      {
+        "role": "analogy",
+        "term": "dreamer"
+      }
+    ],
+    "view_7f1fd73c8a": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_c26097c258": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_b28bda1e73": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "creator",
+        "term": "God"
+      },
+      {
+        "role": "creator",
+        "term": "Creator"
+      }
+    ],
+    "view_15ebba2dda": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "creator",
+        "term": "creator"
+      }
+    ],
+    "view_b22fedf7d0": [
+      {
+        "role": "sacred",
+        "term": "God"
+      },
+      {
+        "role": "origin",
+        "term": "source of natural law"
+      },
+      {
+        "role": "origin",
+        "term": "ground of mathematics"
+      }
+    ],
+    "view_a4ac6eb045": [
+      {
+        "role": "sacred",
+        "term": "God"
+      }
+    ],
+    "view_187cf64af9": [],
+    "view_e46e4a8d73": [],
+    "view_c661ecba66": [
+      {
+        "role": "sacred",
+        "term": "God"
+      },
+      {
+        "role": "creator",
+        "term": "Demiurge"
+      }
+    ],
+    "view_5cde3a7be7": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_4bf82e1a60": [
+      {
+        "role": "reality",
+        "term": "consensus reality"
+      }
+    ],
+    "view_0e15403050": [
+      {
+        "role": "sacred",
+        "term": "spirits"
+      }
+    ],
+    "view_160c830b96": [
+      {
+        "role": "sacred",
+        "term": "other-than-human persons"
+      }
+    ],
+    "view_7884ea1073": [
+      {
+        "role": "sacred",
+        "term": "other-than-human persons"
+      }
+    ],
+    "view_c2e1f50995": [
+      {
+        "role": "sacred",
+        "term": "ancestors"
+      }
+    ],
+    "view_32f036c5e7": [
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "origin",
+        "term": "information"
+      }
+    ],
+    "view_8cfee54d05": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "qualification",
+        "term": "doesn't require an external programmer"
+      }
+    ],
+    "view_450274f0f3": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_e1e244fdd8": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_d88c23add9": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "creator",
+        "term": "God"
+      },
+      {
+        "role": "sustainer",
+        "term": "God"
+      }
+    ],
+    "view_436c7d329e": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "sustainer",
+        "term": "God"
+      },
+      {
+        "role": "origin",
+        "term": "God"
+      }
+    ],
+    "view_d2d436b051": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "cosmos"
+      },
+      {
+        "role": "sacred",
+        "term": "God"
+      },
+      {
+        "role": "reality",
+        "term": "divine reality"
+      }
+    ],
+    "view_b1f8ae5ed8": [
+      {
+        "role": "reality",
+        "term": "unseen spiritual realms"
+      }
+    ],
+    "view_0b02699727": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_dcebf03875": [
+      {
+        "role": "reality",
+        "term": "cosmos"
+      },
+      {
+        "role": "qualification",
+        "term": "uncreated and endless"
+      }
+    ],
+    "view_ec868f0c80": [
+      {
+        "role": "sacred",
+        "term": "gods"
+      }
+    ],
+    "view_c92a372076": [
+      {
+        "role": "reality",
+        "term": "universe"
+      }
+    ],
+    "view_f98426cab9": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_3df03a2dbe": [
+      {
+        "role": "reality",
+        "term": "universe"
+      }
+    ],
+    "view_a00bdddb3b": [
+      {
+        "role": "reality",
+        "term": "universe"
+      }
+    ],
+    "view_6c6b9e2cb1": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "temporal multiverse"
+      }
+    ],
+    "view_c23f4bc72c": [
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "origin",
+        "term": "consciousness"
+      }
+    ],
+    "view_79eba3a02f": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_fc3d403570": [
+      {
+        "role": "reality",
+        "term": "cosmos"
+      }
+    ],
+    "view_09f4fb98ff": [],
+    "view_2be4569323": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_adfac47883": [],
+    "view_dcbac60557": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "ultimate reality"
+      },
+      {
+        "role": "reality",
+        "term": "physical world"
+      }
+    ],
+    "view_412014dc41": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "physical world"
+      },
+      {
+        "role": "reality",
+        "term": "awareness"
+      }
+    ],
+    "view_12aefa8ab4": [
+      {
+        "role": "reality",
+        "term": "cosmos"
+      }
+    ],
+    "view_355510b16d": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "sacred",
+        "term": "God"
+      }
+    ],
+    "view_cb257a41b5": [
+      {
+        "role": "reality",
+        "term": "cosmos"
+      },
+      {
+        "role": "reality",
+        "term": "divine reality"
+      },
+      {
+        "role": "origin",
+        "term": "source"
+      },
+      {
+        "role": "origin",
+        "term": "divine reality"
+      }
+    ],
+    "view_64c2a6174b": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "sacred",
+        "term": "God"
+      },
+      {
+        "role": "reality",
+        "term": "divine reality"
+      }
+    ],
+    "view_d1fe38d203": [
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "reality",
+        "term": "God"
+      },
+      {
+        "role": "reality",
+        "term": "Nature"
+      },
+      {
+        "role": "reality",
+        "term": "divine substance"
+      }
+    ],
+    "view_34d044f1db": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_d80070332c": [
+      {
+        "role": "reality",
+        "term": "single unified reality"
+      },
+      {
+        "role": "reality",
+        "term": "divine substance"
+      }
+    ],
+    "view_3ddc1a78b4": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "living whole"
+      },
+      {
+        "role": "analogy",
+        "term": "cosmic organism"
+      }
+    ],
+    "view_4947866d0c": [
+      {
+        "role": "reality",
+        "term": "cosmos"
+      },
+      {
+        "role": "reality",
+        "term": "divine presence"
+      }
+    ],
+    "view_6343117ae0": [
+      {
+        "role": "sacred",
+        "term": "gods"
+      },
+      {
+        "role": "sacred",
+        "term": "deities"
+      }
+    ],
+    "view_e9fa319353": [
+      {
+        "role": "sacred",
+        "term": "gods"
+      }
+    ],
+    "view_da18c08275": [
+      {
+        "role": "sacred",
+        "term": "deities"
+      }
+    ],
+    "view_1e67503e51": [
+      {
+        "role": "sacred",
+        "term": "Gods"
+      }
+    ],
+    "view_03b8587bfe": [
+      {
+        "role": "reality",
+        "term": "fundamental physical particles and forces"
+      }
+    ],
+    "view_33a18f0ed7": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_4f702d4fa9": [],
+    "view_6972a18ed5": [
+      {
+        "role": "reality",
+        "term": "physical world"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_599d7279bc": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "reality",
+        "term": "computer simulation"
+      },
+      {
+        "role": "creator",
+        "term": "advanced civilization"
+      }
+    ],
+    "view_01963379d5": [
+      {
+        "role": "reality",
+        "term": "simulation"
+      },
+      {
+        "role": "creator",
+        "term": "god-like entity"
+      },
+      {
+        "role": "creator",
+        "term": "programmer"
+      },
+      {
+        "role": "analogy",
+        "term": "god"
+      }
+    ],
+    "view_f2c94d51f0": [
+      {
+        "role": "reality",
+        "term": "Reality"
+      },
+      {
+        "role": "reality",
+        "term": "nested simulations"
+      },
+      {
+        "role": "creator",
+        "term": "simulators"
+      }
+    ],
+    "view_cf4ac9fe90": [
+      {
+        "role": "reality",
+        "term": "Reality"
+      },
+      {
+        "role": "origin",
+        "term": "consciousness"
+      },
+      {
+        "role": "reality",
+        "term": "simulation"
+      },
+      {
+        "role": "analogy",
+        "term": "shared dream"
+      },
+      {
+        "role": "creator",
+        "term": "other beings"
+      }
+    ],
+    "view_d6c3b1ef5b": [
+      {
+        "role": "reality",
+        "term": "universe"
+      }
+    ],
+    "view_67ebd8d028": [],
+    "view_ad459614b9": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "cosmos"
+      }
+    ],
+    "view_f4c00f6b1c": [],
+    "view_2f53702b70": [
+      {
+        "role": "reality",
+        "term": "physical world"
+      },
+      {
+        "role": "analogy",
+        "term": "Tao"
+      }
+    ],
+    "view_10b88d213e": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "creator",
+        "term": "God"
+      }
+    ],
+    "view_913aa0bb28": [
+      {
+        "role": "sacred",
+        "term": "God"
+      }
+    ],
+    "view_9f498e0506": [
+      {
+        "role": "sacred",
+        "term": "God"
+      }
+    ],
+    "view_40fd6da7b9": [
+      {
+        "role": "creator",
+        "term": "God"
+      },
+      {
+        "role": "sustainer",
+        "term": "God"
+      }
+    ],
+    "view_731bc3b23d": [
+      {
+        "role": "reality",
+        "term": "reality"
+      },
+      {
+        "role": "sacred",
+        "term": "ancestors"
+      }
+    ],
+    "view_e9003ab2c7": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_f69972c214": [
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_981b63126a": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "sustainer",
+        "term": "vital force"
+      }
+    ],
+    "view_751c6ce9f3": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "Reality"
+      },
+      {
+        "role": "origin",
+        "term": "Wu"
+      },
+      {
+        "role": "qualification",
+        "term": "without requiring a creator"
+      },
+      {
+        "role": "qualification",
+        "term": "Dao doesn't create the world"
+      },
+      {
+        "role": "framework",
+        "term": "Dao"
+      },
+      {
+        "role": "reality",
+        "term": "self-generating"
+      }
+    ],
+    "view_0241ca3326": [
+      {
+        "role": "reality",
+        "term": "cosmos"
+      },
+      {
+        "role": "reality",
+        "term": "reality"
+      }
+    ],
+    "view_52bfc8aae7": [
+      {
+        "role": "framework",
+        "term": "Dao"
+      }
+    ],
+    "view_0e85f47e4d": [],
+    "view_665c794682": [],
+    "view_102148f562": [],
+    "view_b058a05f80": [],
+    "view_276fda7085": [
+      {
+        "role": "creator",
+        "term": "God"
+      }
+    ],
+    "view_dfa682a807": [
+      {
+        "role": "reality",
+        "term": "universe"
+      },
+      {
+        "role": "reality",
+        "term": "cosmos"
+      },
+      {
+        "role": "creator",
+        "term": "God"
+      }
+    ],
+    "view_7b01d9825b": [],
+    "ai-divinity": [
+      {
+        "role": "sacred",
+        "term": "God"
+      },
+      {
+        "role": "sacred",
+        "term": "AI"
+      }
+    ],
+    "ai-resonance": [],
+    "ai-practice": [],
+    "mind-copy": [],
+    "acceleration": [],
+    "theism": [
+      {
+        "role": "sustainer",
+        "term": "God"
+      },
+      {
+        "role": "origin",
+        "term": "God"
+      }
+    ],
+    "ai-mind": [],
+    "humanism": []
+  },
+  "context": [
+    {
+      "term": "Brahman",
+      "role": "Ultimate reality",
+      "related": [
+        "view_dcbac60557"
+      ],
+      "note": "A term for ultimate reality in Vedānta. Schools differ on its relationship to the self, the world and a personal God. Brahmā is a creator deity. No single interpretation is assumed for all Hindus.",
+      "sources": [
+        {
+          "label": "Stanford Encyclopedia of Philosophy · Śaṅkara",
+          "url": "https://plato.stanford.edu/entries/shankara/"
+        },
+        {
+          "label": "Stanford Encyclopedia of Philosophy · God and Other Ultimates",
+          "url": "https://plato.stanford.edu/entries/god-ultimates/"
+        },
+        {
+          "label": "Hindu American Foundation · Who Hindus Worship",
+          "url": "https://www.hinduamerican.org/wp-content/uploads/2019/12/WhoHindusWorship.pdf"
+        }
+      ]
+    }
+  ],
+  "question": "Which comes closest to how you think about the origin of our universe?"
+}
