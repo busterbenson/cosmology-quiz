@@ -876,8 +876,8 @@
       "one-god": {
         "yes": 5,
         "no": 0.5,
-        "unsure": 0.8,
-        "why": "A single initiator is strongly suggested. Its uniqueness as a god remains less certain.",
+        "unsure": 1,
+        "why": "A single initiator is strongly suggested. Its uniqueness as a god remains less certain. Allow uncertainty about the number of gods because the profile commits only to an initiator.",
         "basis": "inference"
       },
       "experience": {
@@ -1737,8 +1737,8 @@
       "one-god": {
         "yes": 5,
         "no": 0.5,
-        "unsure": 0.8,
-        "why": "The draft consistently attributes the whole created order to one God without an explicit rejection of other gods.",
+        "unsure": 1,
+        "why": "The draft consistently attributes the whole created order to one God without an explicit rejection of other gods. Seeing divine attributes in creation leaves room for uncertainty about the number of gods.",
         "basis": "inference"
       },
       "experience": {
@@ -2258,8 +2258,8 @@
       "rain": {
         "yes": 5,
         "no": 0.5,
-        "unsure": 0.8,
-        "why": "Manifestation is explicitly central. Weather is an extrapolation, so rejecting a rain effect is only weak counterevidence.",
+        "unsure": 1,
+        "why": "Manifestation is explicitly central. Weather is an extrapolation, so rejecting a rain effect is only weak counterevidence. A person can practice manifestation and remain unsure about its effect on weather.",
         "basis": "inference"
       },
       "simulation": {
@@ -3031,8 +3031,8 @@
       "experience": {
         "yes": 5,
         "no": 0.5,
-        "unsure": 0.8,
-        "why": "Direct experience is the primary source, though the stated contrast is with reasoning.",
+        "unsure": 1,
+        "why": "Direct experience is the primary source, though the stated contrast is with reasoning. The profile leaves room for doubt when a teaching contradicts an experience.",
         "basis": "inference"
       },
       "purpose": {
@@ -3581,8 +3581,8 @@
       "simulation": {
         "yes": 5,
         "no": 0.2,
-        "unsure": 0.8,
-        "why": "Simulation is the central hypothesis. The description presents it as a suspicion.",
+        "unsure": 1,
+        "why": "Simulation is the central hypothesis. The description presents it as a suspicion. Suspicion is compatible with uncertainty. Uncertainty alone gives no evidence of nesting.",
         "basis": "inference"
       }
     }
@@ -3993,8 +3993,8 @@
       "purpose": {
         "yes": 5,
         "no": 0.5,
-        "unsure": 0.8,
-        "why": "A planned direction is explicit for evolution, with some uncertainty about the whole cosmos.",
+        "unsure": 1,
+        "why": "A planned direction is explicit for evolution, with some uncertainty about the whole cosmos. A person can accept a goal for evolution and remain unsure about a goal for the universe.",
         "basis": "inference"
       },
       "rain": {

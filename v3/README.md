@@ -25,16 +25,16 @@ Search for “Tegmark” to inspect this proposal. [The Mathematical Universe](h
 
 ## Uncertainty and skipping
 
-“I’m not sure” uses an explicit multiplier stored for each view and feature. The initial editorial rule assigns 0.5 for a defining commitment in either direction (10), 0.8 for strong support (5), and 1 otherwise. The engine reads each value independently. Use 2 for direct support for withholding judgment and 1.25 for indirect support. Mystical Agnosticism and Epistemological Agnosticism receive 2 on physical foundations and 1.25 on exactly one God. Their general doubt about ultimate reality is less specific to the number of gods. These are provisional interpretations. Missing evidence always stays neutral.
+“I’m not sure” uses an explicit multiplier stored for each view and feature. The initial editorial rule assigns 0.5 for a defining commitment in either direction (10), 0.8 for strong support (5), and 1 otherwise. The engine reads each value independently. Six exceptions keep Unsure at 1 despite a 5 on Yes. Modern Deism and Divine Qualities in Creation leave the exact count of gods unresolved. Mystical Pantheism, Purposeful Direction and Consciousness-Focused address related claims without resolving the specific question. Nested Realities explicitly describes a suspicion. Each exception is documented in the corresponding judgment. Use 2 for direct support for withholding judgment and 1.25 for indirect support. Mystical Agnosticism and Epistemological Agnosticism receive 2 on physical foundations and 1.25 on exactly one God. Their general doubt about ultimate reality is less specific to the number of gods. These are provisional interpretations. Missing evidence always stays neutral.
 
 | Feature | ×0.5 | ×0.8 | ×1 | ×1.25 | ×2 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Physical foundations | 15 | 3 | 87 | 0 | 2 |
-| Exactly one God | 6 | 15 | 84 | 2 | 0 |
-| Experience over teaching | 1 | 5 | 101 | 0 | 0 |
-| Cosmic purpose | 1 | 3 | 103 | 0 | 0 |
-| Influencing rain | 0 | 1 | 106 | 0 | 0 |
-| Simulated world | 3 | 1 | 103 | 0 | 0 |
+| Exactly one God | 6 | 13 | 86 | 2 | 0 |
+| Experience over teaching | 1 | 4 | 102 | 0 | 0 |
+| Cosmic purpose | 1 | 2 | 104 | 0 | 0 |
+| Influencing rain | 0 | 0 | 107 | 0 | 0 |
+| Simulated world | 3 | 0 | 104 | 0 | 0 |
 
 Skip advances without changing scores. Revisit it through the answer history. Ranking still compares Yes and No. Six Unsure answers leave 104 viable and give two views a score of 2.5. The two boosts can reflect the same underlying uncertainty, so treat that lead cautiously.
 

@@ -135,6 +135,15 @@ check([]);
 assert.equal(paths,4096);
 const uncertain=m.tally(questions.map(q=>[q.id,'unsure']));
 assert.equal(uncertain.viable,size-3);
+assert.equal(uncertain.rows.filter(r=>r.score===1).length,65);
+for (const [name,key] of [
+  ['Modern Deism','one-god'], ['Divine Qualities in Creation','one-god'],
+  ['Mystical Pantheism','experience'], ['Purposeful Direction','purpose'],
+  ['Consciousness-Focused','rain'], ['Nested Realities','simulation']
+]) {
+  const c=by(name,key);
+  assert.deepEqual([c.yes,c.unsure],[5,1]);
+}
 assert.equal(uncertain.rows.filter(r=>r.score===2.5).length,2);
 assert.deepEqual(m.tally(questions.map(q=>[q.id,'skip'])).rows,m.tally().rows);
 assert.equal(by('Classical theism','one-god').unsure,0.5);
