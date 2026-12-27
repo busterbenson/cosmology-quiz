@@ -82,3 +82,22 @@ code{display:block;overflow-wrap:anywhere;padding:20px 0}select{max-width:100%}
  .belief label{padding:16px 14px 3px;gap:10px}.belief details{padding-left:44px}
  header{margin-bottom:22px}#quiz nav button{padding:12px;font-size:15px}
 }
+.explorer canvas{width:min(100%,620px);border:1px solid #ffffff21}
+.atlas img,.explorer canvas{cursor:crosshair}
+.compare{padding:24px 0;margin:20px 0;border-top:1px solid var(--line);scroll-margin:12px}
+.compare h2{font-size:34px;margin:0 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair>div{min-width:0}
+.pair label{border:0;padding:0;background:transparent;font-size:14px;color:#ccc4e7}
+.pair select{background:#15162b;color:var(--ink);padding:6px;border-radius:10px;font-size:16px}
+.pair .voice{font:21px/1.3 Georgia;color:var(--gold);margin:14px 0}
+.pair>div+div .voice{color:#99eee4}
+.reading{background:#080d2066;border:1px solid #ffffff18;border-radius:16px;padding:16px 20px;margin:12px 0}
+.reading p{margin:6px 0 12px}.reading small{text-transform:uppercase;color:#d0c4ed}
+.weightpair{display:flex;flex-wrap:wrap;gap:5px 18px;font:14px/1.4 system-ui;color:var(--gold);margin:8px 0 19px}
+.weightpair span+span{color:#99eee4}
+.neighbors p{font-size:15px;margin:15px 0 6px}
+.neighbors button{display:inline-block;font-size:14px;font-weight:500;margin:3px 4px 3px 0;padding:9px 12px;border-radius:24px}
+.neighbors button:hover,.neighbors button[aria-pressed=true]{background:#99eee416;border-color:#99eee4;color:#99eee4}
+.method{font-size:15px;margin:20px 0}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:2px}.pair .voice{font-size:19px;margin:8px 0}.compare h2{font-size:30px}.reading{padding:14px}}

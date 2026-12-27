@@ -1,0 +1,137 @@
+import {stars,labels,links} from './stars.mjs';
+import {voices} from './voices.mjs';
+
+const width=1200,left=65,top=182,size=1070;
+const coords=stars.map(({xy:[x,y]})=>[left+size*x,top+size*y]);
+const byID=new Map(stars.map((s,i)=>[s.id,i]));
+const gold='#ffd78d',ice='#99eee4',white='#fcf6ed';
+const angle=2*Math.PI;
+const fmt=(s)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const titles=[[.14,.11,'ENERGY'],[.48,.021,'INQUIRY'],[.90,.163,'WORLDS'],[.16,.513,'KINSHIP'],
+ [.78,.663,'MIND'],[.225,.574,'CREATION'],[.725,.81,'MACHINES'],[.14,.99,'HIDDEN HISTORY']];
+export const imageCard='<div class="atlas"><canvas aria-label="Map of 107 worldviews with your matches numbered"></canvas>'+
+ '<a id="image" hidden download="my-constellation.png">Download constellation PNG</a></div>';
+export function compare(i,j){
+ const a=stars[i].signals,b=stars[j].signals;
+ const terms=labels.map((label,k)=>({label,a:a[k]??1,b:b[k]??1})).filter(t=>!t.label.text.endsWith('— Both.'));
+ const shared=terms.filter(t=>t.a>1&&t.b>1).sort((x,y)=>Math.min(y.a,y.b)-Math.min(x.a,x.b))[0];
+ const contrast=terms.filter(t=>Math.max(t.a,t.b)>1&&Math.min(t.a,t.b)<=1).sort((x,y)=>Math.abs(Math.log(y.a/y.b))-Math.abs(Math.log(x.a/x.b)))[0];
+ return {shared,contrast};
+}
+function draw(canvas,ids,favorite,exploring){
+ const height=exploring?1330:1390+ids.length*78;
+ canvas.width=width;canvas.height=height;
+ const c=canvas.getContext('2d');
+ const text=(t,x,y,font,color=white,max=1080,align='center')=>{
+  c.fillStyle=color;c.font=font;c.textAlign=align;c.fillText(t,x,y,max);
+ };
+ const dot=(x,y,r,color)=>{
+  c.beginPath();c.arc(x,y,r,0,angle);c.fillStyle=color;c.fill();
+ };
+ const haze=(x,y,r,color)=>{
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'transparent');dot(x,y,r,g);
+ };
+ const spark=(x,y,r,color)=>{
+  c.fillStyle=color;c.beginPath();c.moveTo(x,y-r);
+  for(const [a,b] of [[.75,0],[0,1],[-.75,0],[0,-1]])c.quadraticCurveTo(x,y,x+a*r,y+b*r);
+  c.fill();dot(x,y,r*.19,color);
+ };
+ c.fillStyle='#0b1125';c.fillRect(0,0,width,height);
+ haze(880,740,720,'#483479');haze(250,510,520,'#154659');haze(290,1100,450,'#512c48');
+ let seed=777;
+ const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(let k=0;k<1900;k++)dot(rand()*width,rand()*height,.45+rand()*1.3,'#d5ebff40');
+ text('C O N S T E L L A T I O N S      /      1 0 7    W O R L D V I E W S',600,57,'22px monospace',gold);
+ text(exploring?'The sky of ideas':favorite?stars[ids[0]].name:'My corner of the universe',600,137,'60px Georgia');
+ for(const [x,y,t] of titles)text(t,left+x*size,top+y*size,'22px monospace','#c7c6e4');
+ const set=new Set(ids);
+ for(const [a,b] of links){
+  const both=set.has(a)&&set.has(b);
+  c.beginPath();c.moveTo(...coords[a]);c.lineTo(...coords[b]);
+  c.strokeStyle=both?'#ffe9b5':'#bfd9fa40';c.lineWidth=both?4:1.8;c.stroke();
+ }
+ for(const [i,[x,y]] of coords.entries()){
+  if(set.has(i))continue;
+  dot(x,y,7,'#dde6fc');haze(x,y,22,'#a4dfff38');
+ }
+ ids.forEach((i,j)=>{
+  const [x,y]=coords[i],chosen=favorite&&j===0,color=chosen?gold:ice;
+  haze(x,y,68,chosen?'#ffc65890':'#78e4dc68');
+  dot(x,y,22,color);dot(x,y,19,'#101830');
+  text(String(j+1),x,y+11,'bold 30px sans-serif',color,42);
+  if(chosen){c.beginPath();c.arc(x,y,26,0,angle);c.strokeStyle=gold;c.lineWidth=2;c.stroke();}
+ });
+ if(exploring)return;
+ text('Nearby stars often favor similar answers.',600,1310,'34px Georgia',white);
+ text('Lines connect neighbors with shared support.',600,1350,'29px Georgia','#c8c5de');
+ ids.forEach((i,j)=>{
+  const y=1426+78*j,color=j===0&&favorite?gold:ice;
+  text(String(j+1).padStart(2,'0'),104,y,'30px monospace',color);
+  text(stars[i].name,164,y,'41px Georgia',color,820,'left');
+  if(j===0&&favorite)text('MY PICK',1050,y,'25px monospace',color);
+ });
+}
+function panel(parent,ids,exploring){
+ const panel=parent.querySelector('.compare');
+ if(!panel)return;
+ const order=stars.map((_,i)=>i).sort((i,j)=>stars[i].name.localeCompare(stars[j].name));
+ const option=i=>'<option value="'+i+'">'+fmt(stars[i].name)+(i===34?' · Islamic philosophy':i===83?' · Theistic evolution':'')+'</option>';
+ panel.innerHTML='<h2>What connects these ideas?</h2><p>Nearby stars tend to favor similar answers. Lines mark pairs with a shared answer. Tap a star to compare it with the first idea.</p>'+
+ '<div class="pair">'+['First idea','Compare with'].map((t,k)=>'<div><label for="star'+k+'">'+t+'</label><select id="star'+k+'">'+order.map(option).join('')+'</select><p class="voice"></p></div>').join('')+'</div>'+
+ '<div class="reading" aria-live="polite"></div><div class="neighbors"></div>'+
+ '<details class="method"><summary>How to read the sky</summary><p>Every person gets the same map. Numbers identify the ideas in the key. '+(exploring?'Gold marks the first idea and mint marks the second.':'Gold marks your pick and mint marks other matches.')+' Left, right, up and down have no fixed meaning. Distant stars can still share beliefs.</p><p>We compare how 107 possible answers affect each worldview (70%), which questions matter to it (20%) and broad themes (10%). A two-dimensional projection keeps many close neighbors together. A line requires both similar profiles and at least one answer that supports both. Missing lines can mean sparse evidence.</p></details>';
+ const [first,second]=panel.querySelectorAll('select');
+ const fields=panel.querySelectorAll('.voice');
+ const refresh=()=>{
+  const i=+first.value,j=+second.value;
+  const {shared,contrast}=compare(i,j);
+  fields[0].textContent=voices[stars[i].id];fields[1].textContent=voices[stars[j].id];
+  const block=(title,t)=>'<small>'+fmt(title)+'</small><p>'+fmt(t)+'</p>';
+  const stronger=contrast&&contrast.a>contrast.b?i:j;
+  const detail=(name,t)=>block(name,t.label.text)+'<div class="weightpair"><span>'+fmt(stars[i].name)+' &nbsp; '+t.a+'×</span><span>'+fmt(stars[j].name)+' &nbsp; '+t.b+'×</span></div>';
+  panel.querySelector('.reading').innerHTML=i===j?'<p>Pick a different star to compare two ideas.</p>':
+   (shared?detail('Both favor this answer · '+shared.label.topic,shared):'<p>The quiz hasn’t identified an answer that supports both. That leaves their relationship open.</p>')+
+   (contrast?detail('Favors '+stars[stronger].name+' · '+contrast.label.topic,contrast):'<p>So far, the quiz has no answer that supports just one of these two views.</p>');
+  if(i!==j&&(shared||contrast))panel.querySelector('.reading').insertAdjacentHTML('beforeend','<p class="hint">Each number shows how one answer changes a match in isolation. Above 1 boosts it, below 1 lowers it. These weights describe the quiz’s rules.</p>');
+  const near=stars[i].near;
+  const chips=(title,group)=>group.length?'<p>'+title+'</p>'+group.map(k=>'<button class="secondary" data-index="'+k+'" aria-pressed="'+(j===k)+'">'+fmt(stars[k].name)+'</button>').join(''):'';
+  const choices=panel.querySelector('.neighbors');
+  choices.innerHTML=chips('Compare another match',ids.filter(k=>k!==i))+chips('Related ideas across the sky',near.filter(k=>!ids.includes(k)))+
+    (near.length?'':'<p>Too little overlap to suggest a reliable neighbor for this idea.</p>');
+  for(const b of choices.querySelectorAll('button'))b.onclick=()=>{second.value=b.dataset.index;refresh();panel.scrollIntoView({block:'nearest'});};
+  if(exploring)draw(parent.querySelector('canvas'),[...new Set([i,j])],true,true);
+ };
+ first.value=ids[0]??byID.get('view_dcbac60557');
+ second.value=ids[1]??(exploring?byID.get('view_c23f4bc72c'):stars[+first.value].near[0]??order.find(k=>k!==+first.value));
+ first.onchange=second.onchange=refresh;
+ refresh();
+ return i=>{
+  if(i===+first.value)return;
+  second.value=i;refresh();panel.scrollIntoView({block:'start'});
+ };
+}
+export const comparison='<section class="compare"></section>';
+export function sky(parent,views,favorite,exploring=false){
+ const canvas=parent.querySelector('canvas');
+ if(!canvas?.getContext)return;
+ const all=views.map(v=>byID.get(v.id)),ids=all.slice(0,5);
+ const pick=panel(parent,all,exploring);
+ const hit=e=>{
+  const rect=e.currentTarget.getBoundingClientRect(),scale=width/rect.width;
+  const x=(e.clientX-rect.left)*scale,y=(e.clientY-rect.top)*scale;
+  let best=48,index;
+  coords.forEach(([a,b],i)=>{const d=Math.hypot(a-x,b-y);if(d<best){index=i;best=d;}});
+  if(index!==undefined)pick?.(index);
+ };
+ if(exploring){canvas.onclick=hit;return;}
+ draw(canvas,ids,favorite,false);
+ const link=parent.querySelector('#image');
+ canvas.toBlob(blob=>{
+  if(!blob||!link.isConnected||!canvas.isConnected)return;
+  link.href=URL.createObjectURL(blob);link.hidden=false;
+  const img=new Image();
+  img.alt=canvas.getAttribute('aria-label');img.className='map';img.onclick=hit;
+  img.onload=()=>canvas.replaceWith(img);img.src=link.href;
+ },'image/png');
+}

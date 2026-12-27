@@ -121,3 +121,4 @@ async function start(){
   }
 }
 start().catch(()=>{root.textContent='The quiz could not load. Please refresh to try again.';});
+window.addEventListener?.('hashchange',()=>location.reload());
