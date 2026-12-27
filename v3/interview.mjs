@@ -13,7 +13,7 @@ export const limit=10;
 function combine(values){
   return round(Math.min(1,...values)*Math.max(1,...values));
 }
-export function interview(base,{expanded=true}={}){
+export function interview(base,{expanded=true,trials=null}={}){
   const data=includeCandidates(base,base.candidates);
   const m=model(data), views=data.worldviews;
   const {features,questions}=base.interview;
@@ -67,11 +67,12 @@ export function interview(base,{expanded=true}={}){
   }
   for(const q of questions){
     if(q.expanded&&!expanded)continue;
+    if(q.trial&&trials&&!trials.includes(q.id))continue;
     const used=[...new Set(q.options.flatMap(o=>Object.keys(o.effects)))];
     for(const o of q.options)for(const [k,a] of Object.entries(o.effects)){
       if(!cols.has(k)||!['yes','no','unsure'].includes(a)||(q.multi&&a!=='yes'))throw Error('Invalid effect '+k);
     }
-    register({...q,keys:[...used,...q.blocks],main:true},selected=>{
+    register({...q,keys:[...used,...q.blocks],main:!q.binary},selected=>{
       return views.map((_,i)=>{
         if(selected[0]==='unsure'){
           const direct=used.map(k=>cols.get(k)[i].unsure).filter(x=>x!==1);
@@ -128,7 +129,10 @@ export function interview(base,{expanded=true}={}){
     for(const r of rows)r.score=round(r.score);
     return {rows,seen,used};
   }
-  function rank(path=[],policy='adaptive',wording='auto',guard=true){
+  // Count independent prompts that can move each profile, once per prompt.
+  const chances=views.map((_,i)=>[...pool.values()].filter(q=>
+    [...q.forms.standard.branches.values()].some(b=>b.weights[i]!==1)).length);
+  function rank(path=[],policy='adaptive',wording='auto',guard=true,seed=1){
     const mode=wording==='auto'?profile(path).mode:wording;
     if(![...modes,'legacy'].includes(mode))throw Error('Unknown wording');
     const {rows,used}=tally(path);
@@ -139,7 +143,9 @@ export function interview(base,{expanded=true}={}){
     const pairs=leaders.length*(leaders.length-1)/2;
     const best=Math.max(...leaders.map(i=>rows[i].score));
     const first=leaders.filter(i=>rows[i].score===best);
-    const protect=guard&&mode!=='legacy'&&policy==='adaptive'&&path.length>=6&&first.length>1&&first.length<=8;
+    const adaptive=policy==='adaptive'||policy==='opportunity';
+    const explore=policy==='opportunity'&&path.length===5;
+    const protect=guard&&mode!=='legacy'&&adaptive&&path.length>=6&&first.length>1&&first.length<=8;
     function assess(q){
       const outcomes=[];
       for(const {code,weights} of q.branches.values()){
@@ -169,11 +175,26 @@ export function interview(base,{expanded=true}={}){
       const separation=mean('pairs'),exitRate=mean('exits')/Math.max(1,live.length);
       const weight=.6*fresh.length/Math.max(1,live.length);
       const merit=weight*freshRate+(1-weight)*(.8*separation+.2*exitRate);
-      const strategy=policy==='adaptive'?(path.length<6?'fresh':'balanced'):policy;
+      const strategy=adaptive?(path.length<6?'fresh':'balanced'):policy;
       const tieRate=mean('breaksTie');
+      // One opportunity turn. Reward rare, strong positive evidence for viable,
+      // untouched profiles. No extra weight ever enters the compatibility tally.
+      let bonus=0;
+      if(explore){
+        for(const i of fresh){
+          const peak=Math.max(...[...q.branches.values()].filter(b=>!['unsure','skip'].includes(b.code)).map(b=>b.weights[i]));
+          if(peak>=2)bonus+=Math.log10(peak)/(chances[i]**2);
+        }
+        // Stable per interview and topic. Spread limited slots across topics.
+        let h=seed|0;
+        for(const c of q.id)h=Math.imul(h^c.charCodeAt(0),16777619);
+        h=Math.imul(h^(h>>>16),0x45d9f3b);
+        const draw=((h^(h>>>16))>>>0)/4294967296;
+        bonus=.35*Math.sqrt(bonus)*draw**3;
+      }
       const score=protect ? .65*tieRate+.35*merit :
         strategy==='fresh'?freshRate:strategy==='leaders'?separation:merit;
-      return {q,score,merit,newly:mean('newly'),separation,exits:mean('exits'),outcomes,protect,tieRate};
+      return {q,score:score+bonus,bonus,merit,newly:mean('newly'),separation,exits:mean('exits'),outcomes,protect,tieRate};
     }
     const result=[];
     for(const original of pool.values()){
@@ -188,10 +209,10 @@ export function interview(base,{expanded=true}={}){
     }
     return result.sort((a,b)=>b.score-a.score||b.merit-a.merit||a.q.id.localeCompare(b.q.id));
   }
-  function next(path=[],policy='adaptive',wording='auto',guard=true){
+  function next(path=[],policy='adaptive',wording='auto',guard=true,seed=1){
     if(path.length>=limit)return null;
-    const ranked=rank(path,policy,wording,guard);
+    const ranked=rank(path,policy,wording,guard,seed);
     return ranked.find(r=>r.merit>0)??null;
   }
-  return {pool,views,tally,rank,next,answer,profile,record};
+  return {pool,views,tally,rank,next,answer,profile,record,chances};
 }

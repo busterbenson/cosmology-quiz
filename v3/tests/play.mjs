@@ -73,3 +73,12 @@ assert.match(nodes.signal.textContent,/exploratory/);
 nodes.reset.onclick();
 assert.match(nodes.signal.textContent,/0 answered/);
 console.log('Confidence, Unsure and history rollback passed');
+nodes.policy.value='opportunity';nodes.policy.onchange();
+for(let i=0;i<5;i++){check('skip');submit();}
+assert.match(nodes.routing.innerHTML,/Opportunity bonus/);
+const order=nodes.routing.innerHTML;
+nodes.policy.onchange();
+assert.equal(nodes.routing.innerHTML,order);
+check('skip');submit();
+assert.match(nodes.counts.textContent,/107 untouched/);
+console.log('Opportunity controls passed');

@@ -4,7 +4,7 @@ import {interview,limit} from '../interview.mjs';
 import {modes} from '../phrasing.mjs';
 const data=Object.fromEntries(['features','worldviews','questions','scores','choices','candidates','interview'].map(k=>
  [k,JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))]));
-const old=interview(data,{expanded:false}),app=interview(data);
+const old=interview(data,{expanded:false,trials:[]}),app=interview(data,{trials:[]});
 const {views,pool}=app, added=['visitors','secrets'];
 const prior=['ask-ancient-contact','ask-concealment'];
 assert.equal(pool.size,26);

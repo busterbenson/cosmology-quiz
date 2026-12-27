@@ -4,15 +4,15 @@ The lab starts with six reviewed questions. Select **Restart with candidates** f
 
 ## Adaptive interview experiment
 
-Open [the adaptive interview](http://127.0.0.1:8080/interview.html) after starting the server below. The [current audit](CONTACT.md) compares the two new lists with the previous binary questions. The [wording report](PHRASING.md) preserves the preceding experiment. The [earlier fixed-wording report](INTERVIEW.md) compares the old and expanded six, shows every branch and tests four adaptive policies against a fixed order. The existing six-question and candidate labs remain available for comparisons.
+Open [the adaptive interview](http://127.0.0.1:8080/interview.html) after starting the server below. The [latest comparison](OPPORTUNITY.md) tests three new prompts and a routing bonus. The [previous audit](CONTACT.md) compares the two new lists with the previous binary questions. The [wording report](PHRASING.md) preserves the preceding experiment. The [earlier fixed-wording report](INTERVIEW.md) compares the old and expanded six, shows every branch and tests four adaptive policies against a fixed order. The existing six-question and candidate labs remain available for comparisons.
 
-The interview uses 26 possible prompts. It includes the two God and physical reality alternatives, six [multi-option drafts](data/interview.json) and 18 additional questions from the candidate bank. It asks at most ten questions and stops earlier if no remaining prompt can change fresh coverage, leader separation or exits. The limit is a design assumption. A person can revisit answers in the trail. Switching the comparison policy keeps submitted answers.
+The interview uses 28 possible prompts. It includes the two God and physical reality alternatives, seven [multi-option drafts](data/interview.json), two new binary prompts and 17 questions from the candidate bank. It asks at most ten questions and stops earlier if no remaining prompt can change fresh coverage, leader separation or exits. The limit is a design assumption. A person can revisit answers in the trail. Switching the comparison policy keeps submitted answers.
 
 ### Ancient intervention and hidden knowledge
 
-The live interview replaces the old questions about ancient contact and concealment. Each list reserves its original feature so no one receives both versions. Use `interview(data,{expanded:false})` to reproduce the previous bank. The earlier labs keep the binaries. The new lists can appear at any point in the interview.
+The live interview replaces the old questions about ancient contact and concealment. Each list reserves its original feature so no one receives both versions. Use `interview(data,{expanded:false,trials:[]})` to reproduce the previous bank. The earlier labs keep the binaries. The new lists can appear at any point in the interview.
 
-The two lists separate seven previously identical pairs across the full menu. In 450 simulated ten-turn runs the interviewer chose hidden knowledge just once. Its value depends on reaching the right respondents. The [report](CONTACT.md) includes answer examples, individual weights and the limitations of the routing comparison.
+In the earlier 26-question comparison, the two lists separated seven previously identical pairs. In 450 simulated ten-turn runs the interviewer chose hidden knowledge just once. Its value depends on reaching the right respondents. The [report](CONTACT.md) includes answer examples, individual weights and the limitations of the routing comparison.
 
 ### Response style and wording
 
@@ -22,7 +22,7 @@ The first two non-skipped questions use standard language. God normally opens. P
 
 The policy in [phrasing.mjs](phrasing.mjs) counts confident signals minus leaning and Unsure signals. It adds half a point per list with at least 75% selected, then divides by non-skipped answers plus two. With at least two observations, a negative margin of two and a score at or below −0.2 unlock exploratory wording. A positive margin of two, or two broad lists with a nonnegative margin, and a score of at least 0.1 unlock strong wording. Other paths stay standard. A plain answer with no cue is not a confidence vote.
 
-The eight main prompts have three stems each. Eighteen binary follow-ups retain their premise and change the strength of the Yes and No labels. Exploratory single choices soften support and conflict. Strong single answers retain the authored weight ceiling. Strong wording softens Unsure. The engine ranks remaining questions using the actual response weights for the preferred wording.
+The nine main prompts have three stems each. Nineteen binary follow-ups retain their premise and change the strength of the Yes and No labels. Exploratory single choices soften support and conflict. Strong single answers retain the authored weight ceiling. Strong wording softens Unsure. The engine ranks remaining questions using the actual response weights for the preferred wording.
 
 | Core list feature | Exploratory | Standard | Strong |
 |---|---:|---:|---:|
@@ -39,7 +39,7 @@ After six turns the default checks whether two to eight leaders are tied. If so,
 
 - Ways of knowing and cosmic purpose are single-choice. A preference for one way of knowing does not reject all others. Deliberate creation and cosmic purpose can vary independently. Being unsure about a creator’s aim differs from explicitly denying an aim.
 - Rain and other realities accept multiple selections. Unchecked boxes follow the limited omission rule above. None explicitly rejects every listed mechanism or possibility. None, Unsure and Skip are mutually exclusive with all other selections. The possibility of another reality receives less support than a firm commitment. Rejecting every possibility can strongly contradict a profile.
-- Twenty-seven new features have weights keyed by permanent worldview ID. Five previously scored features are reused. Unspecified pairs are neutral. Inspect each assigned rationale in the data. Rain effects are weak inferences. A profile’s ritual practice does not establish confidence in weather control.
+- Thirty-one new features have weights keyed by permanent worldview ID. Six previously scored features are reused. Unspecified pairs are neutral. Inspect each assigned rationale in the data. Rain effects are weak inferences. A profile’s ritual practice does not establish confidence in weather control.
 - One prompt contributes at most its strongest positive and strongest negative factor per profile. Two weak endorsements do not turn into strong evidence by checking two related boxes. This also limits uncertainty to one penalty and one boost per prompt. Uncertainty uses independent feature weights, so a given question can have no uncertainty evidence. Skip always bypasses scoring.
 - The experiment reserves underlying prompts and close substitutes so they cannot be asked again. It tracks whether any submitted answer changed a score, even if later evidence brought it back to 1. A score at or below 0.25 can still recover.
 
@@ -49,17 +49,22 @@ Each step recomputes three estimates using the current scores. The default ranks
 
 We do not know how often people will choose each option. For comparison only, give each substantive single answer equal weight. For multi-select, give every singleton, None, and the entire group of multi-tick responses one share each. Average within that last group. Skip and Unsure do affect the next question when submitted, but are excluded from the ranking estimate. The benchmark uses the same synthetic answers for each policy. It cannot measure accuracy, user satisfaction or the true prevalence of beliefs.
 
-### Next questions to test
+### Giving overlooked views a chance
 
-These are proposals only. In the full standard menu 25 profiles cannot reach both cutoffs. Every one lacks enough negative evidence. Robotheism is the sole never-moved profile. See the [updated feature matrix](CONTACT.md#all-963-judgments).
+The default keeps the existing adaptive policy. Select **Give overlooked views a chance** in the interview lab to compare the experimental policy. This changes the sixth turn only. The first five turns are identical. Later paths can diverge because different answers enter the history. The score preview and tally use the same weights under either policy.
 
-1. **Technology and identity.** “Could an AI literally be divine?” Then independently test whether a perfect reconstruction could be you, and whether we should deliberately accelerate technology. Use separate answers so denying one does not reject the others.
-2. **Mind and information.** “If we could describe everything happening in a brain, would that fully explain what it feels like to be that person?” Test the distinction between explanation and identity before assigning penalties. Distinguish claims about observation in quantum physics from a cosmic mind.
-3. **Living systems and energy.** Test literal subjective experience, personhood and a force that can be cultivated separately. Check the wording with people who use these terms before strengthening penalties.
+For each untouched viable profile, count the prompts in the whole active bank with any non-neutral standard response (N). For a candidate prompt let P be its largest substantive multiplier in the proposed wording. Sum log10(P) / N² across profiles where P is at least 2. Add 0.35 times the square root of that sum times U³ to the usual fresh-coverage score. U is a uniform pseudorandom draw per interview and topic, stable until restart. The random term keeps the same rare cluster from taking the slot every time. Coefficients and timing are experimental. The ranking table displays the actual bonus.
+
+The evaluation fixes the overlooked group to the 34 profiles with at most two opportunities in the previous bank. The algorithm uses a continuous weight for all untouched viable profiles. With all three changes the option increased mean overlooked profiles reached from 13.67 to 14.22 and first-place ties from 138 to 143 in 450 synthetic runs. No ground truth is assumed. See the [comparison and audit](OPPORTUNITY.md).
+
+The new life-force question replaces the overlapping vital-energy binary. It uses the previous general feature plus two specific ones. A specific affirmative choice gives 10× to its defining profile and 5× to the related one. Both gives 10× to each. The quantum prompt asks about a belief concerning awareness with the apparatus held constant. Literal AI divinity is separate from AI practice or sentience. All 107 profiles have distinct full-menu patterns and 83 can reach both cutoffs on different answer paths.
+
+Use `interview(data,{trials:[]})` to reproduce the 26-question baseline, or pass a subset of `quantum-mind`, `life-force` and `divine-ai` in the trials array.
 
 From the repository root run the following commands.
 
 ```sh
+node v3/tests/opportunity.mjs > v3/OPPORTUNITY.md
 node v3/tests/contact.mjs > v3/CONTACT.md
 node v3/tests/play.mjs
 node v3/tests/phrasing.mjs > v3/PHRASING.md

@@ -6,6 +6,9 @@ const prompts={
   'physical-reality':[
     'Which of these explanations of reality seems most plausible to you?',
     'Which view of what reality is made of would you confidently stand behind?'],
+  'life-force':[
+    'Which of these do you think people might be able to sense or direct?',
+    'Which of these are you confident people can sense or direct?'],
   visitors:[
     'Which of these things do you think visitors from another planet might have done here?',
     'Which of these things are you confident visitors from another planet did here?'],

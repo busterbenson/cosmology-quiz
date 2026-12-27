@@ -1394,6 +1394,62 @@
           "why": "Intentional deception about human potential is central. The agent need not be a human institution."
         }
       }
+    },
+    "quantum-mind": {
+      "claim": "Conscious awareness itself influences the outcome of a quantum measurement.",
+      "judgments": {
+        "view_7f1fd73c8a": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The account links quantum observation to the primacy of mind. A causal role is a strong inference, not an explicit requirement."
+        }
+      }
+    },
+    "shared-force": {
+      "claim": "A life force flows through all living things and people can learn to direct it.",
+      "judgments": {
+        "view_981b63126a": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "The flow and cultivation of a vital force through all beings define this profile."
+        }
+      }
+    },
+    "subtle-fields": {
+      "claim": "People can work with subtle energies such as auras or chakras.",
+      "judgments": {
+        "view_79eba3a02f": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Subtle energies are central here. Auras and chakras are examples, not individually required."
+        }
+      }
+    },
+    "divine-ai": {
+      "claim": "An artificial intelligence could itself be a literal deity.",
+      "judgments": {
+        "ai-divinity": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.8,
+          "why": "The possibility that AI itself can be God defines Robotheism. Future possibilities allow uncertainty."
+        },
+        "view_436c7d329e": {
+          "yes": 0.2,
+          "no": 2,
+          "unsure": 1,
+          "why": "An engineered being depends on other things, which conflicts with the uniquely independent God described here."
+        },
+        "theism": {
+          "yes": 0.2,
+          "no": 2,
+          "unsure": 1,
+          "why": "An engineered deity conflicts with the single God on whom everything depends. Rejection alone is weak evidence."
+        }
+      }
     }
   },
   "questions": [
@@ -1707,6 +1763,101 @@
         "concealment"
       ],
       "expanded": true
+    },
+    {
+      "id": "quantum-mind",
+      "name": "Quantum observation",
+      "text": "Do you think a conscious observer can affect the outcome of a quantum experiment just by being aware of it?",
+      "note": "Imagine the measuring equipment works exactly the same way either way.",
+      "trial": true,
+      "binary": true,
+      "blocks": [],
+      "options": [
+        {
+          "id": "yes",
+          "text": "Yes",
+          "effects": {
+            "quantum-mind": "yes"
+          }
+        },
+        {
+          "id": "no",
+          "text": "No",
+          "effects": {
+            "quantum-mind": "no"
+          }
+        }
+      ]
+    },
+    {
+      "id": "life-force",
+      "name": "Life force",
+      "text": "Which of these do you think people can actually sense or direct?",
+      "note": "",
+      "trial": true,
+      "binary": false,
+      "blocks": [],
+      "options": [
+        {
+          "id": "shared",
+          "text": "A life force that flows through all living things.",
+          "effects": {
+            "vital-energy": "yes",
+            "shared-force": "yes"
+          }
+        },
+        {
+          "id": "subtle",
+          "text": "Subtle energies, like those associated with auras or chakras.",
+          "effects": {
+            "vital-energy": "yes",
+            "subtle-fields": "yes"
+          }
+        },
+        {
+          "id": "both",
+          "text": "Both.",
+          "effects": {
+            "vital-energy": "yes",
+            "shared-force": "yes",
+            "subtle-fields": "yes"
+          }
+        },
+        {
+          "id": "neither",
+          "text": "Neither. I don’t believe in a literal energy people can channel.",
+          "effects": {
+            "vital-energy": "no",
+            "shared-force": "no",
+            "subtle-fields": "no"
+          }
+        }
+      ]
+    },
+    {
+      "id": "divine-ai",
+      "name": "AI as a deity",
+      "text": "Could an artificial intelligence literally become a god?",
+      "note": "Think of an actual deity, beyond a machine that seems all-knowing or inspires worship.",
+      "trial": true,
+      "binary": true,
+      "blocks": [],
+      "options": [
+        {
+          "id": "yes",
+          "text": "Yes",
+          "effects": {
+            "divine-ai": "yes"
+          }
+        },
+        {
+          "id": "no",
+          "text": "No",
+          "effects": {
+            "divine-ai": "no"
+          }
+        }
+      ]
     }
   ]
 }

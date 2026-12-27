@@ -4,7 +4,7 @@ import {interview,limit} from '../interview.mjs';
 import {modes} from '../phrasing.mjs';
 const data=Object.fromEntries(['features','worldviews','questions','scores','choices','candidates','interview'].map(k=>
  [k,JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))]));
-const {pool,views,tally,profile,next,record,rank}=interview(data,{expanded:false});
+const {pool,views,tally,profile,next,record,rank}=interview(data,{expanded:false,trials:[]});
 const all=[...pool.values()],six=all.filter(q=>q.main);
 const pathFor=cue=>[['god-belief','one',cue,'standard'],['physical-reality','matter',cue,'standard']];
 const soft=pathFor('leaning'),hard=pathFor('confident');

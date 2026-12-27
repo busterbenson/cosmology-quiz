@@ -11,14 +11,16 @@ async function start(){
     return [k,await r.json()];
   })));
   const app=interview(data);
-  let history=[];
+  const newSeed=()=>Math.floor(Math.random()*4294967296);
+  let history=[],seed=newSeed();
   function draw(){
     const policy=$('policy').value, now=app.tally(history);
-    const ranked=app.rank(history,policy,$('wording').value);
+    const ranked=app.rank(history,policy,$('wording').value,true,seed);
     const active=history.length<limit?ranked.find(r=>r.merit>0):null;
     const q=active?.q;
     const style=app.profile(history);
     $('signal').textContent=(q?'Wording · '+q.mode:'Interview summary')+'  ·  '+style.answered+' answered  ·  '+style.unsure+' unsure  ·  '+style.leaning+' leaning  ·  '+style.confident+' confident'+(style.multi?'  ·  '+style.selected+' of '+style.offered+' possibilities selected':'');
+    if(active?.bonus)$('signal').textContent+=' · Giving overlooked views a chance';
     if(active?.protect)$('signal').textContent+=' · Prioritizing a split between tied leaders';
     const touched=now.rows.filter(r=>r.changes).length;
     $('counts').textContent=now.rows.filter(r=>r.score>.25).length+' viable · '+(107-touched)+' untouched · Current scores';
@@ -26,8 +28,8 @@ async function start(){
       const x=app.pool.get(id).forms[mode];
       return '<button data-back="'+i+'">'+(i+1)+'. '+esc(x.name)+' · '+esc(x.branches.get(code).label)+' · '+mode+(cue?' · '+cue:'')+'</button>';
     }).join('');
-    $('routing').innerHTML=table(['Question','Wording','Newly moved','Leading pairs','Breaks tie','Exits','Rank score'],ranked.map(r=>
-      [r.q.name,r.q.mode,r.newly.toFixed(1),(r.separation*100).toFixed(1)+'%',r.protect?(100*r.tieRate).toFixed(1)+'%':'—',r.exits.toFixed(1),r.score.toFixed(4)]));
+    $('routing').innerHTML=table(['Question','Wording','Newly moved','Leading pairs','Breaks tie','Exits','Opportunity bonus','Rank score'],ranked.map(r=>
+      [r.q.name,r.q.mode,r.newly.toFixed(1),(r.separation*100).toFixed(1)+'%',r.protect?(100*r.tieRate).toFixed(1)+'%':'—',r.exits.toFixed(1),r.bonus.toFixed(4),r.score.toFixed(4)]));
     function scores(after=now){
       const rows=now.rows.map((r,i)=>[app.views[i].name,r.score,after.rows[i].score,r.changes]);
       rows.sort((a,b)=>b[2]-a[2]||b[1]-a[1]||a[0].localeCompare(b[0]));
@@ -71,7 +73,7 @@ async function start(){
   }
   $('policy').onchange=draw;
   $('wording').onchange=draw;
-  $('reset').onclick=()=>{history=[];draw();};
+  $('reset').onclick=()=>{history=[];seed=newSeed();draw();};
   $('history').onclick=e=>{
     const i=e.target.closest('button')?.dataset.back;
     if(i!==undefined){history=history.slice(0,Number(i));draw();}
