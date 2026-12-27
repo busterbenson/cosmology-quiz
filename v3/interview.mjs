@@ -1,3 +1,4 @@
+import {responseProfile,phrasing,modes,soften,checklist} from './phrasing.mjs';
 import {model, isViable, cutoff, factors, unsureFactors} from './engine.mjs';
 import {includeCandidates} from './candidates.mjs';
 
@@ -31,18 +32,34 @@ export function interview(base){
     const ids=q.options.map(o=>o.id);
     if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>(special.includes(id)&&(q.multi||id!=='none'))||id.includes('+')))throw Error('Invalid option');
     const branches=new Map();
+    const variants=Object.fromEntries(modes.map(mode=>[mode,new Map()]));
     const add=keys=>{
       const weights=keys[0]==='skip'?views.map(()=>1):compute(keys);
       const code=keys.join('+');
       const label=(q.multi&&code==='none'?'None of these':null)||keys.map(k=>q.options.find(o=>o.id===k)?.text??names[k]).join(' + ');
       branches.set(code,{code,label,weights});
+      for(const mode of modes){
+        const wording=phrasing(q,mode);
+        const labels=keys.map(key=>wording.options.find(o=>o.id===key)?.text??names[key]);
+        let adjusted=weights;
+        if(code==='unsure'){
+          if(mode==='strong')adjusted=weights.map(soften);
+        }else if(code!=='skip'&&!(q.multi&&code==='none')){
+          if(q.multi){
+            adjusted=views.map((_,i)=>combine(q.options.flatMap(o=>
+              Object.keys(o.effects).map(k=>checklist(cols.get(k)[i].yes,mode,keys.includes(o.id))))));
+          }else if(mode==='exploratory')adjusted=weights.map(soften);
+        }
+        variants[mode].set(code,{code,label:q.multi&&code==='none'?wording.none:labels.join(' + '),weights:adjusted});
+      }
     };
     if(q.multi){
       for(let mask=1;mask<2**ids.length;mask++)add(ids.filter((_,j)=>mask&(1<<j)));
       add(['none']);
     }else for(const id of ids)add([id]);
     add(['unsure']);add(['skip']);
-    pool.set(q.id,{...q,branches});
+    const forms=Object.fromEntries(modes.map(mode=>[mode,{...q,...phrasing(q,mode),mode,branches:variants[mode]}]));
+    pool.set(q.id,{...q,branches,forms});
   }
   for(const q of data.choices){
     register({...q,options:q.options.filter(o=>!['unsure','skip'].includes(o.id)),keys:q.features,main:true},
@@ -82,10 +99,22 @@ export function interview(base){
         selection.some(k=>!q.branches.has(k)||k.includes('+')))throw Error('Invalid selection');
     return selection.length===1?selection[0]:q.options.filter(o=>selection.includes(o.id)).map(o=>o.id).join('+');
   }
+  const profile=path=>responseProfile(path,pool);
+  // Legacy paths with no stored mode reproduce the original experiment.
+  // New submissions preserve the exact form shown, even after changing policy.
+  function record(path,q,code,cue=null){
+    const step=[q.id,code,code==='skip'||code==='unsure'?null:cue,q.mode];
+    if(!modes.includes(q.mode))throw Error('Missing wording');
+    const result=[...path,step];
+    tally(result);
+    return result;
+  }
   function tally(path=[]){
     const used=new Set(),seen=new Set(),rows=views.map(v=>({id:v.id,score:1,changes:0}));
-    for(const [id,code] of path){
-      const q=pool.get(id),branch=q?.branches.get(code);
+    for(const [id,code,cue,mode] of path){
+      if(cue!=null&&!['leaning','confident'].includes(cue))throw Error('Invalid confidence');
+      const original=pool.get(id);
+      const q=mode===undefined?original:original?.forms[mode],branch=q?.branches.get(code);
       if(!branch||seen.has(id)||q.keys.some(k=>used.has(k)))throw Error('Invalid or repeated answer');
       seen.add(id);
       q.keys.forEach(k=>used.add(k));
@@ -98,16 +127,19 @@ export function interview(base){
     for(const r of rows)r.score=round(r.score);
     return {rows,seen,used};
   }
-  function rank(path=[],policy='adaptive'){
+  function rank(path=[],policy='adaptive',wording='auto',guard=true){
+    const mode=wording==='auto'?profile(path).mode:wording;
+    if(![...modes,'legacy'].includes(mode))throw Error('Unknown wording');
     const {rows,used}=tally(path);
     const live=rows.map((r,i)=>i).filter(i=>isViable(rows[i].score));
     const fresh=live.filter(i=>!rows[i].changes);
     const threshold=live.map(i=>rows[i].score).sort((a,b)=>b-a)[7]??0;
     const leaders=live.filter(i=>rows[i].score>=threshold);
     const pairs=leaders.length*(leaders.length-1)/2;
-    const result=[];
-    for(const q of pool.values()){
-      if(q.keys.some(k=>used.has(k)))continue;
+    const best=Math.max(...leaders.map(i=>rows[i].score));
+    const first=leaders.filter(i=>rows[i].score===best);
+    const protect=guard&&mode!=='legacy'&&policy==='adaptive'&&path.length>=6&&first.length>1&&first.length<=8;
+    function assess(q){
       const outcomes=[];
       for(const {code,weights} of q.branches.values()){
         if(['skip','unsure'].includes(code))continue;
@@ -124,7 +156,8 @@ export function interview(base){
           const value=rows[i].score*weights[i];
           if(!isViable(Math.abs(value-cutoff)<1e-12?round(value):value))exits++;
         }
-        outcomes.push({code,newly,exits,split,pairs:pairs?split/pairs:0});
+        const breaksTie=Number(protect&&first.some(i=>weights[i]!==weights[first[0]]));
+        outcomes.push({code,newly,exits,split,pairs:pairs?split/pairs:0,breaksTie});
       }
       // Equal weight per singleton, explicit none and pooled multi-select group.
       // Avoid giving a six-checkbox question 57 votes for its larger subsets.
@@ -136,15 +169,28 @@ export function interview(base){
       const weight=.6*fresh.length/Math.max(1,live.length);
       const merit=weight*freshRate+(1-weight)*(.8*separation+.2*exitRate);
       const strategy=policy==='adaptive'?(path.length<6?'fresh':'balanced'):policy;
-      const score=strategy==='fresh'?freshRate:strategy==='leaders'?separation:merit;
-      result.push({q,score,merit,newly:mean('newly'),separation,exits:mean('exits'),outcomes});
+      const tieRate=mean('breaksTie');
+      const score=protect ? .65*tieRate+.35*merit :
+        strategy==='fresh'?freshRate:strategy==='leaders'?separation:merit;
+      return {q,score,merit,newly:mean('newly'),separation,exits:mean('exits'),outcomes,protect,tieRate};
+    }
+    const result=[];
+    for(const original of pool.values()){
+      if(original.keys.some(k=>used.has(k)))continue;
+      let item=assess(mode==='legacy'?original:original.forms[mode]);
+      // Preserve the preferred wording unless standard has a measurable advantage.
+      if(protect&&wording==='auto'&&mode!=='standard'){
+        const normal=assess(original.forms.standard);
+        if(normal.score>item.score+.01)item=normal;
+      }
+      result.push(item);
     }
     return result.sort((a,b)=>b.score-a.score||b.merit-a.merit||a.q.id.localeCompare(b.q.id));
   }
-  function next(path=[],policy='adaptive'){
+  function next(path=[],policy='adaptive',wording='auto',guard=true){
     if(path.length>=limit)return null;
-    const ranked=rank(path,policy);
-    return ranked[0]?.merit>0?ranked[0]:null;
+    const ranked=rank(path,policy,wording,guard);
+    return ranked.find(r=>r.merit>0)??null;
   }
-  return {pool,views,tally,rank,next,answer};
+  return {pool,views,tally,rank,next,answer,profile,record};
 }

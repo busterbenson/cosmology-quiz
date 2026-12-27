@@ -4,7 +4,10 @@ import {interview,limit} from '../interview.mjs';
 const data=Object.fromEntries(['features','worldviews','questions','scores','choices','candidates','interview'].map(k=>
  [k,JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)))]));
 const app=interview(data);
-const {pool,rank,answer,tally,views,next}=app;
+const {pool,answer,tally,views}=app;
+// Preserve the original fixed-wording comparison as a reproducible baseline.
+const rank=(path,policy)=>app.rank(path,policy,'legacy');
+const next=(path,policy)=>app.next(path,policy,'legacy');
 const val=(id,keys,name)=>pool.get(id).branches.get(answer(id,keys)).weights[views.findIndex(v=>v.name===name)];
 assert.equal(pool.size,26);
 assert.equal(pool.get('drought').branches.size,34);

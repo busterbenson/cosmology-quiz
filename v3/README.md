@@ -4,14 +4,35 @@ The lab starts with six reviewed questions. Select **Restart with candidates** f
 
 ## Adaptive interview experiment
 
-Open [the adaptive interview](http://127.0.0.1:8080/interview.html) after starting the server below. The [impact report](INTERVIEW.md) compares the old and expanded six, shows every branch and tests four adaptive policies against a fixed order. The existing six-question and candidate labs remain available for comparisons.
+Open [the adaptive interview](http://127.0.0.1:8080/interview.html) after starting the server below. The [wording report](PHRASING.md) measures the current experiment. The [earlier fixed-wording report](INTERVIEW.md) compares the old and expanded six, shows every branch and tests four adaptive policies against a fixed order. The existing six-question and candidate labs remain available for comparisons.
 
 The interview uses 26 possible prompts. It includes the two God and physical reality alternatives, four [new drafts](data/interview.json) and 20 additional questions from the candidate bank. It asks at most ten questions and stops earlier if no remaining prompt can change fresh coverage, leader separation or exits. The limit is a design assumption. A person can revisit answers in the trail. Switching the comparison policy keeps submitted answers.
+
+### Response style and wording
+
+The lab tracks two independent things. A submitted response changes the compatibility scores for that specific wording. The respondent’s optional confidence cue only influences future wording. The profile belongs to this interview and is recomputed from history after undo. There is no durable personality label. The **Wording** selector lets you hold future questions at standard phrasing without changing recorded answers.
+
+The first two non-skipped questions use standard language. God normally opens. Physical reality often follows, but an answer can route elsewhere. Every substantive answer offers “Leaning this way,” “Confident” or no signal. The explicit answer “I don’t think it’s possible for us to know” can be held confidently. Skip supplies neither evidence nor a style observation. Unsure uses its own weights and counts as a tentative signal.
+
+The policy in [phrasing.mjs](phrasing.mjs) counts confident signals minus leaning and Unsure signals. It adds half a point per list with at least 75% selected, then divides by non-skipped answers plus two. With at least two observations, a negative margin of two and a score at or below −0.2 unlock exploratory wording. A positive margin of two, or two broad lists with a nonnegative margin, and a score of at least 0.1 unlock strong wording. Other paths stay standard. A plain answer with no cue is not a confidence vote.
+
+The six main prompts have three stems each. Twenty binary follow-ups retain their premise and change the strength of the Yes and No labels. Exploratory single choices soften support and conflict. Strong single answers retain the authored weight ceiling. Strong wording softens Unsure. The engine ranks remaining questions using the actual response weights for the preferred wording.
+
+| Core list feature | Exploratory | Standard | Strong |
+|---|---:|---:|---:|
+| Checked, ordinary weight 10 | 2 | 5 | 10 |
+| Unchecked, ordinary weight 10 | 0.2 | 0.5 | 0.8 |
+| Checked, ordinary weight 5 | 2 | 5 | 5 |
+| Unchecked, ordinary weight 5 | 0.5 | 0.8 | 1 |
+
+Only a positive weight of 5 or 10 qualifies for an omission penalty. Weaker associations stay neutral when omitted. None is an explicit rejection in all forms. Unsure and Skip never process omissions. An exploratory endorsement cannot establish a hard contradiction. No amount of confidence turns a weak doctrinal link into a strong one.
+
+After six turns the default checks whether two to eight leaders are tied. If so, 65% of the ranking score comes from the share of branches assigning those leaders different weights, with 35% from the balanced measure. Standard wording can replace the preferred form for a question if it improves this score by more than 0.01. The thresholds are provisional. The first simulation identified a rise in ties for tentative answers. The report reruns the comparison with a different random seed and the same response plans across policies. It cannot establish whether wording actually changes what people select.
 
 ### Evidence
 
 - Ways of knowing and cosmic purpose are single-choice. A preference for one way of knowing does not reject all others. Deliberate creation and cosmic purpose can vary independently. Being unsure about a creator’s aim differs from explicitly denying an aim.
-- Rain and other realities accept multiple selections. Unchecked boxes give no evidence. None explicitly rejects every listed mechanism or possibility. None, Unsure and Skip are mutually exclusive with all other selections. The possibility of another reality receives less support than a firm commitment. Rejecting every possibility can strongly contradict a profile.
+- Rain and other realities accept multiple selections. Unchecked boxes follow the limited omission rule above. None explicitly rejects every listed mechanism or possibility. None, Unsure and Skip are mutually exclusive with all other selections. The possibility of another reality receives less support than a firm commitment. Rejecting every possibility can strongly contradict a profile.
 - Eighteen new features have weights keyed by permanent worldview ID. Five previously scored features are reused. Unspecified pairs are neutral. Inspect each assigned rationale in the data. Rain effects are weak inferences. A profile’s ritual practice does not establish confidence in weather control.
 - One prompt contributes at most its strongest positive and strongest negative factor per profile. Two weak endorsements do not turn into strong evidence by checking two related boxes. This also limits uncertainty to one penalty and one boost per prompt. Uncertainty uses independent feature weights, so a given question can have no uncertainty evidence. Skip always bypasses scoring.
 - The experiment reserves underlying prompts and close substitutes so they cannot be asked again. It tracks whether any submitted answer changed a score, even if later evidence brought it back to 1. A score at or below 0.25 can still recover.
@@ -22,10 +43,21 @@ Each step recomputes three estimates using the current scores. The default ranks
 
 We do not know how often people will choose each option. For comparison only, give each substantive single answer equal weight. For multi-select, give every singleton, None, and the entire group of multi-tick responses one share each. Average within that last group. Skip and Unsure do affect the next question when submitted, but are excluded from the ranking estimate. The benchmark uses the same synthetic answers for each policy. It cannot measure accuracy, user satisfaction or the true prevalence of beliefs.
 
+### Next questions to test
+
+These are proposals only. In the full standard menu 25 profiles cannot reach both cutoffs. Every one lacks enough negative evidence. Robotheism is the sole never-moved profile. See the [per-profile ranges](PHRASING.md#full-standard-bank-by-profile).
+
+1. **Technology and identity.** “Could an AI literally be divine?” Then independently test whether a perfect reconstruction could be you, and whether we should deliberately accelerate technology. Use separate answers so denying one does not reject the others.
+2. **Ancient contact.** For a positive ancient-visitors answer, ask which interventions occurred. Split changes to early humans, technology transfer, religious encounters and continued presence. These four profiles currently tie across the whole menu.
+3. **Concealment.** “What, if anything, do you think is being deliberately kept from the public?” Separate lost history, suppressed discoveries and coordinated manipulation. Include innocent error and insufficient evidence. Avoid treating curiosity as assent.
+4. **Mind and information.** “If we could describe everything happening in a brain, would that fully explain what it feels like to be that person?” Test the distinction between explanation and identity before assigning penalties. Distinguish claims about observation in quantum physics from a cosmic mind.
+5. **Living systems and energy.** Test literal subjective experience, personhood and a force that can be cultivated separately. Check the wording with people who use these terms before strengthening penalties.
+
 From the repository root run the following commands.
 
 ```sh
 node v3/tests/play.mjs
+node v3/tests/phrasing.mjs > v3/PHRASING.md
 node v3/tests/interview.mjs > v3/INTERVIEW.md
 node v3/tests/check.mjs
 node v3/tests/pairs.mjs

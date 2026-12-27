@@ -12,6 +12,7 @@ element('answers').querySelectorAll=()=>{
 globalThis.document={getElementById:element};
 globalThis.window={scrollTo(){}};
 globalThis.fetch=async path=>({ok:true,json:()=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)))});
+element('wording').value='auto';
 await import('../play.mjs');
 await new Promise(resolve=>setImmediate(resolve));
 const check=value=>{
@@ -46,3 +47,29 @@ for(let i=0;i<10;i++){
 assert.match(nodes.card.innerHTML,/Interview complete/);
 assert.match(nodes.counts.textContent,/107 untouched/);
 console.log('Adaptive controls passed');
+nodes.policy.value='adaptive';
+for(const [cue,mode] of [['leaning','exploratory'],['confident','strong']]){
+ nodes.reset.onclick();
+ for(const code of ['one','matter']){
+   assert.match(nodes.signal.textContent,/standard/);
+   check(code);
+   assert.equal(nodes.cue.hidden,false);
+   nodes.form.onchange({target:{name:'cue',value:cue}});
+   submit();
+ }
+ assert.ok(nodes.signal.textContent.includes(mode));
+ assert.match(nodes.card.innerHTML,/approach/i);
+ const previous=nodes.standings.innerHTML;
+ nodes.wording.value='standard';nodes.wording.onchange();
+ assert.match(nodes.signal.textContent,/standard/);
+ assert.equal(nodes.standings.innerHTML,previous);
+ nodes.wording.value='auto';nodes.wording.onchange();
+ nodes.history.onclick({target:{closest:()=>({dataset:{back:'1'}})}});
+ assert.match(nodes.signal.textContent,/standard/);
+}
+nodes.reset.onclick();
+for(let i=0;i<2;i++){check('unsure');assert.ok(nodes.cue.hidden);submit();}
+assert.match(nodes.signal.textContent,/exploratory/);
+nodes.reset.onclick();
+assert.match(nodes.signal.textContent,/0 answered/);
+console.log('Confidence, Unsure and history rollback passed');
