@@ -1,3 +1,4 @@
+import {encodeLight,decodeLight,reader,resultList,legend} from './affinity.mjs';
 import {voices} from './voices.mjs';
 import {sky,imageCard,comparison} from './atlas.mjs';
 export async function api(action,body){
@@ -23,13 +24,15 @@ export async function restore(root,views,esc){
   if(!hash.startsWith('#sky=')&&!hash.startsWith('#matches='))return;
   root.innerHTML='<p role="status">Finding the stars…</p>';
   try{
-    const {ids,favorite}=hash.startsWith('#sky=')?await api('sky',{token:hash.slice(5)}):
-      {ids:[...new Set(hash.slice(9).split(','))],favorite:null};
+    const [oldIDs,pattern]=hash.slice(9).split('~');
+    const {ids,favorite,glow}=hash.startsWith('#sky=')?await api('sky',{token:hash.slice(5)}):
+      {ids:[...new Set(oldIDs.split(','))],favorite:null,glow:pattern};
+    const levels=decodeLight(glow);
     const selected=ids.map(id=>views.find(v=>v.id===id));
     if(!selected.length||selected.some(v=>!v))throw Error();
-    root.innerHTML=heading(selected,favorite,esc,true)+imageCard+comparison+list(selected,favorite,esc)+
+    root.innerHTML=heading(selected,favorite,esc,true)+imageCard+legend(levels)+resultList(selected,favorite,levels,esc)+comparison+
       '<a class="again" href="/">Find my own constellation →</a>';
-    sky(root,selected,favorite);
+    sky(root,selected,favorite,false,levels,reader(root,views,levels,esc));
   }catch{
     root.innerHTML='<h1>We couldn’t open this constellation.</h1><p>Check the full link or try again in a moment.</p><a href="/">Take the quiz</a>';
   }
@@ -39,25 +42,27 @@ function heading(views,id,esc,shared=false){
     (id?esc(views[0].name):'A sky of possibilities')+'</h1><p class="lead">'+
     (id?esc(voices[id]):'Several ideas can feel true at once. You can leave the choice open.')+'</p>';
 }
-function list(views,id,esc){
-  return '<section class="skylist">'+views.map((v,i)=>'<article><small>'+
-    (i<5?'✦ '+(i+1)+' &nbsp; ':'')+esc(v.name)+(v.id===id?' · PERSONAL PICK':'')+'</small><p>'+esc(voices[v.id])+'</p></article>').join('')+'</section>';
-}
-export function gift(root,views,favorite,esc,change){
+export function gift(root,views,favorite,esc,change,catalog,rows,evidence){
+  const glow=encodeLight(rows),levels=decodeLight(glow);
   const box=root.querySelector('#gift');
   const old=box.querySelector('#image');
   if(old?.href)URL.revokeObjectURL(old.href);
   box.innerHTML=heading(views,favorite,esc)+'<button class="edit" id="change">← Change my pick</button>'+
-    '<div class="package"><div>'+imageCard+'</div><section><h2>Keep this sky</h2>'+
-    '<p>Copying or emailing creates a secret link that never expires. Anyone with it can see your matches, pick and image. Your answers stay out.</p>'+
+    '<div class="package"><div>'+imageCard+legend(levels)+'</div><section><h2>Keep this sky</h2>'+
+    '<p>Copying or emailing creates a secret link that never expires. Anyone with it can see your matches, pick and image. Your answers stay out.</p><label class="optGlow"><input type="checkbox" id="glow">Include the brightness of all 107 stars in my link</label>'+
     '<button id="copyLink">Copy secret link</button><p id="urlStatus" role="status"></p>'+
     '<form id="mail"><label for="email">Email my results to me</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">'+
     '<button class="secondary">Email my link</button><p role="status"></p><p class="hint">Buster’s Google Form saves your address and link for delivery.</p></form></section></div>'+
-    '<details class="action"><summary>All '+views.length+' matched ideas</summary>'+list(views,favorite,esc)+'</details>'+comparison;
-  sky(box,views,favorite);
+    resultList(views,favorite,levels,esc)+comparison;
+  sky(box,views,favorite,false,levels,reader(box,catalog,levels,esc,rows,evidence));
   box.querySelector('#change').onclick=change;
-  let pending;
-  const token=()=>pending??=api('share',{ids:views.map(v=>v.id),favorite}).then(r=>r.token).catch(e=>{pending=null;throw e;});
+  const shareGlow=box.querySelector('#glow');
+  shareGlow.onchange=()=>{box.querySelector('#urlStatus').textContent='The next link will use this setting.';};
+  const pending={};
+  const token=()=>{
+    const pattern=shareGlow.checked?glow:undefined;
+    return pending[pattern]??=api('share',{ids:views.map(v=>v.id),favorite,glow:pattern}).then(r=>r.token).catch(e=>{delete pending[pattern];throw e;});
+  };
   const link=async()=>location.origin+'/#sky='+await token();
   const status=box.querySelector('#urlStatus');
   box.querySelector('#copyLink').onclick=async()=>{

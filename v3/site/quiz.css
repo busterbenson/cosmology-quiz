@@ -101,3 +101,24 @@ code{display:block;overflow-wrap:anywhere;padding:20px 0}select{max-width:100%}
 .neighbors button:hover,.neighbors button[aria-pressed=true]{background:#99eee416;border-color:#99eee4;color:#99eee4}
 .method{font-size:15px;margin:20px 0}
 @media(max-width:600px){.pair{grid-template-columns:1fr;gap:2px}.pair .voice{font-size:19px;margin:8px 0}.compare h2{font-size:30px}.reading{padding:14px}}
+.skylist h2{font-size:32px;margin:26px 0 14px}
+.story{display:block;width:100%;color:var(--ink);text-align:left;border:0;border-top:1px solid var(--line);background:none;border-radius:0;padding:19px 0;font-weight:400}
+.story:hover{background:#cec0ff09}
+.story span{display:block;font:24px/1.3 Georgia;margin:10px 0}
+.story b{display:block;font:14px/1.4 system-ui;color:#99eee4}
+.fieldguide{width:min(540px,94vw);max-height:85dvh;padding:0 24px 26px;border-radius:24px;border:1px solid #70648e;background:#191930;color:var(--ink);overscroll-behavior:contain;line-height:1.5}
+.fieldguide::backdrop{background:#050719cb;backdrop-filter:blur(4px)}
+.closebar{position:sticky;top:0;padding:14px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;background:#191930}
+.closebar button{padding:9px 13px;color:var(--gold);background:none;font-size:15px;white-space:nowrap}
+.fieldguide h2{font-size:34px;margin:10px 0}
+.fieldguide h3{margin:24px 0 0;font:24px Georgia;color:var(--gold)}
+.fieldguide .strength,.fieldguide li b{color:#99eee4}
+.fieldguide ul{padding-left:19px;color:#dad7eb}.fieldguide li{margin:12px 0}
+.fieldguide aside{padding:14px 18px;border-left:2px solid var(--gold);font:21px/1.35 Georgia;background:#ffffff08}
+.fieldguide .nearby{margin:8px 0;font-size:15px;padding:10px 14px}
+.compareStar{margin-top:24px}
+.atlas select{display:block;max-width:390px;margin:auto;color:var(--ink);background:#15162b}
+.lightkey{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font:13px system-ui;color:#c5bedb;margin:16px auto;max-width:390px}
+.lightkey span:last-child{color:#99eee4;text-shadow:0 0 12px #62ffe9a8}
+.optGlow{font-size:14px;font-weight:400;margin:14px 0;padding:12px}
+.package>div{min-width:0}

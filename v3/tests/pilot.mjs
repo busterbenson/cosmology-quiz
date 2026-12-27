@@ -36,6 +36,10 @@ assert.match(token,/^[a-f0-9]{48}$/);
 await worker.scheduled({},env);
 assert.deepEqual(await (await post('sky',{token})).json(),{ids,favorite:ids[0]});
 assert.equal((await post('sky',{token:'b'.repeat(48)})).status,404);
+const glow='g'.repeat(107);
+assert.equal((await post('share',{ids,favorite:null,glow:glow+'g'})).status,400);
+const full=await (await post('share',{ids,favorite:null,glow})).json();
+assert.deepEqual(await (await post('sky',{token:full.token})).json(),{ids,favorite:null,glow});
 const email={requestEmail:true,email:'test@example.com',token};
 globalThis.fetch=async(url,{body})=>{
  assert.equal(body.get('entry.825136623'),origin+'/#sky='+token);

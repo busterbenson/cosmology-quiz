@@ -61,11 +61,12 @@ async function route(request,env){
     return reply({ok:true});
   }
   if(url.pathname==='/api/share'){
-    const {ids,favorite}=body;
+    const {ids,favorite,glow}=body;
+    if(glow!==undefined&&(typeof glow!=='string'||!/^[0-9a-v]{107}$/.test(glow)))return reject();
     if(!validIds(ids)||(favorite!==null&&favorite!==ids[0]))return reject();
     if(!await allowed(db,'share',600,3600))return reply({},429);
     const token=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
-    await db.prepare('INSERT INTO skies VALUES (?,?,?)').bind(await digest(token),JSON.stringify(ids),favorite).run();
+    await db.prepare('INSERT INTO skies VALUES (?,?,?)').bind(await digest(token),JSON.stringify(glow?{ids,glow}:ids),favorite).run();
     return reply({token});
   }
   if(url.pathname==='/api/sky'||url.pathname==='/api/email'){
@@ -73,7 +74,10 @@ async function route(request,env){
     if(typeof token!=='string'||!/^[a-f0-9]{48}$/.test(token))return reject();
     const sky=await db.prepare('SELECT ids,favorite FROM skies WHERE digest=?').bind(await digest(token)).first();
     if(!sky)return reply({},404);
-    if(url.pathname==='/api/sky')return reply({ids:JSON.parse(sky.ids),favorite:sky.favorite});
+    if(url.pathname==='/api/sky'){
+      const saved=JSON.parse(sky.ids);
+      return reply({...(Array.isArray(saved)?{ids:saved}:saved),favorite:sky.favorite});
+    }
     if(env.DELIVERY!=='enabled')return reply({},503);
     if(typeof email!=='string'||email.length>254||!/^\w[\w.+-]*@[\w.-]+\.[A-Za-z]{2,}$/.test(email)||body.requestEmail!==true)return reject();
     if(!await allowed(db,'mail',40,3600)||!await allowed(db,'recipient:'+await digest(email.toLowerCase()),2,3600))return reply({},429);

@@ -22,13 +22,12 @@ async function start(){
     if(back)back.onclick=()=>{path.pop();draw();};
   }
   function finish(){
-    const rows=score(path,params).map((r,i)=>({...r,i})).filter(r=>r.score>1)
+    const all=score(path,params).map((r,i)=>({...r,i}));
+    const rows=all.filter(r=>r.score>1)
       .sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
     const matches=rows.filter((r,i)=>i<5||r.score===rows[4]?.score);
     const picked=matches.map(r=>app.views[r.i]);
-    const cards=picked.map((v,j)=>{
-      const i=matches[j].i;
-      const evidence=path.flatMap(([k,a,c,m])=>{
+    const evidence=i=>path.flatMap(([k,a,c,m])=>{
         const q=app.pool.get(k).forms[m],b=q.branches.get(a);
         if(b.weights[i]===1)return [];
         const parts=a.split('+');
@@ -39,8 +38,9 @@ async function start(){
         const label=parts.length>1&&relevant.length?relevant.map(part=>q.branches.get(part)?.label??part).join(' · '):b.label;
         const detail=['yes','no','both','none','unsure'].includes(a)?q.text+' — '+label:label;
         return ['<li><b>'+(b.weights[i]>1?'Fits':'In tension')+(c==='leaning'?' · leaning':'')+'</b> · '+escape(q.name)+'<br>'+escape(detail)+'</li>'];
-      });
-      return '<article class="belief"><label><input type="radio" name="center" value="'+v.id+'"><span>'+escape(voices[v.id])+'<em>'+escape(v.name)+' · '+escape(v.family)+'</em></span></label><details><summary>Why this match?</summary><ul>'+evidence.join('')+'</ul></details></article>';
+      }).join('');
+    const cards=picked.map((v,j)=>{
+      return '<article class="belief"><label><input type="radio" name="center" value="'+v.id+'"><span>'+escape(voices[v.id])+'<em>'+escape(v.name)+' · '+escape(v.family)+'</em></span></label><details><summary>Why this match?</summary><ul>'+evidence(matches[j].i)+'</ul></details></article>';
     }).join('');
     const report='<details class="action"><summary>Explore my answers</summary>'+portrait(app,path,rows,escape)+
       '<button id="save" class="secondary">Save a private copy</button><p>Downloads your answers and matches as a text file. Keep it somewhere private.</p></details>';
@@ -48,7 +48,7 @@ async function start(){
     let favorite=null;
     if(picked.length){
       const close=matches.length>1&&matches[0].score/matches[1].score<=1.1;
-      show('<section id="choose"><small>YOUR MATCHES &nbsp; / &nbsp; 01 OF 02</small><h1>Which feels most like you?</h1><p>'+(close?'Your closest matches are nearly tied. ':'')+'Pick the idea that feels truest to you. It’ll be the brightest star in your constellation. The others get to stay.</p>'+
+      show('<section id="choose"><small>YOUR MATCHES &nbsp; / &nbsp; 01 OF 02</small><h1>Which feels most like you?</h1><p>'+(close?'Your closest matches are nearly tied. ':'')+'Pick the idea that feels truest to you. A gold ring will mark your pick. The others get to stay.</p>'+
         '<form id="centers">'+cards+'<div class="dock"><button id="make" disabled>Build my constellation →</button><button type="button" id="blend" class="secondary">'+(picked.length===1?'Leave the center open':'I’m between a few')+'</button></div></form></section>'+
         '<section id="result" hidden><div id="gift"></div>'+report+actions()+'</section>'+nav);
       const form=root.querySelector('#centers');
@@ -61,7 +61,7 @@ async function start(){
         if(!root.querySelector('#gift').innerHTML||favorite!==id){
           favorite=id;
           const ordered=id?[picked.find(v=>v.id===id),...picked.filter(v=>v.id!==id)]:picked;
-          gift(root,ordered,id,escape,()=>swap(false));
+          gift(root,ordered,id,escape,()=>swap(false),app.views,all,evidence);
         }
         swap(true);
       };
