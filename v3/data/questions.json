@@ -257,6 +257,11 @@
   {
     "id": 107,
     "text": "If nobody remembered you, could some part of you still experience life after death?",
+    "wording_candidate": {
+      "text": "After we die, do you think there’s still a separate you and me?",
+      "review": "pending",
+      "scored": false
+    },
     "topic": "Survival of experience",
     "review": "draft",
     "yes": [
