@@ -1512,9 +1512,9 @@
     "scope": "The account describes created things expressing the attributes of God.",
     "judgments": {
       "physical": {
-        "yes": 0.5,
+        "yes": 1,
         "no": 2,
-        "why": "Created things point beyond their own physical properties.",
+        "why": "Matter can be fundamental while expressing divine qualities. No retains a weak lean because the description portrays the physical world as creation, without specifying what is fundamental.",
         "basis": "inference"
       },
       "one-god": {

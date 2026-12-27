@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {model, answers, cutoff} from '../engine.mjs';
+import {model, answers, cutoff, isViable} from '../engine.mjs';
 const read = name => JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
 const data = Object.fromEntries(['worldviews','questions','features','scores','sources','terminology'].map(n=>[n,read(n)]));
 const {worldviews,questions,features,scores,sources}=data;
@@ -24,7 +24,7 @@ for (const v of worldviews) {
     if (c.why!==null) assert.ok(c.why.trim());
     for (const ref of c.refs||[]) assert.match(sources[ref].url,/^https:\/\//);
     assert.equal(c.yes===1 && c.no===1,['open','missing'].includes(c.basis));
-    if ([c.yes,c.no].some(v=>v===10||v<cutoff)) assert.equal(c.basis,'core');
+    if ([c.yes,c.no].some(v=>v===10||v<=0.1)) assert.equal(c.basis,'core');
     if (c.yes!==1||c.no!==1) pairs.add(v.id);
   }
 }
@@ -35,6 +35,13 @@ assert.equal(by('Classical Pantheism','one-god').yes,5);
 assert.equal(by('Scientific Pantheism','one-god').yes,1);
 assert.equal(by('Panpsychism','one-god').no,1);
 assert.equal(by('Classical Deism','physical').yes,1);
+assert.equal(cutoff,0.25);
+const divine='view_d2d436b051';
+assert.equal(m.views.get(divine).name,'Divine Qualities in Creation');
+assert.equal(scores[divine].judgments.physical.yes,1);
+const corrected=m.tally([['matter-energy','yes'],['only-one-god','no']]).rows.find(r=>r.id===divine);
+assert.equal(corrected.score,0.5);
+assert.ok(isViable(corrected.score));
 assert.equal(by('Catastrophism','physical').no,1);
 assert.equal(by('Organic Pantheism','purpose').yes,10);
 assert.equal(by('Many-worlds interpretation','rain').no,1);
@@ -42,6 +49,10 @@ assert.equal(by('Conscious Simulation','simulation').yes,10);
 assert.equal(m.topics.get('one-god').name,'Exactly one God');
 assert.equal(m.prompts.get('only-one-god').text,'Do you believe there’s one and only one God?');
 assert.match(m.prompts.get('rain').text,/manifest it, dancing for it/);
+const oneNo=[['only-one-god','no']];
+const afterNo=m.preview(oneNo,m.prompts.get('matter-energy')).no;
+assert.equal(m.tally(oneNo).viable,93);
+assert.deepEqual([afterNo.out,afterNo.back,afterNo.viable],[4,8,97]);
 const shadow=model({...data,worldviews:worldviews.map((v,i)=>({...v,name:'anonymous',family:'random'+i,family_id:'changed',afterlife:null}))});
 const alternative={...questions[0],id:'another-phrasing'};
 const alt=model({...data,questions:[...questions,alternative]});
@@ -57,7 +68,30 @@ for(const [index,factor] of [0.1,10,0.2].entries()) {
 const demo=model(edited), pick=n=>demo.tally(questions.slice(0,n).map(q=>[q.id,'yes'])).rows[0].score;
 assert.equal(pick(1),.1);
 assert.equal(pick(2),1);
-assert.equal(pick(3),cutoff);
+assert.equal(pick(3),0.2);
+assert.ok(!isViable(pick(3)));
+// Only one synthetic row moves, so its contribution to the ranking is observable.
+const controlled=structuredClone(data);
+for(const r of Object.values(controlled.scores))for(const c of Object.values(r.judgments)){
+  Object.assign(c,{yes:1,no:1,basis:'open'});
+}
+for(const [index,yes] of [0.5,0.5,2,0.1].entries()){
+  controlled.scores[id].judgments[questions[index].feature_id]={yes,no:1,basis:yes===0.1?'core':'inference'};
+}
+const trial=model(controlled);
+const seq=n=>questions.slice(0,n).map(q=>[q.id,'yes']);
+const boundary=trial.tally(seq(2));
+assert.equal(boundary.rows[0].score,0.25);
+assert.equal(boundary.viable,105);
+assert.equal(trial.preview(seq(1),questions[1]).yes.out,1);
+const below=trial.rank(seq(2));
+assert.ok(below.every(q=>q.yes.changed===0&&q.yes.strong===0&&q.yes.out===0));
+const recovery=below.find(q=>q.q.id===questions[2].id).yes;
+assert.equal(recovery.back,1);
+assert.equal(recovery.rows[0].score,0.5);
+assert.equal(recovery.viable,106);
+assert.equal(trial.rank(seq(3))[0].q.id,questions[3].id);
+assert.equal(trial.rank(seq(3))[0].yes.out,1);
 let paths=0;
 function check(history) {
   if(history.length<questions.length) {
@@ -65,6 +99,7 @@ function check(history) {
     return;
   }
   const t=m.tally(history);
+  assert.equal(t.viable,t.rows.filter(row=>row.score>0.25).length);
   assert.deepEqual(t,shadow.tally(history));
   assert.deepEqual(t.rows,m.tally([...history].reverse()).rows);
   for (const row of t.rows) {
@@ -84,7 +119,7 @@ assert.equal(paths,729);
 assert.equal(m.tally(questions.map(q=>[q.id,'unsure'])).viable,106);
 console.log('All',paths,'answer patterns passed.',counts,pairs.size,'views with changed scores.');
 console.table(m.rank().map(({q,yes:y,no:n})=>({feature:q.feature_id,Yout:y.out,Nout:n.out,Yup:y.up,Nup:n.up,Ychange:y.changed,Nchange:n.changed,Ystrong:y.strong,Nstrong:n.strong})));
-// Verify the one-answer bounds directly, including strict inequality at 0.2.
+// Verify the one-answer bounds directly, including the inclusive cutoff.
 let best=0, guarantee=0;
 for(const {q,yes,no} of m.rank()){
   assert.equal(yes.viable+yes.out,106);
@@ -92,9 +127,9 @@ for(const {q,yes,no} of m.rank()){
   for(const a of [yes,no]){
     assert.equal(a.changed,a.up+a.down);
     assert.ok(a.down>=a.out);
-    assert.equal(a.out,a.rows.filter(r=>r.score<cutoff).length);
+    assert.equal(a.out,a.rows.filter(r=>r.score<=cutoff).length);
   }
-  assert.ok(yes.rows.every((r,i)=>r.score>=cutoff || no.rows[i].score>=cutoff));
+  assert.ok(yes.rows.every((r,i)=>r.score>cutoff || no.rows[i].score>cutoff));
   best=Math.max(best,yes.out,no.out);
   guarantee=Math.max(guarantee,Math.min(yes.out,no.out));
 }

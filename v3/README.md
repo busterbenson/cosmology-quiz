@@ -2,22 +2,30 @@
 
 The research branch starts with six questions, six distinct features and 106 individual descriptions. The first 98 records are the reference set. Eight are proposals. The table below shows every first answer in isolation. Start all scores at 1.
 
-| Feature | Answer | Below 0.2 | Moved | Unchanged | Boosted | Lowered | Strong |
+| Feature | Answer | At or below 0.25 | Moved | Unchanged | Boosted | Lowered | Strong |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Physical foundations | Yes | 11 | 31 | 75 | 9 | 22 | 18 |
+| Physical foundations | Yes | 14 | 30 | 76 | 9 | 21 | 18 |
 | | No | 4 | 26 | 80 | 22 | 4 | 18 |
-| One and only one God | Yes | 4 | 26 | 80 | 18 | 8 | 21 |
-| | No | 2 | 24 | 82 | 8 | 16 | 18 |
-| Experience over teaching | Yes | 0 | 21 | 85 | 19 | 2 | 6 |
-| | No | 1 | 6 | 100 | 2 | 4 | 5 |
-| Cosmic purpose | Yes | 0 | 17 | 89 | 16 | 1 | 4 |
-| | No | 1 | 11 | 95 | 5 | 6 | 3 |
+| One and only one God | Yes | 5 | 26 | 80 | 18 | 8 | 21 |
+| | No | 13 | 24 | 82 | 8 | 16 | 18 |
+| Experience over teaching | Yes | 2 | 21 | 85 | 19 | 2 | 6 |
+| | No | 3 | 6 | 100 | 2 | 4 | 5 |
+| Cosmic purpose | Yes | 1 | 17 | 89 | 16 | 1 | 4 |
+| | No | 2 | 11 | 95 | 5 | 6 | 3 |
 | Influencing rain | Yes | 0 | 15 | 91 | 6 | 9 | 1 |
 | | No | 0 | 10 | 96 | 9 | 1 | 0 |
 | Simulated world | Yes | 0 | 4 | 102 | 4 | 0 | 4 |
-| | No | 3 | 5 | 101 | 1 | 4 | 4 |
+| | No | 4 | 5 | 101 | 1 | 4 | 4 |
 
-Moved includes everyone below 0.2. Strong means a multiplier at or below 0.2 or at or above 5. A score of exactly 0.2 stays viable. No prompt moves the target of 71 views on both branches. The best current single answer takes 11 below the line. The best guarantee across both answers is 4.
+Moved includes every score that changed. Strong means a multiplier at or below 0.2 or at or above 5. No prompt moves the target of 71 views on both branches. Physical foundations moves 14 out on Yes. Exactly one God moves 5 out on Yes and 13 on No, the largest minimum across both answers. Eleven of the 13 rely on inferred exclusivity and need further review.
+
+## Temporary cutoff
+
+Only scores above 0.25 guide question selection. Every worldview keeps receiving multipliers, including those at or below the cutoff. A higher score restores its influence immediately. The filters show which views would leave or return on either answer.
+
+- A No to exactly one God leaves 93 viable. A second No to physical foundations restores eight and moves four out, leaving 97.
+- Divine Qualities in Creation allows matter to be fundamental while expressing divine qualities. Yes to physical foundations now leaves its score at 1. A No to exactly one God then takes it to 0.5.
+- A score of 0.25 counts as out for now. Two 0.5 multipliers reach the line. A subsequent 2 brings the score to 0.5.
 
 ## Inspect the evidence
 
@@ -42,13 +50,13 @@ Open [the lab](http://127.0.0.1:8080/). Pick a feature in the comparison table t
 
 ## Pairs of questions
 
-Run `node v3/tests/pairs.mjs` for 15 fixed pairs and 150 plans that can choose a different second question for each first answer. Counts are remaining scores under 0.2 after both answers, including recovery. The mean gives each of the four substantive answer paths equal weight. The test does not add any new prompts.
+Run `node v3/tests/pairs.mjs` for 15 fixed pairs and 150 plans that can choose a different second question for each first answer. Counts show how many scores are at or below 0.25 after both answers, including recovery. The mean gives each of the four substantive answer paths equal weight. The test does not add any new prompts.
 
 | First | Second after Yes | Second after No | YY | YN | NY | NN |
 |---|---|---|---:|---:|---:|---:|
-| Physical foundations | Simulation | Simulation | 10 | 13 | 4 | 6 |
-| Physical foundations | Experience | Experience | 10 | 12 | 4 | 5 |
-| Physical foundations | One God | One God | 11 | 15 | 8 | 1 |
-| Physical foundations | One God | Simulation | 11 | 15 | 4 | 6 |
+| Physical foundations | Simulation | Simulation | 13 | 17 | 4 | 7 |
+| Physical foundations | Experience | Experience | 16 | 17 | 5 | 7 |
+| Physical foundations | One God | One God | 14 | 23 | 9 | 9 |
+| One God | Physical foundations | Physical foundations | 14 | 9 | 23 | 9 |
 
-The last plan gives the best mean among plans tied for best worst case. Its weakest path still leaves 102 viable. For a single multiple-choice question, count each option separately and retain the weakest one. One selection cannot establish that every unselected idea was rejected.
+Physical foundations and One God give the strongest minimum in either order. Their weakest path leaves 97 viable. For a single multiple-choice question, count each option separately and retain the weakest one. One selection cannot establish that every unselected idea was rejected.

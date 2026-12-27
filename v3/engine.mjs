@@ -1,5 +1,7 @@
 // Only explicit per-ID judgments can change a score. Other fields are display metadata.
-export const cutoff = 0.2;
+// The cutoff controls which views guide selection. Every view keeps scoring.
+export const cutoff = 0.25;
+export const isViable = score => score > cutoff;
 export const factors = [0, 0.1, 0.2, 0.5, 1, 2, 5, 10];
 export const answers = ['yes', 'no', 'unsure'];
 
@@ -40,10 +42,10 @@ export function model({ worldviews, questions, features, scores }) {
         if (factor !== 1) changes++;
         value *= factor;
       }
-      // Round numerical noise (e.g. a product equal to 0.2 stays viable).
+      // Round floating-point noise before checking the inclusive cutoff.
       return {id, score:Number(value.toPrecision(13)), changes};
     });
-    return {rows, used, viable:rows.filter(r=>r.score>=cutoff).length};
+    return {rows, used, viable:rows.filter(r=>isViable(r.score)).length};
   }
   function preview(history, q) {
     const now = tally(history);
@@ -51,11 +53,11 @@ export function model({ worldviews, questions, features, scores }) {
       const next = tally([...history,[q.id,a]]);
       const count = fn => next.rows.filter((r,i)=>fn(r.score, now.rows[i].score, scores[r.id].judgments[q.feature_id][a])).length;
       return {...next,
-        out:count((v,x)=>x>=cutoff && v<cutoff),
-        back:count((v,x)=>x<cutoff && v>=cutoff),
-        strong:count((v,x,f)=>x>=cutoff && (f<=0.2 || f>=5)),
-        changed:count((v,x)=>v!==x && x>=cutoff),
-        up:count((v,x)=>v>x && x>=cutoff), down:count((v,x)=>v<x && x>=cutoff)};
+        out:count((v,x)=>isViable(x) && !isViable(v)),
+        back:count((v,x)=>!isViable(x) && isViable(v)),
+        strong:count((v,x,f)=>isViable(x) && (f<=0.2 || f>=5)),
+        changed:count((v,x)=>v!==x && isViable(x)),
+        up:count((v,x)=>v>x && isViable(x)), down:count((v,x)=>v<x && isViable(x))};
     }
     const yes=branch('yes'), no=branch('no');
     const weaker = k=>Math.min(yes[k],no[k]);

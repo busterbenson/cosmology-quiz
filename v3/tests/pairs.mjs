@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {model,cutoff} from '../engine.mjs';
+import {model,isViable} from '../engine.mjs';
 import assert from 'node:assert/strict';
 const read=k=> JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url)));
 const data=Object.fromEntries(['worldviews','questions','features','scores'].map(k=>[k,read(k)]));
@@ -11,9 +11,9 @@ const summary=(first,afterYes,afterNo)=>{
     const second=a==='yes'?afterYes:afterNo;
     const old=m.tally([[first,a]]);
     const result=m.tally([[first,a],[second,b]]);
-    const out=result.rows.filter(r=>r.score<cutoff);
+    const out=result.rows.filter(r=>!isViable(r.score));
     return {out:out.length, moved:result.rows.filter(r=>r.score!==1).length,
-      back:old.rows.filter((r,i)=>r.score<cutoff&&result.rows[i].score>=cutoff).length};
+      back:old.rows.filter((r,i)=>!isViable(r.score)&&isViable(result.rows[i].score)).length};
   }));
   const lost=branches.map(r=>r.out);
   const floor=Math.min(...lost), ceiling=Math.max(...lost);
