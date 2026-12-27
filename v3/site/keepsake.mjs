@@ -39,12 +39,19 @@ export function sky(parent,views){
     text(dimensions[v.id].join('  ·  ').toUpperCase(),600,line+31,'20px monospace','#d8d3ef');
   });
   text(views.length>5?'Five of '+views.length+' matches · ties included in full results':'A snapshot of my answers',600,1362,'24px Georgia');
-  parent.querySelector('#image').onclick=()=>{
-    const a=document.createElement('a');a.href=canvas.toDataURL('image/png');
-    a.download='my-constellation.png';a.click();
-  };
+  const link=parent.querySelector('#image');
+  canvas.toBlob(blob=>{
+    if(!blob||!link.isConnected)return;
+    link.href=URL.createObjectURL(blob);
+    link.hidden=false;
+    const image=new Image();
+    image.alt=canvas.getAttribute('aria-label');
+    image.src=link.href;
+    image.className='map';
+    image.onload=()=>canvas.replaceWith(image);
+  },'image/png');
 }
-export const imageCard='<canvas aria-label="Illustration of up to five matches, listed below"></canvas><button id="image" class="secondary">Download constellation PNG</button>';
+export const imageCard='<canvas aria-label="Illustration of up to five matches, listed below"></canvas><a id="image" hidden download="my-constellation.png">Download constellation PNG</a>';
 export async function api(action,body){
   const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok)throw Error(r.status===429?'Please try again in an hour.':'Request failed. Please try again later.');
