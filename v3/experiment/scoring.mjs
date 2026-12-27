@@ -25,13 +25,15 @@ export function scorer(app){
   }
   return function score(path,params=defaults){
     const {rows}=app.tally(path);
+    const mixed=params.allLeaning||path.some(([,code,cue])=>cue==="confident"&&code!=="unsure"&&code!=="skip");
     const bins=rows.map(()=>new Map());
-    for(const [id,code,,mode] of path){
+    for(const [id,code,cue,mode] of path){
       const q=app.pool.get(id);
       for(const {i,group,x,rare} of evidence(mode?q.forms[mode]:q).get(code)){
         if(x===-Infinity)continue; // exact zero is absorbing below
         const b=bins[i].get(group)??{sum:0,hi:0,lo:0};
-        const v=x>0?x*(1+params.rarity*rare):x;
+        const strength=mixed&&cue==="leaning" ? (params.leaning ?? 1) : 1;
+        const v=strength*(x>0?x*(1+params.rarity*rare):x);
         b.sum+=v;b.hi=Math.max(b.hi,v);b.lo=Math.min(b.lo,v);
         bins[i].set(group,b);
       }
