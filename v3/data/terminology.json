@@ -10,81 +10,6 @@
     "qualification": "Limit on the origin claim",
     "framework": "Cosmic order or process"
   },
-  "choices": [
-    {
-      "label": "God or a Creator",
-      "terms": [
-        "God",
-        "Creator",
-        "Demiurge"
-      ],
-      "claim": "God or a creator made our universe on purpose.",
-      "prompt": "Do you think it still needs a creator to keep it going?",
-      "proxy": 108,
-      "answer": "Y",
-      "note": "Tests intentional creation, including nonreligious makers."
-    },
-    {
-      "label": "Source, nature or the universe itself",
-      "terms": [
-        "source",
-        "Nature",
-        "self-generating"
-      ],
-      "claim": "The universe unfolded on its own, without anyone planning it.",
-      "prompt": "Do you think that source is conscious?",
-      "proxy": 108,
-      "answer": "N",
-      "note": "Only the absence of deliberate creation is tested. A source can also be personal."
-    },
-    {
-      "label": "A larger mind or consciousness",
-      "terms": [
-        "cosmic consciousness",
-        "greater mind",
-        "awareness"
-      ],
-      "claim": "The universe couldn’t exist without a mind.",
-      "prompt": "Does that mind make deliberate choices about what happens?",
-      "proxy": 101,
-      "answer": "N",
-      "note": "Tests dependence on mind. It leaves the number of minds and their intentions open."
-    },
-    {
-      "label": "A simulator or programmer",
-      "terms": [
-        "simulators",
-        "programmer",
-        "advanced civilization",
-        "god-like entity"
-      ],
-      "claim": "Someone built our world as a simulation.",
-      "prompt": "Could the world outside the simulation follow entirely different rules?",
-      "proxy": 108,
-      "answer": "Y",
-      "support": [
-        "view_599d7279bc",
-        "view_01963379d5",
-        "view_f2c94d51f0",
-        "view_cf4ac9fe90"
-      ],
-      "note": "Only the simulation entries receive explicit support. Conflicts test deliberate creation of this world. If the answer refers to another level of reality, leave it open."
-    },
-    {
-      "label": "I don’t assume a beginning",
-      "terms": [
-        "uncreated and endless"
-      ],
-      "claim": "I don’t assume the universe had a beginning.",
-      "prompt": "Do you think the universe has always existed, or do you leave that open?"
-    },
-    {
-      "label": "Something else or not sure",
-      "terms": [],
-      "claim": "Something else, or I’m not sure.",
-      "prompt": "Leave this open and try a different topic."
-    }
-  ],
   "by_id": {
     "view_d62373f871": [
       {
@@ -938,6 +863,5 @@
         }
       ]
     }
-  ],
-  "question": "Which comes closest to how you think about the origin of our universe?"
+  ]
 }
