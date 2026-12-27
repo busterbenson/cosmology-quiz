@@ -64,10 +64,10 @@
         "basis": "open"
       },
       "experience": {
-        "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "Experienced transformation takes priority over the literal truth of teachings.",
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Practical effects matter, but a useful teaching could still win a disagreement.",
         "basis": "inference"
       },
       "purpose": {
@@ -168,8 +168,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "No definite end is asserted.",
-        "basis": "open"
+        "why": "Limits on knowledge leave the existence of an intrinsic purpose open. Uncertainty about this specific claim is not required.",
+        "basis": "open",
+        "refs": [
+          "agn"
+        ]
       },
       "rain": {
         "yes": 1,
@@ -342,7 +345,7 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "Reinterpreting historical god reports as technology leaves the actual number of gods open.",
+        "why": "Reinterpreting reported gods as alien visitors leaves a separate creator possible.",
         "basis": "open"
       },
       "experience": {
@@ -561,8 +564,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "Experience at the micro level does not decide whether there is an external simulator.",
+        "basis": "open",
+        "refs": [
+          "panpsychism"
+        ]
       }
     }
   },
@@ -822,9 +828,9 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "One designer is central, though the entry never rules out every other power.",
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One designer is central, though the entry never rules out every other power. Uniqueness remains an inference.",
         "refs": [
           "monotheism"
         ],
@@ -874,11 +880,14 @@
         "basis": "open"
       },
       "one-god": {
-        "yes": 5,
-        "no": 0.5,
+        "yes": 2,
+        "no": 1,
         "unsure": 1,
-        "why": "A single initiator is strongly suggested. Its uniqueness as a god remains less certain. Allow uncertainty about the number of gods because the profile commits only to an initiator.",
-        "basis": "inference"
+        "why": "A creator need not be the only god. Even the title of God is left implicit.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -978,10 +987,10 @@
         "basis": "inference"
       },
       "experience": {
-        "yes": 0.2,
-        "no": 5,
-        "unsure": 0.8,
-        "why": "Scripture outranks competing physical evidence here. A personal experience is a somewhat different test.",
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Scripture outranks conflicting scientific claims. A personal experience is a different kind of conflict.",
         "basis": "inference"
       },
       "purpose": {
@@ -1105,18 +1114,21 @@
     "scope": "A lesser maker constructs the material world in contrast to a higher divine source.",
     "judgments": {
       "physical": {
-        "yes": 0.2,
-        "no": 5,
-        "unsure": 0.8,
-        "why": "The structure of the material world is derivative. The raw material is less clear.",
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A maker shapes the material world. Its raw ingredients might predate the maker.",
         "basis": "inference"
       },
       "one-god": {
-        "yes": 2,
+        "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "The draft names one true God. Whether the lesser maker also counts as a god is unresolved.",
-        "basis": "inference"
+        "why": "The status of the Demiurge relative to the true God leaves the count ambiguous.",
+        "basis": "open",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -1484,10 +1496,10 @@
     "scope": "The draft puts computation at the foundation.",
     "judgments": {
       "physical": {
-        "yes": 0.2,
-        "no": 5,
-        "unsure": 0.8,
-        "why": "Physical processes execute a deeper algorithm, though the two might be identical.",
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Underlying computation suggests a deeper description but could be identical to physical processes.",
         "basis": "inference"
       },
       "one-god": {
@@ -1555,8 +1567,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "An account of how gravity emerges does not determine why a universe exists.",
+        "basis": "open",
+        "refs": [
+          "info"
+        ]
       },
       "rain": {
         "yes": 1,
@@ -1633,9 +1648,9 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "It names only God as the sole continuing source. Other divine beings are not explicitly excluded.",
+        "no": 0.5,
+        "unsure": 1,
+        "why": "It names only God as the sole continuing source. Other divine beings are not explicitly excluded. Uniqueness remains an inference.",
         "refs": [
           "monotheism"
         ],
@@ -1685,14 +1700,14 @@
         "basis": "core"
       },
       "one-god": {
-        "yes": 10,
-        "no": 0.1,
-        "unsure": 0.5,
-        "why": "The account explicitly assigns unique independent status to God.",
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Only God is independent here. Dependence does not resolve whether lesser beings can count as gods.",
         "refs": [
           "monotheism"
         ],
-        "basis": "core"
+        "basis": "inference"
       },
       "experience": {
         "yes": 1,
@@ -2036,8 +2051,8 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
       },
       "purpose": {
         "yes": 1,
@@ -2089,8 +2104,8 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
       },
       "purpose": {
         "yes": 1,
@@ -2142,8 +2157,8 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
       },
       "purpose": {
         "yes": 1,
@@ -2195,8 +2210,8 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
       },
       "purpose": {
         "yes": 1,
@@ -2256,11 +2271,14 @@
         "basis": "missing"
       },
       "rain": {
-        "yes": 5,
-        "no": 0.5,
+        "yes": 2,
+        "no": 1,
         "unsure": 1,
-        "why": "Manifestation is explicitly central. Weather is an extrapolation, so rejecting a rain effect is only weak counterevidence. A person can practice manifestation and remain unsure about its effect on weather.",
-        "basis": "inference"
+        "why": "Manifestation is central but control over a particular weather outcome is unspecified.",
+        "basis": "inference",
+        "refs": [
+          "prayer"
+        ]
       },
       "simulation": {
         "yes": 1,
@@ -2659,11 +2677,11 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "One God includes and transcends the world. Supremacy and unique existence are separate claims.",
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One God includes and transcends the world. Supremacy and unique existence are separate claims. Uniqueness remains an inference.",
         "refs": [
-          "panentheism"
+          "monotheism"
         ],
         "basis": "inference"
       },
@@ -2712,11 +2730,11 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "Emanation is from a single divine reality described as God.",
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Emanation is from a single divine reality described as God. Uniqueness remains an inference.",
         "refs": [
-          "panentheism"
+          "monotheism"
         ],
         "basis": "inference"
       },
@@ -2762,11 +2780,11 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "The draft centers on one transcendent God.",
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The draft centers on one transcendent God. Uniqueness remains an inference.",
         "refs": [
-          "panentheism"
+          "monotheism"
         ],
         "basis": "inference"
       },
@@ -3029,10 +3047,10 @@
         "basis": "open"
       },
       "experience": {
-        "yes": 5,
-        "no": 0.5,
+        "yes": 2,
+        "no": 1,
         "unsure": 1,
-        "why": "Direct experience is the primary source, though the stated contrast is with reasoning. The profile leaves room for doubt when a teaching contradicts an experience.",
+        "why": "Direct experience outranks abstract reasoning here. The source of a spiritual teaching could itself be experiential.",
         "basis": "inference"
       },
       "purpose": {
@@ -3884,10 +3902,13 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "One God supplies the stated explanation of creation.",
-        "basis": "inference"
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One God supplies the stated explanation of creation. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -3931,10 +3952,13 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "One God is the agent named throughout.",
-        "basis": "inference"
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One God is the agent named throughout. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -3978,10 +4002,13 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "The plan centers on a single God.",
-        "basis": "inference"
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The plan centers on a single God. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -3991,10 +4018,10 @@
         "basis": "missing"
       },
       "purpose": {
-        "yes": 5,
-        "no": 0.5,
+        "yes": 2,
+        "no": 1,
         "unsure": 1,
-        "why": "A planned direction is explicit for evolution, with some uncertainty about the whole cosmos. A person can accept a goal for evolution and remain unsure about a goal for the universe.",
+        "why": "Direction in evolution suggests a wider aim without establishing one for the entire cosmos.",
         "basis": "inference"
       },
       "rain": {
@@ -4025,10 +4052,13 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "The account consistently names one God.",
-        "basis": "inference"
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The account consistently names one God. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -4092,11 +4122,14 @@
         "basis": "missing"
       },
       "rain": {
-        "yes": 2,
+        "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "Active ancestral participation offers a possible mechanism, without specifying weather.",
-        "basis": "inference"
+        "why": "Access to spiritual guidance or hidden causes does not establish that a request can change the weather.",
+        "basis": "open",
+        "refs": [
+          "prayer"
+        ]
       },
       "simulation": {
         "yes": 1,
@@ -4186,11 +4219,14 @@
         "basis": "missing"
       },
       "rain": {
-        "yes": 2,
+        "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "There is a general pathway for influence. The entry does not specify rain or the four acts.",
-        "basis": "inference"
+        "why": "Access to spiritual guidance or hidden causes does not establish that a request can change the weather.",
+        "basis": "open",
+        "refs": [
+          "prayer"
+        ]
       },
       "simulation": {
         "yes": 1,
@@ -4288,10 +4324,13 @@
       },
       "simulation": {
         "yes": 1,
-        "no": 2,
+        "no": 1,
         "unsure": 1,
-        "why": "Spontaneous emergence weighs against an engineered world. A nested interpretation remains possible.",
-        "basis": "inference"
+        "why": "Spontaneous order does not settle whether a process can run within a simulation.",
+        "basis": "open",
+        "refs": [
+          "simulation"
+        ]
       }
     }
   },
@@ -4589,16 +4628,19 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "Genesis is presented as one God’s account.",
-        "basis": "inference"
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Genesis is presented as one God’s account. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
-        "yes": 0.2,
-        "no": 5,
-        "unsure": 0.8,
-        "why": "Scriptural authority is preferred to contrary evidence, though the entry specifically discusses scientific evidence.",
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Scripture outranks conflicting scientific claims. A personal experience is a different kind of conflict.",
         "basis": "inference"
       },
       "purpose": {
@@ -4636,10 +4678,13 @@
       },
       "one-god": {
         "yes": 5,
-        "no": 0.2,
-        "unsure": 0.8,
-        "why": "The account refers to one sovereign God.",
-        "basis": "inference"
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The account refers to one sovereign God. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -4732,8 +4777,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "Allowing AI to be God does not specify the number of gods.",
-        "basis": "open"
+        "why": "AI could be divine without being the sole possible deity.",
+        "basis": "open",
+        "refs": [
+          "monotheism"
+        ]
       },
       "experience": {
         "yes": 1,
@@ -4760,8 +4808,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
       }
     }
   },
@@ -4807,8 +4858,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
       }
     }
   },
@@ -4854,8 +4908,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": null,
-        "basis": "missing"
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
       }
     }
   },
@@ -5048,8 +5105,11 @@
         "yes": 1,
         "no": 1,
         "unsure": 1,
-        "why": "A conscious machine need not inhabit a simulation.",
-        "basis": "open"
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
       }
     }
   },

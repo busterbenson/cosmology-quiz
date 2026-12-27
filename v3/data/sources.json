@@ -62,5 +62,77 @@
   "tegmark": {
     "title": "Max Tegmark · The Mathematical Universe (sections II, III and VI)",
     "url": "https://arxiv.org/abs/0704.0646"
+  },
+  "cat": {
+    "title": "Components of the item selection algorithm in computerized adaptive testing",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968224/"
+  },
+  "pair": {
+    "title": "Approximation algorithms for the test cover problem",
+    "url": "https://pure.tue.nl/ws/files/2021610/559540.pdf#page=4"
+  },
+  "poll": {
+    "title": "Writing Survey Questions | Pew Research Center",
+    "url": "https://www.pewresearch.org/writing-survey-questions/"
+  },
+  "nat": {
+    "title": "Naturalism",
+    "url": "https://plato.stanford.edu/entries/naturalism/"
+  },
+  "anim": {
+    "title": "Animism",
+    "url": "https://www.anthroencyclopedia.com/entry/animism"
+  },
+  "spir": {
+    "title": "Americans’ spiritual beliefs | Pew Research Center",
+    "url": "https://www.pewresearch.org/religious-landscape-study/2023/12/07/spiritual-beliefs/"
+  },
+  "tune": {
+    "title": "Fine-Tuning",
+    "url": "https://plato.stanford.edu/entries/fine-tuning/"
+  },
+  "everett": {
+    "title": "Many-Worlds Interpretation of Quantum Mechanics",
+    "url": "https://plato.stanford.edu/entries/qm-manyworlds/"
+  },
+  "info": {
+    "title": "On the Origin of Gravity and the Laws of Newton",
+    "url": "https://arxiv.org/abs/1001.0785"
+  },
+  "tao": {
+    "title": "Daoist Philosophy | Internet Encyclopedia of Philosophy",
+    "url": "https://iep.utm.edu/daoismdaoist-philosophy/"
+  },
+  "bud": {
+    "title": "The Theory of Two Truths in India",
+    "url": "https://plato.stanford.edu/entries/twotruths-india/"
+  },
+  "ai": {
+    "title": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+    "url": "https://arxiv.org/abs/2308.08708"
+  },
+  "agn": {
+    "title": "Atheism and Agnosticism",
+    "url": "https://plato.stanford.edu/archives/fall2025/entries/atheism-agnosticism/"
+  },
+  "creation": {
+    "title": "Creation and Conservation",
+    "url": "https://plato.stanford.edu/entries/creation-conservation/index.html"
+  },
+  "dependence": {
+    "title": "Adjusting for Information Inflation Due to Local Dependency in Moderately Large Item Clusters",
+    "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/adjusting-for-information-inflation-due-to-local-dependency-in-moderately-large-item-clusters/3A1CAFB5794DB50916A060856137F218"
+  },
+  "history": {
+    "title": "Scientific Progress",
+    "url": "https://plato.stanford.edu/entries/scientific-progress/"
+  },
+  "earthage": {
+    "title": "Powell Expedition—Geologic Time. Then and Now. | U.S. Geological Survey",
+    "url": "https://www.usgs.gov/news/powell-expedition-geologic-time-then-and-now"
+  },
+  "flat": {
+    "title": "The Geopotential Surface",
+    "url": "https://nweb.ngs.noaa.gov/research/geopotential-datums/geopotential-surface.shtml"
   }
 }

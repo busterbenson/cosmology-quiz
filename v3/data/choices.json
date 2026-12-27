@@ -1,0 +1,492 @@
+[
+  {
+    "id": "god-belief",
+    "name": "Belief in God",
+    "status": "candidate",
+    "text": "Do you believe in God?",
+    "note": "Choose the closest fit. You can worship one deity and allow others to exist. Choosing the universe as God or source leaves the number of deities open.",
+    "features": [
+      "one-god"
+    ],
+    "options": [
+      {
+        "id": "one",
+        "text": "Yes, one and only one God.",
+        "effects": {
+          "one-god": "yes"
+        }
+      },
+      {
+        "id": "plural",
+        "text": "Yes, potentially more than one god or deity.",
+        "effects": {
+          "one-god": "plural"
+        }
+      },
+      {
+        "id": "source",
+        "text": "I think of the universe itself as God or source.",
+        "effects": {
+          "one-god": "source"
+        }
+      },
+      {
+        "id": "none",
+        "text": "No, I do not.",
+        "effects": {
+          "one-god": "none"
+        }
+      },
+      {
+        "id": "unsure",
+        "text": "I’m not sure.",
+        "effects": {
+          "one-god": "belief-unsure"
+        }
+      },
+      {
+        "id": "skip",
+        "text": "Skip",
+        "effects": {
+          "one-god": "skip"
+        }
+      }
+    ],
+    "responses": {
+      "plural": {
+        "feature": "one-god",
+        "judgments": {
+          "view_ec868f0c80": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_6343117ae0": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_e9fa319353": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_1e67503e51": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_da18c08275": {
+            "factor": 2,
+            "why": "Practice with several deities fits without settling belief about their independent existence."
+          },
+          "theism": {
+            "factor": 0.2,
+            "why": "Openness to additional gods is in strong tension with the explicit single God."
+          },
+          "view_b28bda1e73": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_d88c23add9": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_436c7d329e": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_d2d436b051": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_355510b16d": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_d1fe38d203": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_10b88d213e": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_913aa0bb28": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_9f498e0506": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_40fd6da7b9": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_276fda7085": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_dfa682a807": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          }
+        }
+      },
+      "source": {
+        "feature": "one-god",
+        "judgments": {
+          "view_d1fe38d203": {
+            "factor": 10,
+            "why": "Explicit identity between God and Nature."
+          },
+          "view_34d044f1db": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_d80070332c": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_3ddc1a78b4": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_4947866d0c": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_dcbac60557": {
+            "factor": 2,
+            "why": "Unity or divine manifestation fits some readings of source, without requiring the label God."
+          },
+          "view_412014dc41": {
+            "factor": 2,
+            "why": "Unity or divine manifestation fits some readings of source, without requiring the label God."
+          },
+          "view_355510b16d": {
+            "factor": 0.5,
+            "why": "The divine includes or exceeds the cosmos. Source language leaves some room for overlap."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.5,
+            "why": "The divine includes or exceeds the cosmos. Source language leaves some room for overlap."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.5,
+            "why": "The divine includes or exceeds the cosmos. Source language leaves some room for overlap."
+          },
+          "view_b28bda1e73": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_c661ecba66": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_d88c23add9": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_436c7d329e": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_276fda7085": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_dfa682a807": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "theism": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          }
+        }
+      },
+      "none": {
+        "feature": "one-god",
+        "judgments": {
+          "view_b28bda1e73": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_a4ac6eb045": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_c661ecba66": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_d88c23add9": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_436c7d329e": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_d2d436b051": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_ec868f0c80": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_355510b16d": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_6343117ae0": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_e9fa319353": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_1e67503e51": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_10b88d213e": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_913aa0bb28": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_9f498e0506": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_40fd6da7b9": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_276fda7085": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_dfa682a807": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "theism": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.2,
+            "why": "Divine emanation or active worship of deities strongly suggests belief."
+          },
+          "view_da18c08275": {
+            "factor": 0.2,
+            "why": "Divine emanation or active worship of deities strongly suggests belief."
+          },
+          "view_15ebba2dda": {
+            "factor": 0.5,
+            "why": "An initiator or an impersonal divine reality need not be called God."
+          },
+          "view_b22fedf7d0": {
+            "factor": 0.5,
+            "why": "An initiator or an impersonal divine reality need not be called God."
+          },
+          "view_d1fe38d203": {
+            "factor": 0.5,
+            "why": "An initiator or an impersonal divine reality need not be called God."
+          },
+          "view_03b8587bfe": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          },
+          "view_33a18f0ed7": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          },
+          "view_6972a18ed5": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          },
+          "view_ad459614b9": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          }
+        }
+      },
+      "belief-unsure": {
+        "feature": "one-god",
+        "judgments": {
+          "view_d62373f871": {
+            "factor": 1.25,
+            "why": "Agnosticism about ultimate claims supports uncertainty here, though each profile is broader than a single question about God."
+          },
+          "view_ae7edd1933": {
+            "factor": 1.25,
+            "why": "Agnosticism about ultimate claims supports uncertainty here, though each profile is broader than a single question about God."
+          },
+          "view_b28bda1e73": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_a4ac6eb045": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_c661ecba66": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_d88c23add9": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_436c7d329e": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_d2d436b051": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_ec868f0c80": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_355510b16d": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_6343117ae0": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_e9fa319353": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_1e67503e51": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_10b88d213e": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_913aa0bb28": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_9f498e0506": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_40fd6da7b9": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_276fda7085": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_dfa682a807": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "theism": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.8,
+            "why": "Divine emanation or worship suggests belief while allowing some uncertainty."
+          },
+          "view_da18c08275": {
+            "factor": 0.8,
+            "why": "Divine emanation or worship suggests belief while allowing some uncertainty."
+          }
+        },
+        "kind": "unsure"
+      }
+    }
+  },
+  {
+    "id": "physical-reality",
+    "name": "Physical reality",
+    "status": "candidate",
+    "text": "Which of these go all the way down to the foundations of reality?",
+    "note": "Treat matter and energy as one pair, space and time as another. Other things, including consciousness, could be just as fundamental. Answer separately if a pair doesn’t fit.",
+    "features": [
+      "physical",
+      "spacetime"
+    ],
+    "options": [
+      {
+        "id": "both",
+        "text": "All four are basic.",
+        "effects": {
+          "physical": "yes",
+          "spacetime": "yes"
+        }
+      },
+      {
+        "id": "stuff",
+        "text": "Matter and energy are basic. Space and time come from something deeper.",
+        "effects": {
+          "physical": "yes",
+          "spacetime": "no"
+        }
+      },
+      {
+        "id": "stage",
+        "text": "Space and time are basic. Matter and energy come from something deeper.",
+        "effects": {
+          "physical": "no",
+          "spacetime": "yes"
+        }
+      },
+      {
+        "id": "neither",
+        "text": "Neither pair is basic.",
+        "effects": {
+          "physical": "no",
+          "spacetime": "no"
+        }
+      },
+      {
+        "id": "unsure",
+        "text": "I’m unsure about both.",
+        "effects": {
+          "physical": "unsure",
+          "spacetime": "unsure"
+        }
+      },
+      {
+        "id": "skip",
+        "text": "Skip both",
+        "effects": {
+          "physical": "skip",
+          "spacetime": "skip"
+        }
+      }
+    ]
+  }
+]

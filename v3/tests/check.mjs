@@ -66,8 +66,8 @@ assert.equal(by('It from Bit','physical').yes,0.1);
 assert.equal(by('It from Bit','physical').no,10);
 const oneNo=[['only-one-god','no']];
 const afterNo=m.preview(oneNo,m.prompts.get('matter-energy')).no;
-assert.equal(m.tally(oneNo).viable,size-13);
-assert.deepEqual([afterNo.out,afterNo.back,afterNo.viable],[4,8,size-9]);
+assert.equal(m.tally(oneNo).viable,size-1);
+assert.deepEqual([afterNo.out,afterNo.back,afterNo.viable],[4,1,size-4]);
 const shadow=model({...data,worldviews:worldviews.map((v,i)=>({...v,name:'anonymous',family:'random'+i,family_id:'changed',afterlife:null}))});
 const alternative={...questions[0],id:'another-phrasing'};
 const alt=model({...data,questions:[...questions,alternative]});
@@ -134,15 +134,15 @@ function check(history) {
 check([]);
 assert.equal(paths,4096);
 const uncertain=m.tally(questions.map(q=>[q.id,'unsure']));
-assert.equal(uncertain.viable,size-3);
-assert.equal(uncertain.rows.filter(r=>r.score===1).length,65);
-for (const [name,key] of [
-  ['Modern Deism','one-god'], ['Divine Qualities in Creation','one-god'],
-  ['Mystical Pantheism','experience'], ['Purposeful Direction','purpose'],
-  ['Consciousness-Focused','rain'], ['Nested Realities','simulation']
+assert.equal(uncertain.viable,size-2);
+assert.equal(uncertain.rows.filter(r=>r.score===1).length,78);
+for (const [name,key,yes] of [
+  ['Modern Deism','one-god',2], ['Divine Qualities in Creation','one-god',5],
+  ['Mystical Pantheism','experience',2], ['Purposeful Direction','purpose',2],
+  ['Consciousness-Focused','rain',2], ['Nested Realities','simulation',5]
 ]) {
   const c=by(name,key);
-  assert.deepEqual([c.yes,c.unsure],[5,1]);
+  assert.deepEqual([c.yes,c.unsure],[yes,1]);
 }
 assert.equal(uncertain.rows.filter(r=>r.score===2.5).length,2);
 assert.deepEqual(m.tally(questions.map(q=>[q.id,'skip'])).rows,m.tally().rows);

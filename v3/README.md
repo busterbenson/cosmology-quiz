@@ -1,83 +1,62 @@
-# Constellation Lab · Six opening questions
+# Constellation Lab · V3
 
-The research branch starts with six questions, six distinct features and 107 individual descriptions. The first 98 records are the reference set. Nine are proposals. The table below shows each Yes and No answer in isolation. Start all scores at 1.
+The lab starts with six reviewed questions. Select **Restart with candidates** for 24 additional questions and two multiple-choice alternatives. No production route imports the lab. Current counts, the ranges of all 107 profiles and the effects of every multiple-choice answer are in the [generated audit](AUDIT.md).
 
-| Feature | Answer | At or below 0.25 | Moved | Unchanged | Boosted | Lowered | Strong |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Physical foundations | Yes | 14 | 31 | 76 | 9 | 22 | 18 |
-| | No | 4 | 27 | 80 | 23 | 4 | 18 |
-| One and only one God | Yes | 5 | 26 | 81 | 18 | 8 | 21 |
-| | No | 13 | 24 | 83 | 8 | 16 | 18 |
-| Experience over teaching | Yes | 2 | 21 | 86 | 19 | 2 | 6 |
-| | No | 3 | 6 | 101 | 2 | 4 | 5 |
-| Cosmic purpose | Yes | 1 | 17 | 90 | 16 | 1 | 4 |
-| | No | 2 | 11 | 96 | 5 | 6 | 3 |
-| Influencing rain | Yes | 0 | 15 | 92 | 6 | 9 | 1 |
-| | No | 0 | 10 | 97 | 9 | 1 | 0 |
-| Simulated world | Yes | 0 | 4 | 103 | 4 | 0 | 4 |
-| | No | 4 | 5 | 102 | 1 | 4 | 4 |
-
-Moved includes every score that changed. Strong means a multiplier at or below 0.2 or at or above 5. No prompt moves the two-thirds target of 72 views on both branches. Physical foundations moves 14 out on Yes. Exactly one God moves 5 out on Yes and 13 on No, the largest minimum across both answers. Eleven of the 13 rely on inferred exclusivity and need further review.
-
-## Mathematical Universe Hypothesis
-
-Search for “Tegmark” to inspect this proposal. [The Mathematical Universe](https://arxiv.org/abs/0704.0646) identifies physical reality with a mathematical structure. The physical foundations question allows more than one basic ingredient. A Yes multiplies this score by 0.5 and a No by 2. This is a provisional inference. The hypothesis allows simulations without requiring one. All five other features stay neutral. Wheeler’s It from Bit has its own record and stronger physical factors of 0.1 and 10.
-
-## Uncertainty and skipping
-
-“I’m not sure” uses an explicit multiplier stored for each view and feature. The initial editorial rule assigns 0.5 for a defining commitment in either direction (10), 0.8 for strong support (5), and 1 otherwise. The engine reads each value independently. Six exceptions keep Unsure at 1 despite a 5 on Yes. Modern Deism and Divine Qualities in Creation leave the exact count of gods unresolved. Mystical Pantheism, Purposeful Direction and Consciousness-Focused address related claims without resolving the specific question. Nested Realities explicitly describes a suspicion. Each exception is documented in the corresponding judgment. Use 2 for direct support for withholding judgment and 1.25 for indirect support. Mystical Agnosticism and Epistemological Agnosticism receive 2 on physical foundations and 1.25 on exactly one God. Their general doubt about ultimate reality is less specific to the number of gods. These are provisional interpretations. Missing evidence always stays neutral.
-
-| Feature | ×0.5 | ×0.8 | ×1 | ×1.25 | ×2 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Physical foundations | 15 | 3 | 87 | 0 | 2 |
-| Exactly one God | 6 | 13 | 86 | 2 | 0 |
-| Experience over teaching | 1 | 4 | 102 | 0 | 0 |
-| Cosmic purpose | 1 | 2 | 104 | 0 | 0 |
-| Influencing rain | 0 | 0 | 107 | 0 | 0 |
-| Simulated world | 3 | 0 | 104 | 0 | 0 |
-
-Skip advances without changing scores. Revisit it through the answer history. Ranking still compares Yes and No. Six Unsure answers leave 104 viable and give two views a score of 2.5. The two boosts can reflect the same underlying uncertainty, so treat that lead cautiously.
-
-## Temporary cutoff
-
-Only scores above 0.25 guide question selection. Every worldview keeps receiving multipliers, including those at or below the cutoff. A higher score restores its influence immediately. The filters show which views would leave or return on either answer.
-
-- A No to exactly one God leaves 94 viable. A second No to physical foundations restores eight and moves four out, leaving 98.
-- Divine Qualities in Creation allows matter to be fundamental while expressing divine qualities. Yes to physical foundations now leaves its score at 1. A No to exactly one God then takes it to 0.5.
-- A score of 0.25 counts as out for now. Two 0.5 multipliers reach the line. A subsequent 2 brings the score to 0.5.
-
-## Inspect the evidence
-
-From the repository root, run the tests and serve the lab locally.
+From the repository root run the following commands.
 
 ```sh
 node v3/tests/check.mjs
+node v3/tests/pairs.mjs
+node v3/tests/lab.mjs
+node v3/tests/candidates.mjs > v3/AUDIT.md
 python3 -m http.server 8080 --bind 127.0.0.1 --directory v3
 ```
 
-Open [the lab](http://127.0.0.1:8080/). Pick a feature in the comparison table to try it first. Preview any scored answer, inspect a dot or a name, revisit earlier answers, or export all 642 judgments as CSV. Once the interview has started, the table reports exits and movement among currently viable views. Previously low scores continue to update and can return. The earlier V2 context remains outside this dataset. No production route imports the experimental lab.
+Open the [reviewed six](http://127.0.0.1:8080/) or the [candidate lab](http://127.0.0.1:8080/?candidates=1). Select a question to preview Yes, No and Unsure. Select a dot for the profile, rationale and references. Use the history to revisit an answer. The CSV exports every feature and profile, including neutral cells and alternative weights. Switching banks starts a new interview.
 
-## Data and review method
+## What makes a question useful?
 
-- [Questions](data/questions.json) link to [features](data/features.json) by ID. Wording variants can point to one feature. The engine counts each feature once. The current test deliberately pins the six-feature review set.
-- [Worldviews](data/worldviews.json) provide each entry's individual evidence. Entries with similar names are distinct by ID. Family, naming, [terminology](data/terminology.json) and afterlife metadata never contribute factors.
-- [Judgments](data/scores.json) give independent Yes, No and Unsure multipliers, a row scope, and a rationale when evidence is relevant. A cell marked missing means the profile is silent. An open cell records why competing readings remain possible. Both receive 1 on Yes and No. [Context references](data/sources.json) clarify specific distinctions where linked. The primary material is the individual quiz description. These are provisional editorial assessments, not empirical probabilities or validated claims about all practitioners.
-- Of 642 decisions, 26 identify core claims and 94 are inferences. Another 157 explicitly leave both answers open and 365 lack evidence. Across the six, 37 views have no directional score. Remaining neutral is no evidence of a match.
-- Use 10 for a defining match, 5 for strong support and 2 for a lean. Use 0.5 for tension, 0.2 for strong tension and 0.1 for a direct conflict. Zero is reserved for irreversible exclusions and is unused. The three scored answers can differ in strength. The product can exceed 10. There is no normalization against other views.
-- Rank each question by the smaller of the Yes and No exit counts, then the smaller strong count, then the smaller moved count. These are measures of separation within this draft. They do not validate the wording. Each person can land near multiple views.
-- The check runs all 4,096 combinations of Yes, No, Unsure and Skip. It verifies products against independent integer fractions, reverses answer order, replaces family and name metadata, checks threshold and recovery behavior, and tests the distinct claims of individual profiles.
+The same question can do several jobs. The lab offers five sort orders. Live comparisons use the remaining viable profiles. The last two measures evaluate the design of the bank and stay fixed as you answer.
 
-## Pairs of questions
+| Measure | What it tells you |
+|---|---|
+| Minimum exits | On the weaker of Yes and No, how many currently viable profiles fall to 0.25 or below? This is the default. Ties favor strong evidence, then movement. |
+| Minimum movement | How many viable profiles change at all on the weaker branch? |
+| Live pair separation | How many pairs of viable profiles get different multipliers, even on the less separating branch? A small difference counts as much as a large one. |
+| Newly reaching both thresholds | How many additional profiles could reach both ≤0.25 and ≥4 on different answer paths? The table also reports each endpoint separately. Filter the profiles by this measure to see their names. |
+| Ties split | How many pairs with identical Yes, No and Unsure patterns now differ on at least one response? Two profiles can still tie on a particular interview. |
 
-Run `node v3/tests/pairs.mjs` for 15 fixed pairs and 150 plans that can choose a different second question for each first answer. Counts show how many scores are at or below 0.25 after both answers, including recovery. The mean gives each of the four substantive answer paths equal weight. The test does not add any new prompts.
+Each candidate is compared with the six reviewed features. A reviewed feature is compared with the other five. Counts across questions overlap. The lab marks related questions, including ones already reviewed. They can still be asked together for experiments. Correlated evidence can exaggerate scores.
 
-| First | Second after Yes | Second after No | YY | YN | NY | NN |
-|---|---|---|---:|---:|---:|---:|
-| Physical foundations | Simulation | Simulation | 13 | 17 | 4 | 7 |
-| Physical foundations | Experience | Experience | 16 | 17 | 5 | 7 |
-| Physical foundations | One God | One God | 14 | 23 | 9 | 9 |
-| One God | Physical foundations | Physical foundations | 14 | 9 | 23 | 9 |
+The approach borrows [content balancing in adaptive testing](https://pmc.ncbi.nlm.nih.gov/articles/PMC5968224/) and [pair separation in the test cover problem](https://pure.tue.nl/ws/files/2021610/559540.pdf#page=4). Research on [dependence between items](https://www.cambridge.org/core/journals/psychometrika/article/abs/adjusting-for-information-inflation-due-to-local-dependency-in-moderately-large-item-clusters/3A1CAFB5794DB50916A060856137F218) motivates the overlap warnings. Without response data we cannot estimate answer frequencies or claim calibrated information gain. The [Pew questionnaire guidance](https://www.pewresearch.org/writing-survey-questions/) motivates testing the compound forms against their separate versions.
 
-Physical foundations and One God give the strongest minimum in either order. Their weakest path leaves 98 viable. For a single multiple-choice question, count each option separately and retain the weakest one. One selection cannot establish that every unselected idea was rejected.
+## Multiple choice
 
-With the current wording, each of these two questions ranks first after either substantive answer to the other. The final scores for a given pair of answers are identical in either order. On two Yes answers, 93 views remain above the cutoff, but none gets a boost from both. The questions alone cannot establish that a respondent identifies God with the physical universe.
+Open **Try multiple choice** before answering a related question. [Options](data/choices.json) carry explicit feature effects. The engine counts each feature once, including across variants. Selecting a joint answer produces one history entry. Omitted features stay available. Skip uses a neutral multiplier and retires the listed features. Undo restores them.
+
+- **Do you believe in God?** uses the proposed six responses. Exactly one reuses the Yes weight. Plurality permits several gods or deities, including worship of one while accepting others. The universe as God or source leaves the count unresolved. Disbelief differs from plurality. Doubt about existence differs from doubt about exclusivity. These responses replace the count weight with an explicit per-profile factor, with 1 as the default. They do not infer a maker or the purpose of creation.
+- **Physical reality** is a new reconstruction. It crosses matter and energy with space and time. Each complete option has the same score as the two separate answers. Respondents uncertain about only one part can use the separate prompts. Neither version excludes consciousness from also being basic.
+
+The audit treats the multiple-choice questions as alternatives and reports them separately. The bank ranges refer to the single-feature questions. They do not assume that all 30 will be asked in ten turns.
+
+## Weight review
+
+[Profiles](data/worldviews.json) contain 98 reference descriptions and nine proposals. Nothing is inferred from family, aliases or metadata. [Questions](data/questions.json) map to [features](data/features.json) by ID. [Reviewed judgments](data/scores.json) and [candidate judgments](data/candidates.json) use stable profile IDs. Every missing candidate pair expands to three neutral weights. Open means that there is a reason to leave a question unsettled. Missing means there is insufficient evidence.
+
+Each score starts at 1. Yes and No can independently use 0, 0.1, 0.2, 0.5, 1, 2, 5 or 10. Reserve 10 and 0.1 for defining matches and contradictions. Use 5 and 0.2 for strong evidence, 2 and 0.5 for weaker evidence. Zero is irreversible and unused. Unsure uses 0.5, 0.8, 1, 1.25 or 2. An open position alone earns no bonus. At or below 0.25 a profile stops guiding selection but continues scoring and can recover. Scores are unnormalized editorial judgments.
+
+The review changed 25 of the original 642 weight triples. Of the 365 previously missing cells, nine now have explicit neutral rationales. The remaining 356 stay neutral for lack of support. Candidate judgments include 209 directional assignments, 42 explicit open cases and 2,317 neutral defaults. Three profiles still have no movement across the 30 binary prompts, namely Philosophical Dualism, Robotheism and Effective accelerationism.
+
+### Evidence boundaries
+
+- [Creation and conservation](https://plato.stanford.edu/entries/creation-conservation/index.html) differ conceptually. Naming a maker need not rule out every other god. Naming a purpose for evolution need not give the entire universe a purpose.
+- [Panpsychism](https://plato.stanford.edu/entries/panpsychism/) raises the problem of combining small subjects. A particle having experience does not imply that a stone has one unified experience. [Personhood in animism](https://www.anthroencyclopedia.com/entry/animism) is another distinct claim.
+- [Spiritual beliefs](https://www.pewresearch.org/religious-landscape-study/2023/12/07/spiritual-beliefs/) about spirits, ancestors and landscapes can be asked separately. Receiving a message does not establish that asking for rain changes the weather.
+- [Kant’s account of space and time](https://plato.stanford.edu/entries/kant-transcendental-idealism/) and [emergent space](https://arxiv.org/abs/1001.0785) can support the same answer for different reasons. [Mathematical identity](https://arxiv.org/abs/0704.0646) is stronger than using mathematics to explain physics.
+- A meaningful AI interaction does not establish [machine consciousness](https://arxiv.org/abs/2308.08708). A historical or scientific claim appearing in a profile does not establish its truth. See [sources](data/sources.json) and the links in the lab.
+
+The literature informs the distinctions. It does not supply numerical multipliers or validate the quiz. Compare the capped sensitivity run in the audit. Before promotion, check how people understand “source,” “natural,” and “basic,” how often they choose Skip, and whether joint questions hide mixed answers.
+
+## Verification
+
+The base checks cover 4,096 paths, answer order, recovery and alternate phrasings. Pair checks cover 15 fixed pairs and 150 adaptive plans. Candidate checks exercise all profile bounds, question previews, response mappings, duplicate prevention and source IDs. Lab tests run the UI handlers against a simulated DOM and inspect CSV output.

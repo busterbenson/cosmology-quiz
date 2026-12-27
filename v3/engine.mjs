@@ -6,7 +6,7 @@ export const factors = [0, 0.1, 0.2, 0.5, 1, 2, 5, 10];
 export const unsureFactors = [0.5, 0.8, 1, 1.25, 2];
 export const answers = ['yes', 'no', 'unsure', 'skip'];
 
-export function model({ worldviews, questions, features, scores }) {
+export function model({ worldviews, questions, features, scores, choices=[] }) {
   function byId(items) {
     const ids = new Map(items.map(item => [item.id, item]));
     if (ids.size !== items.length || items.some(item => !item.id)) throw Error('Duplicate or empty ID');
@@ -15,6 +15,35 @@ export function model({ worldviews, questions, features, scores }) {
   const views = byId(worldviews), prompts = byId(questions), topics = byId(features);
   for (const q of questions) {
     if (!topics.has(q.feature_id) || q.answers.join() !== answers.join()) throw Error('Invalid question '+q.id);
+  }
+  // Compound choices are optional alternatives to the single-feature prompts.
+  // Resolve only explicitly listed effects. An omitted feature remains available.
+  const alternatives=byId(choices);
+  for(const q of choices){
+    if(prompts.has(q.id)||!q.features.length||new Set(q.features).size!==q.features.length||
+       q.features.some(k=>!topics.has(k))) throw Error('Invalid compound question '+q.id);
+    const options=byId(q.options);
+    for(const [name,r] of Object.entries(q.responses||{})){
+      if(answers.includes(name)||!q.features.includes(r.feature))throw Error('Invalid response '+name);
+      for(const [id,c] of Object.entries(r.judgments)){
+        if(!views.has(id)||!(r.kind==='unsure'?unsureFactors:factors).includes(c.factor)||!c.why?.trim())throw Error('Invalid choice judgment '+id);
+      }
+    }
+    if(options.size<3||!options.has('skip')||!options.has('unsure'))throw Error('Missing fallback '+q.id);
+    for(const opt of q.options){
+      const entries=Object.entries(opt.effects);
+      if(!entries.length||entries.some(([k,a])=>!q.features.includes(k)||(!answers.includes(a)&&q.responses?.[a]?.feature!==k))||
+         (['skip','unsure'].includes(opt.id)&&q.features.some(k=>opt.effects[k]!==opt.id && !(opt.id==='unsure'&&q.responses?.[opt.effects[k]]?.kind==='unsure'))))
+        throw Error('Invalid effects '+q.id);
+    }
+  }
+  function effects(qid,a){
+    const q=prompts.get(qid);
+    if(q&&answers.includes(a))return [[q.feature_id,a]];
+    const option=alternatives.get(qid)?.options.find(o=>o.id===a);
+    if(!option)throw Error('Unknown question or answer');
+    return Object.entries(option.effects).map(([key,response])=>
+      [key,response,alternatives.get(qid).responses?.[response]?.judgments]);
   }
   if (Object.keys(scores).length !== views.size) throw Error('Wrong roster size');
   for (const id of views.keys()) {
@@ -30,18 +59,16 @@ export function model({ worldviews, questions, features, scores }) {
   }
   function tally(history = []) {
     const used = new Set();
-    const steps = history.map(([qid, a]) => {
-      const q = prompts.get(qid);
-      if (!q || !answers.includes(a)) throw Error('Unknown question or answer');
-      if (used.has(q.feature_id)) throw Error('A feature can contribute only once');
-      used.add(q.feature_id);
-      return [q.feature_id, a];
-    });
+    const steps=history.flatMap(([qid,a])=>effects(qid,a));
+    for(const [key] of steps){
+      if(used.has(key))throw Error('A feature can contribute only once');
+      used.add(key);
+    }
     const rows = worldviews.map(({id}) => {
       let value = 1, changes = 0;
-      for (const [key, answer] of steps) {
+      for (const [key, answer, custom] of steps) {
         if (answer === 'skip') continue;
-        const factor = scores[id].judgments[key][answer];
+        const factor = custom ? (custom[id]?.factor??1) : scores[id].judgments[key][answer];
         if (factor !== 1) changes++;
         value *= factor;
       }
@@ -71,5 +98,20 @@ export function model({ worldviews, questions, features, scores }) {
     return questions.filter(q=>!used.has(q.feature_id)).map(q=>preview(history,q))
       .sort((a,b)=>b.weak-a.weak || b.strong-a.strong || b.reach-a.reach);
   }
-  return {views,prompts,topics,scores,tally,rank,preview};
+  function choicePreviews(history=[]){
+    const now=tally(history);
+    return choices.filter(q=>q.features.every(k=>!now.used.has(k))).map(q=>{
+      const options=q.options.map(opt=>{
+        const result=tally([...history,[q.id,opt.id]]);
+        const count=fn=>result.rows.filter((r,i)=>fn(now.rows[i].score,r.score)).length;
+        return {...opt,...result,
+          out:count((x,y)=>isViable(x)&&!isViable(y)),
+          back:count((x,y)=>!isViable(x)&&isViable(y)),
+          changed:count((x,y)=>isViable(x)&&x!==y)};
+      });
+      const substantive=options.filter(o=>!['unsure','skip'].includes(o.id));
+      return {q,options,weak:Math.min(...substantive.map(o=>o.out))};
+    });
+  }
+  return {views,prompts,topics,scores,tally,rank,preview,alternatives,choicePreviews};
 }
