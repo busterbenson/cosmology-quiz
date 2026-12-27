@@ -838,7 +838,17 @@
       }
     ],
     "ai-mind": [],
-    "humanism": []
+    "humanism": [],
+    "mathematical-universe": [
+      {
+        "role": "reality",
+        "term": "physical universe"
+      },
+      {
+        "role": "reality",
+        "term": "mathematical structure"
+      }
+    ]
   },
   "context": [
     {

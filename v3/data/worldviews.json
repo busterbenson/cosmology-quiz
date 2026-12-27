@@ -1965,5 +1965,29 @@
       "review": "unspecified",
       "tags": []
     }
+  },
+  {
+    "id": "mathematical-universe",
+    "name": "Mathematical Universe Hypothesis",
+    "family": "Mathematical cosmology",
+    "status": "proposal",
+    "aliases": [
+      "Max Tegmark",
+      "Tegmark’s Mathematical Universe",
+      "MUH"
+    ],
+    "naming": "Established term",
+    "name_review": "Max Tegmark names this hypothesis in The Mathematical Universe. The name refers to the claim that physical reality itself is mathematical.",
+    "sources": [
+      {
+        "label": "Max Tegmark · The Mathematical Universe (sections II, III and VI)",
+        "url": "https://arxiv.org/abs/0704.0646"
+      }
+    ],
+    "description": "You think the physical universe itself is a mathematical structure. Particles, observers and the relationships between them all belong to that structure. It can exist without an outside computer running it.",
+    "afterlife": {
+      "review": "unspecified",
+      "tags": []
+    }
   }
 ]
