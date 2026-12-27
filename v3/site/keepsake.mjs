@@ -1,3 +1,4 @@
+import {patterns} from './patterns.mjs';
 import {encodeLight,decodeLight,reader,resultList,legend} from './affinity.mjs';
 import {voices} from './voices.mjs';
 import {sky,imageCard,comparison} from './atlas.mjs';
@@ -9,8 +10,8 @@ export async function api(action,body){
 export async function restore(root,views,esc){
   const hash=typeof location==='undefined'?'':location.hash;
   if(hash==='#atlas'){
-    root.innerHTML='<section class="explorer"><small>THE INTERACTIVE ATLAS</small><h1>Which ideas are neighbors?</h1><p>Explore all 107 worldviews. Gold is your starting point. Tap any other star to see what they share, or use the two menus below.</p><canvas aria-label="Worldview atlas. Use the comparison menus below to explore every star."></canvas>'+comparison+'<a class="again" href="/">Find my own constellation →</a></section>';
-    sky(root,[],null,true);
+    root.innerHTML='<section class="explorer"><small>THE INTERACTIVE ATLAS</small><h1>Which ideas are neighbors?</h1><p>Explore all 107 worldviews. Gold is your starting point. Tap another star to compare, then its name for details, or use the two menus below.</p><canvas aria-label="Worldview atlas. Use the comparison menus below to explore every star."></canvas>'+comparison+'<a class="again" href="/">Find my own constellation →</a></section>';
+    sky(root,[],null,true,null,reader(root,views,null,esc,[],undefined,true));
     return;
   }
   if(hash.startsWith('#withdraw=')){
@@ -30,7 +31,7 @@ export async function restore(root,views,esc){
     const levels=decodeLight(glow);
     const selected=ids.map(id=>views.find(v=>v.id===id));
     if(!selected.length||selected.some(v=>!v))throw Error();
-    root.innerHTML=heading(selected,favorite,esc,true)+imageCard+legend(levels)+resultList(selected,favorite,levels,esc)+comparison+
+    root.innerHTML=heading(selected,favorite,esc,true)+imageCard+legend(levels)+resultList(selected,favorite,levels,esc)+patterns(levels,esc)+comparison+
       '<a class="again" href="/">Find my own constellation →</a>';
     sky(root,selected,favorite,false,levels,reader(root,views,levels,esc));
   }catch{
@@ -53,7 +54,7 @@ export function gift(root,views,favorite,esc,change,catalog,rows,evidence){
     '<button id="copyLink">Copy secret link</button><p id="urlStatus" role="status"></p>'+
     '<form id="mail"><label for="email">Email my results to me</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">'+
     '<button class="secondary">Email my link</button><p role="status"></p><p class="hint">Buster’s Google Form saves your address and link for delivery.</p></form></section></div>'+
-    resultList(views,favorite,levels,esc)+comparison;
+    resultList(views,favorite,levels,esc)+patterns(levels,esc)+comparison;
   sky(box,views,favorite,false,levels,reader(box,catalog,levels,esc,rows,evidence));
   box.querySelector('#change').onclick=change;
   const shareGlow=box.querySelector('#glow');

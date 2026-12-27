@@ -1,3 +1,4 @@
+import {affinity} from './affinity.mjs';
 import {stars,labels,links} from './stars.mjs';
 import {voices} from './voices.mjs';
 
@@ -17,6 +18,14 @@ export function compare(i,j){
  const shared=terms.filter(t=>t.a>1&&t.b>1).sort((x,y)=>Math.min(y.a,y.b)-Math.min(x.a,x.b))[0];
  const contrast=terms.filter(t=>Math.max(t.a,t.b)>1&&Math.min(t.a,t.b)<=1).sort((x,y)=>Math.abs(Math.log(y.a/y.b))-Math.abs(Math.log(x.a/x.b)))[0];
  return {shared,contrast};
+}
+export function appearance(level){
+ const t=Math.max(0,(level-16)/15);
+ const blue=level>=30;
+ const core=level<=12?'rgb('+Math.round(164+4*level)+',120,134)':
+  level<16?'#9293ab':level===16?'#a3abc6':blue?'#9ccaff':
+  'rgb('+Math.round(162+46*t)+','+Math.round(172+49*t)+','+Math.round(198+39*t)+')';
+ return {core,blue,radius:level<=16?4+level*.15:6.5+6*t*t,glow:t*t};
 }
 function draw(canvas,ids,favorite,exploring,levels){
  const height=exploring?1330:1390+ids.length*78;
@@ -54,13 +63,11 @@ function draw(canvas,ids,favorite,exploring,levels){
  for(const [i,[x,y]] of coords.entries()){
   if(levels){
    const level=levels[stars[i].id];
-   const t=Math.max(0,(level-16)/15);
-   const color=level===16?'#a3abc6':level<16?'rgba(159,151,190,'+(.26+.025*level)+')':'#affff1';
-   const radius=level<=16?3+.25*level:8+t*9;
-   if(t>0)haze(x,y,25+62*t,'rgba(81,255,226,'+(.12+.68*t)+')');
+   const {core,blue,radius,glow}=appearance(level);
+   if(glow>0)haze(x,y,18+42*glow,'rgba('+(blue?'91,160,255,':'167,188,235,')+(.05+.4*glow)+')');
    if(!set.has(i)){
-    dot(x,y,radius,color);
-    if(t>.25)spark(x,y,16+22*t,white);
+    dot(x,y,radius,core);
+    if(blue)spark(x,y,24,'#b7dcff');
    }
    continue;
   }
@@ -71,17 +78,17 @@ function draw(canvas,ids,favorite,exploring,levels){
   const [x,y]=coords[i],chosen=favorite&&j===0,color=chosen?gold:ice;
   if(!levels)haze(x,y,68,chosen?'#ffc65890':'#78e4dc68');
   if(levels){
-   const t=Math.max(0,(levels[stars[i].id]-16)/15);
-   dot(x,y,23,'#101830');dot(x,y,20,'rgb('+Math.round(99+156*t)+',255,240)');
+   const {core}=appearance(levels[stars[i].id]);
+   dot(x,y,22,'#101830');dot(x,y,19,core);
   }else{dot(x,y,22,color);dot(x,y,19,'#101830');}
   text(String(j+1),x,y+11,'bold 30px sans-serif',levels?'#0a2430':color,42);
   if(chosen){c.beginPath();c.arc(x,y,26,0,angle);c.strokeStyle=gold;c.lineWidth=4;c.stroke();}
  });
  if(exploring)return;
  text(levels?'Brighter stars match more strongly.':'Nearby stars often favor similar answers.',600,1310,'34px Georgia',white);
- text(levels?'Dim · tension      Steady · neutral      Bright · support':'Lines connect neighbors with shared support.',600,1350,'29px Georgia','#c8c5de');
+ text(levels?'Rose ≤ 0.25×      Gray · neutral      Blue · strongest':'Lines connect neighbors with shared support.',600,1350,'29px Georgia','#c8c5de');
  ids.forEach((i,j)=>{
-  const y=1426+78*j,color=j===0&&favorite?gold:ice;
+  const y=1426+78*j,color=j===0&&favorite?gold:levels?appearance(levels[stars[i].id]).core:ice;
   text(String(j+1).padStart(2,'0'),104,y,'30px monospace',color);
   text(stars[i].name,164,y,'41px Georgia',color,820,'left');
   if(j===0&&favorite)text('MY PICK',1050,y,'25px monospace',color);
@@ -95,7 +102,7 @@ function panel(parent,ids,exploring){
  panel.innerHTML='<h2>What connects these ideas?</h2><p>Nearby stars tend to favor similar answers. Lines mark pairs with a shared answer. '+(exploring?'Tap a star to compare it with the first idea.':'Use the menus to compare any two views.')+'</p>'+
  '<div class="pair">'+['First idea','Compare with'].map((t,k)=>'<div><label for="star'+k+'">'+t+'</label><select id="star'+k+'">'+order.map(option).join('')+'</select><p class="voice"></p></div>').join('')+'</div>'+
  '<div class="reading" aria-live="polite"></div><div class="neighbors"></div>'+
- '<details class="method"><summary>How to read the sky</summary><p>Every person gets the same map. Numbers identify the ideas in the key. '+(exploring?'Gold marks the first idea and mint marks the second.':'Gold marks your pick and mint marks other matches.')+' Left, right, up and down have no fixed meaning. Distant stars can still share beliefs.</p><p>We compare how 107 possible answers affect each worldview (70%), which questions matter to it (20%) and broad themes (10%). A two-dimensional projection keeps many close neighbors together. A line requires both similar profiles and at least one answer that supports both. Missing lines can mean sparse evidence.</p></details>';
+ '<details class="method"><summary>How to read the sky</summary><p>Every person gets the same map. Numbers identify the ideas in the key. '+(exploring?'Gold marks the first idea and mint marks the second.':'Gold marks your pick. Numbered stars appear in the key.')+' Left, right, up and down have no fixed meaning. Distant stars can still share beliefs.</p><p>We compare how 107 possible answers affect each worldview (70%), which questions matter to it (20%) and broad themes (10%). A two-dimensional projection keeps many close neighbors together. A line requires both similar profiles and at least one answer that supports both. Missing lines can mean sparse evidence.</p></details>';
  const [first,second]=panel.querySelectorAll('select');
  const fields=panel.querySelectorAll('.voice');
  const refresh=()=>{
@@ -123,7 +130,7 @@ function panel(parent,ids,exploring){
  refresh();
  return i=>{
   if(i===+first.value)return;
-  second.value=i;refresh();panel.scrollIntoView({block:'start'});
+  second.value=i;refresh();
  };
 }
 export const comparison='<section class="compare"></section>';
@@ -132,12 +139,35 @@ export function sky(parent,views,favorite,exploring=false,levels=null,openStar=n
  if(!canvas?.getContext)return;
  const all=views.map(v=>byID.get(v.id)),ids=all.slice(0,10);
  const pick=panel(parent,all,exploring);
+ const frame=document.createElement('div');
+ frame.className='starframe';
+ canvas.replaceWith(frame);frame.append(canvas);
+ const tip=document.createElement('button');
+ tip.type='button';tip.className='starname';tip.hidden=true;
+ frame.append(tip);
+ let active;
+ const hide=()=>{tip.hidden=true;active=undefined;};
+ tip.onclick=()=>openStar?.(active);
+ frame.onkeydown=e=>{if(e.key==='Escape')hide();};
  const hit=e=>{
   const rect=e.currentTarget.getBoundingClientRect(),scale=width/rect.width;
   const x=(e.clientX-rect.left)*scale,y=(e.clientY-rect.top)*scale;
   let best=48,index;
   coords.forEach(([a,b],i)=>{const d=Math.hypot(a-x,b-y);if(d<best){index=i;best=d;}});
-  if(index!==undefined)(openStar??pick)?.(index);
+  if(index===undefined||index===active){hide();return;}
+  active=index;
+  const star=stars[index];
+  if(exploring)pick?.(index);
+  tip.replaceChildren();
+  const name=document.createElement('strong');name.textContent=star.name+' →';tip.append(name);
+  if(levels){const note=document.createElement('span');note.textContent=affinity(levels[star.id]);tip.append(note);}
+  tip.hidden=false;
+  const [sx,sy]=coords[index];
+  const px=sx/scale,py=sy/scale;
+  tip.style.left=Math.max(4,Math.min(rect.width-tip.offsetWidth-4,px-tip.offsetWidth/2))+'px';
+  tip.style.top=(py>tip.offsetHeight+18?py-tip.offsetHeight-14:py+14)+'px';
+  tip.style.setProperty('--pin',Math.max(9,Math.min(tip.offsetWidth-9,px-tip.offsetLeft))+'px');
+  tip.classList.toggle('below',py<=tip.offsetHeight+18);
  };
  if(exploring){canvas.onclick=hit;return;}
  draw(canvas,ids,favorite,false,levels);

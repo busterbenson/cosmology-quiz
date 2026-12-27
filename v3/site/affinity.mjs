@@ -1,3 +1,4 @@
+const cutoff=.25; // Verified against engine.mjs in tests/atlas.mjs
 import {stars} from './stars.mjs';
 import {voices} from './voices.mjs';
 
@@ -8,7 +9,9 @@ export function light(score){
  if(score===1)return 16;
  if(score===0)return 0;
  const step=Math.min(15,Math.max(1,Math.round(Math.abs(Math.log2(score))*2)));
- return score>1?16+step:16-step;
+ // Do not round across the inclusive viability boundary.
+ if(score>1)return 16+step;
+ return score<=cutoff?Math.min(12,16-step):Math.max(13,16-step);
 }
 export function encodeLight(rows){
  const levels=new Map(rows.map(r=>[r.id,light(r.score)]));
@@ -19,11 +22,11 @@ export function decodeLight(code){
  return Object.fromEntries(ids.map((id,i)=>[id,parseInt(code[i],32)]));
 }
 export function affinity(level){
- return level==null?'':level===0?'Ruled out':level<13?'Strong tension':level<16?'Some tension':level===16?'No net change':level<20?'Some support':level<24?'Strong support':'Very strong support';
+ return level==null?'':level===0?'Ruled out':level<=12?'Below cutoff':level<16?'Some tension':level===16?'No net change':level<20?'Some support':level<27?'Moderate support':level<30?'Strong support':'Very strong support';
 }
 export const legend=levels=>levels?
- '<p class="lightkey"><span>Dim · tension</span><span>Steady · neutral</span><span>Bright · support</span></p><p class="hint">Tap any star to explore it. Brightness reflects how strongly the answers support each view. A gold ring marks a personal pick.</p>':
- '<p class="hint">This link includes the matches only. Tap a star to learn about it. </p>';
+ '<p class="lightkey"><span>Rose · ≤ 0.25×</span><span>Gray · neutral</span><span>Blue · strongest</span></p><p class="hint">Tap a star to see its name, then tap the label to explore. The sky uses 32 brightness levels. A gold ring marks a personal pick.</p>':
+ '<p class="hint">This link includes the matches only. Tap a star, then its name to learn more.</p>';
 export function resultList(views,favorite,levels,esc){
  return '<section class="skylist"><h2>Explore your matches</h2>'+views.map((v,i)=>
   '<button class="story" data-view="'+v.id+'"><small>✦ '+(i<10?(i+1)+' &nbsp; ':'')+esc(v.name)+(v.id===favorite?' · PERSONAL PICK':'')+'</small>'+
@@ -71,7 +74,7 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
    dialog.close();
    const a=root.querySelector('#star0'),b=root.querySelector('#star1');
    const key=String(stars.indexOf(star));
-   if(a.value!==key)b.value=key;
+   if(exploring||a.value!==key)b.value=key;
    else if(near.length)b.value=String(star.near[0]);
    b.dispatchEvent(new Event('change'));
    root.querySelector('.compare').scrollIntoView({block:'start'});

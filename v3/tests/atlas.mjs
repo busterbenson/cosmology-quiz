@@ -31,3 +31,15 @@ assert.deepEqual(values.map(light),values.map(light).sort((a,b)=>a-b));
 assert.equal(affinity(light(1)),'No net change');
 assert.equal(decodeLight('abc'),null);
 console.log('All 107 levels round-trip and stay ordered');
+import {cutoff} from '../engine.mjs';
+import {appearance} from '../site/atlas.mjs';
+import {clusters} from '../site/patterns.mjs';
+assert.equal(light(cutoff),12);
+assert.equal(light(cutoff+.00001),13);
+assert.equal(appearance(light(20)).blue,false);
+assert.equal(appearance(light(120)).blue,true);
+assert.equal(clusters(null).length,0);
+for(const {key,members} of clusters(levels)){
+ assert(members.length>=2);
+ for(const s of members)assert(s.signals[key]>1&&levels[s.id]>=20);
+}

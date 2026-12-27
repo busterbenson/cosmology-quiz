@@ -122,3 +122,20 @@ code{display:block;overflow-wrap:anywhere;padding:20px 0}select{max-width:100%}
 .lightkey span:last-child{color:#99eee4;text-shadow:0 0 12px #62ffe9a8}
 .optGlow{font-size:14px;font-weight:400;margin:14px 0;padding:12px}
 .package>div{min-width:0}
+.starframe{position:relative;width:min(100%,390px);margin:18px auto}
+.starframe canvas,.starframe .map,.explorer .starframe canvas{width:100%;margin:0}
+.explorer .starframe{width:min(100%,620px)}
+.package .starframe{margin-top:0}
+.starname{position:absolute;z-index:2;max-width:calc(100% - 8px);background:#10172ef7;box-shadow:0 4px 20px #0009;border:1px solid #adcffa;border-radius:12px;padding:10px 14px;display:grid;gap:1px;text-align:left;color:#f7f8ff;line-height:1.3;font-size:16px}
+.package .starname{width:max-content;justify-content:start;padding:10px 14px}
+.starname[hidden]{display:none}
+.starname span{color:#abcaff;font-size:13px;font-weight:400}
+.starname:after{content:'';position:absolute;left:var(--pin);bottom:-6px;width:10px;height:10px;border-right:1px solid #adcffa;border-bottom:1px solid #adcffa;background:#10172e;transform:translateX(-50%) rotate(45deg)}
+.starname.below:after{bottom:auto;top:-6px;transform:translateX(-50%) rotate(225deg)}
+.lightkey span:first-child{color:#e49ca7}.lightkey span:last-child{color:#a9cfff;text-shadow:none}
+.patterns{margin:28px 0;border-top:1px solid var(--line)}
+.patterns h2{font-size:34px}
+.patterns details{padding:16px 0;border-top:1px solid var(--line)}
+.patterns blockquote{margin:18px 0;font:24px/1.25 Georgia}
+.patterns button{display:inline-block;font-size:14px;font-weight:500;margin:4px 6px 3px 0;padding:9px 12px;border-radius:24px}
+.patterns .bridge{font:22px/1.35 Georgia;color:#f6eedf;padding-left:16px;border-left:2px solid #ffda95}.bridge strong{color:#ffda95;font-weight:400}
