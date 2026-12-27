@@ -25,3 +25,9 @@ Shared responses have no expiry. The original pilot-01 consent form was never pu
 A pick is a personal preference among matched ideas. It does not alter the scores. Version pilot-03 records it only on pilot consent, as the single “picked” feedback entry. Empty feedback represents an open center. Before a copy or email action, the image is made in the browser. The share endpoint saves only ordered IDs and optional favorite under a digest of a random 192-bit token in skies. Links have no expiry. Anyone with the fragment can retrieve the record. Withdrawing pilot feedback does not withdraw links. Google Form delivery stores the link and address together. Match wording and artwork use the current site version.
 
 Run node tests/leaning.mjs for the experimental confidence sensitivity check. The 214 tentative synthetic respondents have no real mixed confidence labels. Alternating cues on fixed paths are a stress test only. Neither experimental weighting option is enabled in selected.json.
+
+## Personal sky
+
+Each star uses its final score before filtering the shortlist. The 32 brightness levels are logarithmic with 16 representing a net multiplier of 1. Zero is level 0. Score changes by a factor of two move about two levels, with clipping at the ends. A personal pick changes the gold marker and the list order only. The PNG includes the full brightness pattern, even when sharing through a link would omit it.
+
+By default /api/share stores only the shortlist and favorite. If the participant explicitly checks the full sky option, the existing skies.ids JSON field stores {ids, glow} instead of a bare array. The glow string is a 107-character base32 pattern sorted by stable worldview ID. Treat this as private belief information. It contains no individual answers. Earlier links without a pattern cannot be rescored. Changing the set of IDs requires versioning the pattern format. The optional pilot submission stays independent of this flow.
