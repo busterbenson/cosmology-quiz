@@ -30,3 +30,19 @@ article{padding:22px 0;border-top:1px solid var(--line)}
 article h2{font-size:32px;margin:8px 0}
 summary{cursor:pointer;color:var(--gold)}
 progress{width:100%;height:5px;accent-color:var(--gold)}
+.portrait>p:first-child,.portrait aside p{font:normal 24px/1.35 Georgia;color:var(--ink)}
+.portrait h2{font-size:32px;margin-top:34px}
+.facet{border-top:1px solid var(--line);padding:14px 0}
+.facet summary{color:var(--ink)}
+.facet small{display:inline-block;min-width:165px;text-transform:uppercase}
+.facet strong{display:block;color:var(--gold)}
+.portrait aside{border-left:2px solid var(--gold);padding:14px 20px;margin:24px 0;background:#ffffff05}
+.portrait aside p{margin:8px 0}
+canvas{display:block;width:min(100%,390px);height:auto;border-radius:18px;margin:18px auto}
+.action{padding:16px 0;border-bottom:1px solid var(--line)}
+#save,#image{margin:16px auto}
+.action label{flex-wrap:wrap;justify-content:space-between}
+input[type=email],select{flex:1;min-width:0;width:100%;max-width:100%;font:inherit;height:44px;border:1px solid var(--line);border-radius:6px;padding:6px}
+select{flex-basis:170px}
+a{color:var(--gold)}
+code{display:block;overflow-wrap:anywhere;padding:20px 0}select{max-width:100%}

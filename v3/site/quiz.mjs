@@ -1,3 +1,5 @@
+import {actions,wire,restore} from "./keepsake.mjs";
+import {portrait} from "./portrait.mjs";
 import {interview,limit} from './interview.mjs';
 import {withCoverage} from './coverage.mjs';
 import {information} from './experiment/information.mjs';
@@ -13,6 +15,7 @@ async function start(){
   let path=[];
   const begin=document.querySelector('#begin');
   begin.disabled=false;begin.textContent='Find my constellation →';begin.onclick=draw;
+  restore(root,app.views,escape);
   function show(html){
     root.innerHTML=html;root.focus();window.scrollTo(0,0);
     const back=root.querySelector('#back');
@@ -22,7 +25,8 @@ async function start(){
     const rows=score(path,params).map((r,i)=>({...r,i})).filter(r=>r.score>1)
       .sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
     const matches=rows.filter((r,i)=>i<5||r.score===rows[4]?.score);
-    show('<small>YOUR CONSTELLATION</small><h1>'+(matches.length?'Ideas to explore':'Still a mystery')+'</h1><p>'+
+    const picked=matches.map(r=>app.views[r.i]);
+    show('<small>YOUR CONSTELLATION</small><h1>'+(matches.length?'Ideas to explore':'Still a mystery')+'</h1>'+actions(picked,escape)+'<button id="save" class="secondary">Save a private copy</button><p id="saved">Downloads your matches and answers as a text file. Only share it if you’re comfortable sharing your beliefs.</p>'+portrait(app,path,rows,escape)+'<p>'+
       (matches.length?'These views fit parts of your answers. You can agree with several, or disagree with the lot. Equal scores share a place.':'No view received more support than pushback. The universe can handle a little uncertainty.')+'</p>'+
       matches.map(({i,id,score:value})=>{
         const v=app.views[i];
@@ -32,6 +36,19 @@ async function start(){
         });
         return '<article><small>'+ (1+rows.filter(x=>x.score>value).length)+' &nbsp; '+escape(dimensions[id].join(' · ').toUpperCase())+'</small><h2>'+escape(v.name)+'</h2><em>'+escape(v.family)+'</em><p>'+escape(v.description)+'</p><details><summary>Why this match?</summary><ul>'+evidence.join('')+'</ul></details></article>';
       }).join('')+'<nav><button class="secondary" id="back">Back</button><button id="reset">Start over</button></nav>');
+    wire(root,picked,path);
+    root.querySelector('#save').onclick=()=>{
+      const lines=['Constellations · V3 field test','',root.querySelector('.portrait')?.innerText??'',
+        '', 'Matches', ...matches.map(r=>app.views[r.i].name+' — '+app.views[r.i].family),
+        '', 'My answers',...path.map(([k,a,c,m])=>{
+          const q=app.pool.get(k).forms[m];
+          return q.text+'\n'+q.branches.get(a).label+(c?' ('+c+')':'')+'\n';
+        })];
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+      link.download='my-constellation.txt';link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    };
     root.querySelector('#reset').onclick=()=>{path=[];draw();};
   }
   function draw(){
@@ -39,7 +56,7 @@ async function start(){
     if(!q)return finish();
     const special=q.multi?['none','unsure','skip']:['unsure','skip'];
     const choices=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))];
-    show('<small>QUESTION '+(path.length+1)+' / '+limit+'</small><progress max="10" value="'+(path.length+1)+'"></progress><h1>'+escape(q.text)+'</h1><p>'+
+    show('<small>QUESTION '+(path.length+1)+' / '+limit+'</small><progress max="10" value="'+(path.length+1)+'"></progress><h1>'+escape(q.text)+'</h1>'+'<p>'+
       (q.multi?'Select all that apply. ':'')+escape(q.note||'')+'</p><form>'+
       choices.map(o=>'<label><input type="'+(q.multi?'checkbox':'radio')+'" name="choice" value="'+escape(o.id)+'">'+escape(o.text)+'</label>').join('')+
       '<fieldset hidden><legend>How sure are you? Optional.</legend><label><input type="radio" name="cue" value="leaning">Leaning</label><label><input type="radio" name="cue" value="confident">Confident</label><label><input type="radio" name="cue" value="" checked>Leave open</label></fieldset>'+

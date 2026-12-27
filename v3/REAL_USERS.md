@@ -1,9 +1,9 @@
 # Real respondent study after the first shareable quiz
 
-No answers or ratings are collected by the current static app. Keep this version available during the pilot.
+The pilot now accepts optional post-result ratings and answers. They are subject to label and rank bias. The blinded study below remains future work.
 
 1. Review profile wording with people from the communities described. Replace assertions about respondents with tentative language and separate traditions from specific claims. Check combinations, shared endorsements and duplicate evidence in the five experimental checklists.
-2. Invite volunteers into a separate opt-in study. Explain the sensitive nature of belief data, withdrawal and retention before collecting it. Minimize identifiers, keep answers out of URLs and analytics, restrict access, and set a deletion date before opening enrollment.
+2. Invite volunteers into a separate opt-in study. Explain the sensitive nature of belief data, withdrawal and retention before collecting it. Minimize identifiers, keep answers out of URLs and analytics, restrict access, and explain that shared submissions remain until withdrawn or deleted.
 3. Before showing names or ranks, offer shuffled, equally formatted descriptions from likely matches, near misses, overlooked profiles and a uniform random sample. Log selection probabilities, questionnaire version, answer paths and wording only with consent. Ask for graded fit, familiarity and whether an idea was a useful discovery. Allow rejection, confusion and abstention separately. Never treat an unseen description as a negative.
 4. Randomize consenting participants between baseline and tuned routing. Keep variants of each person in one split. Set sample-size and stopping rules before evaluation. Include a separate matched retest for stability and compare five versus ten questions, completion, and skips. Recruit across belief backgrounds. Audit which groups lose recall.
 5. Fit regularized per-label endorsement models with shared parameters for sparse labels. Adjust for randomized exposure in training and evaluation. Calibrate on separate respondents. Report held-out calibration curves and Brier scores alongside graded ranking, precision, recall, macro recall and confidence intervals clustered by person. Keep probabilities off the public page until supported.

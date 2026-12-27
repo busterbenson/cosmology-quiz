@@ -12,7 +12,7 @@ const origin='https://cosmology-quiz.buster-benson.workers.dev';
 const post=(k,b)=>worker.fetch(new Request(origin+'/api/'+k,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(b)}),env);
 const key='a'.repeat(64);
 const path=['drought','inquiry','knowing','worlds','visitors','god-belief','secrets','why','physical-reality','quantum-mind'].map(k=>[k,k==='physical-reality'?'mind':'skip',null,'standard']);
-const payload={key,path,consent:'pilot-01',feedback:{}};
+const payload={key,path,consent:'pilot-02',feedback:{}};
 assert.equal((await post('pilot',{...payload,consent:null})).status,400);
 assert.equal((await post('pilot',payload)).status,200);
 assert.equal((await post('pilot',payload)).status,200);
@@ -27,7 +27,7 @@ assert.equal((await read()).length,0);
 await post('pilot',payload);
 sql.exec('UPDATE responses SET created=0');
 await worker.scheduled({},env);
-assert.equal(sql.prepare('SELECT count(*) n FROM responses').get().n,0);
+assert.equal(sql.prepare('SELECT count(*) n FROM responses').get().n,1);
 const email={requestEmail:true,email:'test@example.com',ids:['humanism']};
 globalThis.fetch=async(url,{body})=>{
  assert.equal(body.get('entry.825136623'),origin+'/#matches=humanism');
@@ -35,4 +35,4 @@ globalThis.fetch=async(url,{body})=>{
 };
 assert.equal((await post('email',{...email,ids:['javascript:']})).status,400);
 for(const code of [200,200,429])assert.equal((await post('email',email)).status,code);
-console.log('Pilot consent, access, idempotence, withdrawal, expiry and mocked email passed');
+console.log('Pilot consent, access, idempotence, withdrawal, indefinite retention and mocked email passed');

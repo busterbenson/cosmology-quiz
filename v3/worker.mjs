@@ -13,7 +13,7 @@ import bank from './data/interview.json' with {type:"json"};
 const app=interview(withCoverage({features,worldviews,questions,scores,choices,candidates,interview:bank}));
 const score=scorer(app);
 const site='https://cosmology-quiz.buster-benson.workers.dev';
-const version='pilot-01';
+const version='pilot-02';
 const reply=(body={},status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 const reject=()=>reply({error:'Invalid request'},400);
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -26,7 +26,7 @@ async function init(db){
 }
 async function cleanup(db){
   await init(db);
-  await db.batch(['DELETE FROM responses WHERE created < unixepoch()-7776000','DELETE FROM reviewers WHERE expires <= unixepoch()','DELETE FROM limits WHERE expires <= unixepoch()'].map(sql=>db.prepare(sql)));
+  await db.batch(['DELETE FROM reviewers WHERE expires <= unixepoch()','DELETE FROM limits WHERE expires <= unixepoch()'].map(sql=>db.prepare(sql)));
 }
 async function allowed(db,key,limit,seconds){
   const row=await db.prepare('INSERT INTO limits VALUES (?,1,unixepoch()+?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<=unixepoch() THEN 1 ELSE count+1 END, expires=CASE WHEN expires<=unixepoch() THEN excluded.expires ELSE expires END RETURNING count').bind(key,seconds).first();
@@ -51,7 +51,7 @@ async function route(request,env){
     const device=await digest(body.token);
     if(!await db.prepare('SELECT 1 FROM reviewers WHERE device=? AND expires>unixepoch()').bind(device).first())return reply({},403);
     const before=Number.isSafeInteger(body.before)?body.before:Number.MAX_SAFE_INTEGER;
-    const data=await db.prepare('SELECT rowid AS seq,created,version,answers,matches,feedback FROM responses WHERE created>=unixepoch()-7776000 AND rowid<? ORDER BY rowid DESC LIMIT 50').bind(before).all();
+    const data=await db.prepare('SELECT rowid AS seq,created,version,answers,matches,feedback FROM responses WHERE rowid<? ORDER BY rowid DESC LIMIT 50').bind(before).all();
     return reply(data.results);
   }
   if(url.pathname==='/api/withdraw'){

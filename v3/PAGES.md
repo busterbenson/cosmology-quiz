@@ -1,6 +1,6 @@
 # Cloudflare Workers Static Assets
 
-The cosmology-quiz Worker uses Git integration with busterbenson/cosmology-quiz. Its production branch is v3-foundation, with previews disabled. The build root is v3. The build command is `node build-pages.mjs && node tests/site.mjs` and the deploy command is `npx wrangler@latest deploy`. Wrangler serves only dist according to wrangler.jsonc. No server-side handler or secret is needed by the quiz. The original Nuxt app is separate.
+The cosmology-quiz Worker uses Git integration with busterbenson/cosmology-quiz. Its production branch is v3-foundation, with previews disabled. The build root is v3. The build command is `node build-pages.mjs && node tests/site.mjs` and the deploy command is `npx wrangler@latest deploy`. Wrangler serves only dist according to wrangler.jsonc. The Worker handles opt-in API requests. PILOT binds to cosmology-quiz-pilot in D1. The scheduled cleanup runs hourly. The original Nuxt app is separate.
 
 From the repository root run:
 
@@ -10,4 +10,10 @@ node v3/tests/site.mjs
 python -m http.server 8113 --directory v3/dist --bind 127.0.0.1
 ```
 
-Optional separate terminal with Python Playwright and Chromium installed: `python v3/tests/pages.py`. Check back, reset, multi-selection, unsure, skips and a ten-turn completion on mobile and desktop after deployment. Confirm no answers leave the tab. Verify the workers.dev URL before retiring Vercel previews. Leave earlier versions and existing domains intact.
+Optional separate terminal with Python Playwright and Chromium installed: `python v3/tests/pages.py`. Check back, reset, multi-selection, unsure, skips and a ten-turn completion on mobile and desktop after deployment. Confirm answers leave the tab only after pilot consent. Verify the workers.dev URL before retiring Vercel previews. Leave earlier versions and existing domains intact.
+
+## Private review
+
+Open /review and use the pairing statement from your own tab in the Cloudflare D1 console for cosmology-quiz-pilot. Refresh the review page. The private random token stays in session storage and the console only sees a digest. Approval expires after eight hours. Use Forget this tab on exit. Never approve an unsolicited pairing request. To revoke all approvals, remove rows from reviewers. Only the account owner should have D1 and deployment access.
+
+Shared responses have no expiry. The original pilot-01 consent form was never published. Rate limits and reviewer grants expire independently. Withdrawal removes the active D1 entry. Infrastructure backup policies are separate. No identity is requested for research. Email is a separate opt-in. V2's Google Form and linked spreadsheet retain the address and shareable match URL. The quiz uses a one-hour address digest counter in D1 for throttling. Review Google Sheet access and retention before wider rollout. The Worker restricts API calls and email links to the current workers.dev origin. Update it when adding a custom domain.

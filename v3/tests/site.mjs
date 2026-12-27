@@ -26,7 +26,22 @@ for(let t=1;t<=10;t++){
  answer();
 }
 assert(root.innerHTML.includes('Why this match?'));
+assert(root.innerHTML.includes("Your belief fingerprint"));
 select('#reset').onclick();
 for(let t=1;t<=10;t++)answer('skip');
 assert(root.innerHTML.includes('Still a mystery'));
 console.log('Built quiz, back, results, restart and all skips passed');
+select('#reset').onclick();
+for(const key of ['none','works+philosophy+open-ended+revisable','empirical','unsure','none','unsure','none','purpose-unknowable','mind','no']){
+ for(const v of key.split('+')){
+  const input=inputs.find(i=>i.value===v);
+  input.checked=true;
+  form.onchange({target:input});
+ }
+ form.onsubmit({preventDefault(){}});
+}
+assert(root.innerHTML.includes('strict lab rules'));
+assert(root.innerHTML.includes('Universal Mind'));
+assert(root.innerHTML.includes('You left these open'));
+assert(root.innerHTML.includes('Save a private copy'));
+console.log('Mixed certainty portrait passed');
