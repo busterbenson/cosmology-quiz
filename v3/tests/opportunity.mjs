@@ -44,7 +44,7 @@ const plans=Array.from({length:150},()=>{
 const scenarios=['leaning','confident','uncertain'];
 const runs=[];
 const watch=[...ids,'visitors','secrets'];
-for(const [label,app] of variants)for(const policy of ['adaptive','opportunity']){
+for(const [label,app] of variants)for(const policy of (app===full?['adaptive','opportunity','dynamic']:['adaptive','opportunity'])){
  const results=[];
  for(const cue of scenarios)for(const {p,slot} of plans){
   let h=[];
@@ -74,7 +74,7 @@ for(const {label,policy,results} of runs)line(label,policy,...watch.map(k=>resul
 md.push('','## Winners and tradeoffs','',
 'The same answer plans are compared in pairs. Resolved counts a tied first becoming a sole leader. Created counts the reverse. Changed sole leader counts a different winner when both runs had one winner. None of these metrics establishes accuracy.','',
 '| Comparison | Resolved | Created | Changed sole leader |','|---|---:|---:|---:|');
-for(const [a,b] of [[0,1],[0,2],[0,4],[0,6],[0,8],[8,9],[0,9]]){
+for(const [a,b] of [[0,1],[0,2],[0,4],[0,6],[0,8],[8,9],[0,9],[8,10],[9,10]]){
  const x=runs[a],y=runs[b];
  const count=f=>x.results.filter((r,i)=>f(r,y.results[i])).length;
  line(x.label+' '+x.policy+' → '+y.label+' '+y.policy,count((u,v)=>u.tied&&!v.tied),count((u,v)=>!u.tied&&v.tied),count((u,v)=>!u.tied&&!v.tied&&u.winner!==v.winner));

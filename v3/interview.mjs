@@ -132,6 +132,17 @@ export function interview(base,{expanded=true,trials=null}={}){
   // Count independent prompts that can move each profile, once per prompt.
   const chances=views.map((_,i)=>[...pool.values()].filter(q=>
     [...q.forms.standard.branches.values()].some(b=>b.weights[i]!==1)).length);
+  // Cache substantive support by wording. Recount available routes after
+  // each answer, including skipped topics and features blocked by other prompts.
+  const support=new Map();
+  for(const original of pool.values())for(const q of Object.values(original.forms)){
+    const peaks=views.map(()=>1);
+    for(const {code,weights} of q.branches.values()){
+      if(code==='skip'||code==='unsure')continue;
+      weights.forEach((x,i)=>{if(x>peaks[i])peaks[i]=x;});
+    }
+    support.set(q,peaks);
+  }
   function rank(path=[],policy='adaptive',wording='auto',guard=true,seed=1){
     const mode=wording==='auto'?profile(path).mode:wording;
     if(![...modes,'legacy'].includes(mode))throw Error('Unknown wording');
@@ -143,9 +154,20 @@ export function interview(base,{expanded=true,trials=null}={}){
     const pairs=leaders.length*(leaders.length-1)/2;
     const best=Math.max(...leaders.map(i=>rows[i].score));
     const first=leaders.filter(i=>rows[i].score===best);
-    const adaptive=policy==='adaptive'||policy==='opportunity';
+    const adaptive=['adaptive','opportunity','dynamic'].includes(policy);
     const explore=policy==='opportunity'&&path.length===5;
     const protect=guard&&mode!=='legacy'&&adaptive&&path.length>=6&&first.length>1&&first.length<=8;
+    const remaining=limit-path.length;
+    const dynamic=policy==='dynamic'&&mode!=='legacy'&&!protect&&
+      path.length>=2&&remaining>=2&&fresh.length>0;
+    const routes=views.map(()=>0);
+    if(dynamic){
+      for(const q of pool.values()){
+        if(q.keys.some(k=>used.has(k)))continue;
+        const peak=support.get(q.forms[mode]);
+        for(const i of fresh)if(peak[i]>=2)routes[i]++;
+      }
+    }
     function assess(q){
       const outcomes=[];
       for(const {code,weights} of q.branches.values()){
@@ -191,6 +213,17 @@ export function interview(base,{expanded=true,trials=null}={}){
         h=Math.imul(h^(h>>>16),0x45d9f3b);
         const draw=((h^(h>>>16))>>>0)/4294967296;
         bonus=.35*Math.sqrt(bonus)*draw**3;
+      }
+      if(dynamic){
+        // Diminishing returns, with priority for a last chance. Cap the
+        // diversion and reserve the last answer for the leading matches.
+        const peak=support.get(q);
+        let need=0;
+        for(const i of fresh){
+          if(peak[i]>=2&&routes[i]<=2)need+=Math.log10(peak[i])/routes[i]**2;
+        }
+        const pressure=Math.min(1,fresh.length/(remaining*5));
+        bonus=.12*pressure*(1-Math.exp(-need));
       }
       const score=protect ? .65*tieRate+.35*merit :
         strategy==='fresh'?freshRate:strategy==='leaders'?separation:merit;

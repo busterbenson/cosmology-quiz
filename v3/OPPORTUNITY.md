@@ -30,6 +30,7 @@ The fixed overlooked group has 34 profiles with at most two questions capable of
 | divine-ai | opportunity | 14.36 | 2.08 | 78.03 | 15.57 | 159 |
 | All three | adaptive | 13.67 | 1.97 | 78.15 | 15.64 | 138 |
 | All three | opportunity | 14.22 | 2.12 | 77.82 | 15.57 | 143 |
+| All three | dynamic | 15.20 | 2.25 | 78.62 | 15.74 | 144 |
 
 ## Times asked in 450 runs
 
@@ -45,6 +46,7 @@ The fixed overlooked group has 34 profiles with at most two questions capable of
 | divine-ai | opportunity | 0 | 0 | 116 | 162 | 45 |
 | All three | adaptive | 49 | 86 | 63 | 87 | 3 |
 | All three | opportunity | 49 | 103 | 116 | 156 | 43 |
+| All three | dynamic | 50 | 118 | 67 | 228 | 2 |
 
 ## Winners and tradeoffs
 
@@ -59,6 +61,8 @@ The same answer plans are compared in pairs. Resolved counts a tied first becomi
 | Previous adaptive → All three adaptive | 25 | 15 | 19 |
 | All three adaptive → All three opportunity | 20 | 25 | 17 |
 | Previous adaptive → All three opportunity | 37 | 32 | 29 |
+| All three adaptive → All three dynamic | 22 | 28 | 26 |
+| All three opportunity → All three dynamic | 27 | 28 | 35 |
 
 ## Feature audit
 
