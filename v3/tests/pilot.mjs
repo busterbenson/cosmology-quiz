@@ -9,7 +9,7 @@ const env={DELIVERY:'enabled',PILOT:{
   },batch:qs=>qs.map(q=>q.run())
 }};
 const origin='https://cosmology-quiz.buster-benson.workers.dev';
-const post=(k,b)=>worker.fetch(new Request(origin+'/api/'+k,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(b)}),env);
+const post=(k,b,cookie='')=>worker.fetch(new Request(origin+'/api/'+k,{method:'POST',headers:{cookie,origin,'content-type':'application/json'},body:JSON.stringify(b)}),env);
 const key='a'.repeat(64);
 const path=['drought','inquiry','knowing','worlds','visitors','god-belief','secrets','why','physical-reality','quantum-mind'].map(k=>[k,k==='physical-reality'?'mind':'skip',null,'standard']);
 const payload={key,path,consent:'pilot-02',feedback:{}};
@@ -36,3 +36,35 @@ globalThis.fetch=async(url,{body})=>{
 assert.equal((await post('email',{...email,ids:['javascript:']})).status,400);
 for(const code of [200,200,429])assert.equal((await post('email',email)).status,code);
 console.log('Pilot consent, access, idempotence, withdrawal, indefinite retention and mocked email passed');
+assert.equal((await post('login',{})).status,403);
+env.GOOGLE_CLIENT_ID='example.apps.googleusercontent.com';
+env.REVIEW_OWNER_SHA256=Buffer.from(await crypto.subtle.digest('SHA-256',Buffer.from('fixture@benson.fm'))).toString('hex');
+const start=await post('challenge',{});
+const cookie=start.headers.get('set-cookie').split(';')[0];
+const {nonce}=await start.json();
+const alg={name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'};
+const keys=await crypto.subtle.generateKey(alg,true,['sign','verify']);
+const jwk=await crypto.subtle.exportKey('jwk',keys.publicKey);
+globalThis.fetch=async()=>Response.json({keys:[{...jwk,kid:'test',use:'sig'}]});
+const encode=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
+const now=Math.floor(Date.now()/1000);
+async function login(change={},browser=cookie){
+ const claims={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,sub:'test',hd:'benson.fm',
+ email:'fixture@benson.fm',email_verified:true,iat:now,exp:now+300,nonce,...change};
+ const data=encode({alg:'RS256',kid:'test'})+'.'+encode(claims);
+ const sig=await crypto.subtle.sign(alg,keys.privateKey,Buffer.from(data));
+ return post('login',{credential:data+'.'+Buffer.from(sig).toString('base64url')},browser);
+}
+for(const change of [{email:'another@benson.fm'},{hd:null},{email_verified:false},{exp:now-1},{aud:'other'},{nonce:'wrong'},{iss:'other'}])
+ assert.equal((await login(change)).status,403);
+assert.equal((await login({},'')).status,403);
+const grant=await login();
+assert.equal(grant.status,200);
+assert.equal((await login()).status,403);
+const line=grant.headers.getSetCookie().find(v=>v.startsWith('__Host-review='));
+assert.match(line,/Max-Age=2592000; Path=\/; HttpOnly; Secure; SameSite=Strict/);
+const auth=line.split(';')[0];
+assert.equal((await post('review',{},auth)).status,200);
+assert.equal((await post('logout',{},auth)).status,200);
+assert.equal((await post('review',{},auth)).status,403);
+console.log('Reviewer login, identity, nonce, expiry, replay and logout passed');

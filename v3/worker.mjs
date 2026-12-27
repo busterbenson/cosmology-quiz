@@ -1,3 +1,4 @@
+import {reviewer} from './reviewer.mjs';
 import {dimensions} from './experiment/dimensions.mjs';
 import {interview} from './interview.mjs';
 import {withCoverage} from './coverage.mjs';
@@ -46,10 +47,9 @@ async function route(request,env){
   try{body=JSON.parse(text);}catch{return reject();}
   if(!body||typeof body!=='object')return reject();
   await init(db);
-  if(url.pathname==='/api/review'){
-    if(!/^[a-f0-9]{64}$/.test(body.token))return reply({},403);
-    const device=await digest(body.token);
-    if(!await db.prepare('SELECT 1 FROM reviewers WHERE device=? AND expires>unixepoch()').bind(device).first())return reply({},403);
+  if(['/api/review','/api/challenge','/api/login','/api/logout'].includes(url.pathname)){
+    const response=await reviewer(url.pathname,request,body,env,reply,allowed);
+    if(response)return response;
     const before=Number.isSafeInteger(body.before)?body.before:Number.MAX_SAFE_INTEGER;
     const data=await db.prepare('SELECT rowid AS seq,created,version,answers,matches,feedback FROM responses WHERE rowid<? ORDER BY rowid DESC LIMIT 50').bind(before).all();
     return reply(data.results);
@@ -88,6 +88,14 @@ async function route(request,env){
 }
 export default {
   async fetch(request,env){
+    if(new URL(request.url).pathname==='/review'){
+      const asset=await env.ASSETS.fetch(request);
+      const r=new Response(asset.body,asset);
+      r.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; style-src 'self' https://accounts.google.com/gsi/style; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+      r.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
+      r.headers.set('Cache-Control','no-store');
+      return r;
+    }
     if(!new URL(request.url).pathname.startsWith('/api/'))return env.ASSETS.fetch(request);
     try{return await route(request,env);}catch{return reply({},503);}
   },
