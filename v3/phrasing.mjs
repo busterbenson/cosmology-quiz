@@ -6,6 +6,12 @@ const prompts={
   'physical-reality':[
     'Which of these explanations of reality seems most plausible to you?',
     'Which view of what reality is made of would you confidently stand behind?'],
+  visitors:[
+    'Which of these things do you think visitors from another planet might have done here?',
+    'Which of these things are you confident visitors from another planet did here?'],
+  secrets:[
+    'Which of these things do you think might be deliberately hidden from us?',
+    'Which of these things are you confident are being deliberately hidden from us?'],
   knowing:[
     'If you had to start somewhere to understand reality, which approach would you try first?',
     'Which approach would you confidently trust most to understand reality?'],
@@ -31,7 +37,7 @@ export function phrasing(q,mode){
   const labels=binary&&mode!=='standard'?
     (mode==='strong'?['Confident yes','Confident no']:['I lean yes','I lean no']):null;
   const options=q.options.map((o,i)=>labels?{...o,text:labels[i]}:o);
-  const none=q.id==='worlds'?'I believe none of these exist.':'I believe none of these would help.';
+  const none=q.expanded?'None of these claims are true.':q.id==='worlds'?'I believe none of these exist.':'I believe none of these would help.';
   return {text,options,none};
 }
 

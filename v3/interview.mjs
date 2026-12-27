@@ -13,7 +13,7 @@ export const limit=10;
 function combine(values){
   return round(Math.min(1,...values)*Math.max(1,...values));
 }
-export function interview(base){
+export function interview(base,{expanded=true}={}){
   const data=includeCandidates(base,base.candidates);
   const m=model(data), views=data.worldviews;
   const {features,questions}=base.interview;
@@ -66,6 +66,7 @@ export function interview(base){
       ([a])=>m.tally([[q.id,a]]).rows.map(r=>r.score));
   }
   for(const q of questions){
+    if(q.expanded&&!expanded)continue;
     const used=[...new Set(q.options.flatMap(o=>Object.keys(o.effects)))];
     for(const o of q.options)for(const [k,a] of Object.entries(o.effects)){
       if(!cols.has(k)||!['yes','no','unsure'].includes(a)||(q.multi&&a!=='yes'))throw Error('Invalid effect '+k);
