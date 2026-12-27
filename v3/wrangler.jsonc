@@ -3,6 +3,7 @@
   "compatibility_date": "2026-12-27",
   "main": "worker.mjs",
   "workers_dev": true,
+  "vars": { "DELIVERY": "enabled" },
   "preview_urls": false,
   "observability": {"enabled": false},
   "d1_databases": [{"binding":"PILOT","database_name":"cosmology-quiz-pilot"}],

@@ -57,7 +57,7 @@ export async function api(action,body){
   if(!r.ok)throw Error(r.status===429?'Please try again in an hour.':'Request failed. Please try again later.');
   return r.json();
 }
-export const deliveryEnabled=false;
+export const deliveryEnabled=true;
 export function actions(views,esc){
   return (views.length?imageCard+
     '<details class="action"><summary>Save or email my matches</summary><p>Anyone with this link can see your matches and image. Your answers and ratings stay out of the link.</p><button id="copyLink" class="secondary">Copy my results link</button><p id="urlStatus" role="status"></p><a id="draft">Open my email app with this link</a>'+
