@@ -14,13 +14,14 @@ import bank from './data/interview.json' with {type:"json"};
 const app=interview(withCoverage({features,worldviews,questions,scores,choices,candidates,interview:bank}));
 const score=scorer(app);
 const site='https://cosmology-quiz.buster-benson.workers.dev';
-const version='pilot-02';
+const version='pilot-03';
 const reply=(body={},status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 const reject=()=>reply({error:'Invalid request'},400);
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
 async function init(db){
   await db.batch([
     'CREATE TABLE IF NOT EXISTS responses (receipt TEXT PRIMARY KEY, created INTEGER, version TEXT, answers TEXT, matches TEXT, feedback TEXT)',
+    'CREATE TABLE IF NOT EXISTS skies (digest TEXT PRIMARY KEY, ids TEXT NOT NULL, favorite TEXT)',
     'CREATE TABLE IF NOT EXISTS reviewers (device TEXT PRIMARY KEY, expires INTEGER)',
     'CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER, expires INTEGER)'
   ].map(sql=>db.prepare(sql)));
@@ -59,13 +60,24 @@ async function route(request,env){
     await db.prepare('DELETE FROM responses WHERE receipt=?').bind(await digest(body.key)).run();
     return reply({ok:true});
   }
-  if(url.pathname==='/api/email'){
+  if(url.pathname==='/api/share'){
+    const {ids,favorite}=body;
+    if(!validIds(ids)||(favorite!==null&&favorite!==ids[0]))return reject();
+    if(!await allowed(db,'share',600,3600))return reply({},429);
+    const token=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
+    await db.prepare('INSERT INTO skies VALUES (?,?,?)').bind(await digest(token),JSON.stringify(ids),favorite).run();
+    return reply({token});
+  }
+  if(url.pathname==='/api/sky'||url.pathname==='/api/email'){
+    const {email,token}=body;
+    if(typeof token!=='string'||!/^[a-f0-9]{48}$/.test(token))return reject();
+    const sky=await db.prepare('SELECT ids,favorite FROM skies WHERE digest=?').bind(await digest(token)).first();
+    if(!sky)return reply({},404);
+    if(url.pathname==='/api/sky')return reply({ids:JSON.parse(sky.ids),favorite:sky.favorite});
     if(env.DELIVERY!=='enabled')return reply({},503);
-    const {email,ids}=body;
-    if(!validIds(ids)||typeof email!=='string'||email.length>254||!/^\w[\w.+-]*@[\w.-]+\.[A-Za-z]{2,}$/.test(email)||body.requestEmail!==true)return reject();
-    // Never accept a client-supplied URL. Keep address and link out of D1.
+    if(typeof email!=='string'||email.length>254||!/^\w[\w.+-]*@[\w.-]+\.[A-Za-z]{2,}$/.test(email)||body.requestEmail!==true)return reject();
     if(!await allowed(db,'mail',40,3600)||!await allowed(db,'recipient:'+await digest(email.toLowerCase()),2,3600))return reply({},429);
-    const form=new URLSearchParams({'entry.630742224':email,'entry.825136623':site+'/#matches='+ids.join(',')});
+    const form=new URLSearchParams({'entry.630742224':email,'entry.825136623':site+'/#sky='+token});
     const sent=await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeIE3nfh4Xz-S2gghPLBaLf86a1tPQAHk-NZesmz7QWotLjdw/formResponse',
       {method:'POST',body:form,redirect:'error'});
     if(!sent.ok||!/response has been recorded|thank you|thanks for/i.test(await sent.text()))return reply({},502);
@@ -79,8 +91,8 @@ async function route(request,env){
   let rows;
   try{rows=score(path,params.params);}catch{return reject();}
   const matches=rows.filter(r=>r.score>1).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).filter((r,i,a)=>i<5||r.score===a[4]?.score);
-  if(!feedback||typeof feedback!=='object'||Array.isArray(feedback)||Object.entries(feedback).some(([k,v])=>
-    !matches.some(m=>m.id===k)||!['strong','partial','miss','unclear'].includes(v)))return reject();
+  if(!feedback||typeof feedback!=='object'||Array.isArray(feedback)||Object.keys(feedback).length>1||Object.entries(feedback).some(([k,v])=>
+    !matches.some(m=>m.id===k)||v!=='picked'))return reject();
   if(!await allowed(db,'pilot',300,3600))return reply({},429);
   await db.prepare('INSERT OR IGNORE INTO responses VALUES (?,unixepoch(),?,?,?,?)')
     .bind(await digest(key),version,JSON.stringify(path),JSON.stringify(matches),JSON.stringify(feedback)).run();

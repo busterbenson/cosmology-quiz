@@ -56,7 +56,7 @@ async function read(append=false){
    add(block,'small',new Date(row.created*1000).toLocaleString()+' · '+row.version);
    const ratings=JSON.parse(row.feedback),matches=JSON.parse(row.matches);
    if(!matches.length)add(block,'p','No positive matches');
-   for(const r of matches)add(block,'p',(app.views.find(v=>v.id===r.id)?.name??r.id)+' · '+r.score.toFixed(2)+'× · '+(ratings[r.id]??'unrated'));
+   for(const r of matches)add(block,'p',(app.views.find(v=>v.id===r.id)?.name??r.id)+' · '+r.score.toFixed(2)+'× · '+(ratings[r.id]==='picked'?'★ Personal pick':ratings[r.id]??(row.version==='pilot-03'?'suggested':'unrated')));
    const d=add(block,'details','');add(d,'summary','Review answers');
    for(const [id,a,c,m] of JSON.parse(row.answers)){
     const q=app.pool.get(id)?.forms[m];

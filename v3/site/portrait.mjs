@@ -28,7 +28,9 @@ export function portrait(app,path,rows,esc){
   if(!steps.length)return '';
   const open=steps.filter(x=>x.a==='unsure'),chosen=steps.filter(x=>x.a!=='unsure');
   const has=(id,a)=>chosen.some(x=>x.id===id&&x.a===a);
+  const includes=(id,option)=>chosen.some(x=>x.id===id&&x.a.split('+').includes(option));
   const insights=[
+    [has('physical-reality','mind')&&includes('selfhood','identity')&&includes('selfhood','manifest'),'You connected two ideas that can come apart. One says you and the universe are the same thing deep down. The other says your thoughts can change events without you acting on them. Would the first still feel true if the second turned out to be false?'],
     [has('physical-reality','mind')&&has('quantum-mind','no'),'You lean toward consciousness as the basis of reality, yet doubt that awareness alone changes a quantum experiment. A mind-first universe can still have very strict lab rules.'],
     [has('physical-reality','mind')&&has('knowing','empirical'),'You lean toward a universe made of mind and trust experiments to tell you about it. What would a mind-first universe look like through a microscope?'],
     [has('god-belief','one')&&has('drought','none'),'You chose one God and ruled out every proposed way to call down rain. Belief in a creator and belief in everyday intervention come apart here.'],

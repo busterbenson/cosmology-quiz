@@ -26,6 +26,24 @@ for(let t=1;t<=10;t++){
  answer();
 }
 assert(root.innerHTML.includes('Why this match?'));
+assert(root.innerHTML.includes('Which feels most like you?'));
+assert(!root.innerHTML.includes('Leave unrated'));
+const {voices}=await import('../dist/voices.mjs');
+const bank=JSON.parse(readFileSync(new URL('../dist/bank.json',import.meta.url)));
+assert.deepEqual(Object.keys(voices).sort(),bank.data.worldviews.map(v=>v.id).sort());
+assert.equal(new Set(Object.values(voices)).size,107);
+const center=root.innerHTML.match(/name="center" value="([^"]+)"/)[1];
+select('#centers').querySelector=()=>({value:center});
+select('#centers').reset=()=>{};
+select('#gift').querySelector=select;
+select('#centers').onsubmit({preventDefault(){}});
+assert(select('#gift').innerHTML.includes(voices[center]));
+assert(select('#gift').innerHTML.includes('Copy secret link'));
+assert(select('#choose').hidden);
+select('#change').onclick();
+assert(!select('#choose').hidden);
+select('#blend').onclick();
+assert(select('#gift').innerHTML.includes('A sky of possibilities'));
 assert(root.innerHTML.includes("Your belief fingerprint"));
 select('#reset').onclick();
 for(let t=1;t<=10;t++)answer('skip');
