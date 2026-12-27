@@ -26,7 +26,7 @@ export const legend=levels=>levels?
  '<p class="hint">This link includes the matches only. Tap a star to learn about it. </p>';
 export function resultList(views,favorite,levels,esc){
  return '<section class="skylist"><h2>Explore your matches</h2>'+views.map((v,i)=>
-  '<button class="story" data-view="'+v.id+'"><small>✦ '+(i+1)+' &nbsp; '+esc(v.name)+(v.id===favorite?' · PERSONAL PICK':'')+'</small>'+
+  '<button class="story" data-view="'+v.id+'"><small>✦ '+(i<10?(i+1)+' &nbsp; ':'')+esc(v.name)+(v.id===favorite?' · PERSONAL PICK':'')+'</small>'+
   '<span>'+esc(voices[v.id])+'</span><b>'+(levels?affinity(levels[v.id])+' · ':'')+'Explore this view →</b></button>').join('')+'</section>';
 }
 const notes={

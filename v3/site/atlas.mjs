@@ -70,9 +70,12 @@ function draw(canvas,ids,favorite,exploring,levels){
  ids.forEach((i,j)=>{
   const [x,y]=coords[i],chosen=favorite&&j===0,color=chosen?gold:ice;
   if(!levels)haze(x,y,68,chosen?'#ffc65890':'#78e4dc68');
-  dot(x,y,22,color);dot(x,y,19,'#101830');
-  text(String(j+1),x,y+11,'bold 30px sans-serif',color,42);
-  if(chosen){c.beginPath();c.arc(x,y,26,0,angle);c.strokeStyle=gold;c.lineWidth=2;c.stroke();}
+  if(levels){
+   const t=Math.max(0,(levels[stars[i].id]-16)/15);
+   dot(x,y,23,'#101830');dot(x,y,20,'rgb('+Math.round(99+156*t)+',255,240)');
+  }else{dot(x,y,22,color);dot(x,y,19,'#101830');}
+  text(String(j+1),x,y+11,'bold 30px sans-serif',levels?'#0a2430':color,42);
+  if(chosen){c.beginPath();c.arc(x,y,26,0,angle);c.strokeStyle=gold;c.lineWidth=4;c.stroke();}
  });
  if(exploring)return;
  text(levels?'Brighter stars match more strongly.':'Nearby stars often favor similar answers.',600,1310,'34px Georgia',white);
@@ -127,7 +130,7 @@ export const comparison='<section class="compare"></section>';
 export function sky(parent,views,favorite,exploring=false,levels=null,openStar=null){
  const canvas=parent.querySelector('canvas');
  if(!canvas?.getContext)return;
- const all=views.map(v=>byID.get(v.id)),ids=all.slice(0,5);
+ const all=views.map(v=>byID.get(v.id)),ids=all.slice(0,10);
  const pick=panel(parent,all,exploring);
  const hit=e=>{
   const rect=e.currentTarget.getBoundingClientRect(),scale=width/rect.width;
