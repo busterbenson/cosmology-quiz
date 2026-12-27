@@ -2,7 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import assert from 'node:assert/strict';
 import worker from '../worker.mjs';
 const sql=new DatabaseSync(':memory:');
-const env={PILOT:{
+const env={DELIVERY:'enabled',PILOT:{
   prepare(s){
     const q=sql.prepare(s);let values=[];
     return {bind(...v){values=v;return this;},first:()=>q.get(...values),run:()=>q.run(...values),all:()=>({results:q.all(...values)})};

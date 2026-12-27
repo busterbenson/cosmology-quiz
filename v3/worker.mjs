@@ -60,6 +60,7 @@ async function route(request,env){
     return reply({ok:true});
   }
   if(url.pathname==='/api/email'){
+    if(env.DELIVERY!=='enabled')return reply({},503);
     const {email,ids}=body;
     if(!validIds(ids)||typeof email!=='string'||email.length>254||!/^\w[\w.+-]*@[\w.-]+\.[A-Za-z]{2,}$/.test(email)||body.requestEmail!==true)return reject();
     // Never accept a client-supplied URL. Keep address and link out of D1.

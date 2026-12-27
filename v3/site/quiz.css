@@ -46,3 +46,4 @@ input[type=email],select{flex:1;min-width:0;width:100%;max-width:100%;font:inher
 select{flex-basis:170px}
 a{color:var(--gold)}
 code{display:block;overflow-wrap:anywhere;padding:20px 0}select{max-width:100%}
+#urlStatus{overflow-wrap:anywhere}

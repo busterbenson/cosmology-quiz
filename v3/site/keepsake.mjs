@@ -50,9 +50,11 @@ export async function api(action,body){
   if(!r.ok)throw Error(r.status===429?'Please try again in an hour.':'Request failed. Please try again later.');
   return r.json();
 }
+export const deliveryEnabled=false;
 export function actions(views,esc){
   return (views.length?imageCard+
-    '<details class="action"><summary>Email my matches</summary><form id="mail"><p>Enter your own address. Buster’s Google Form stores your address and a link to these matches and the image. Anyone with the link can see them. Your individual answers stay out of the email. This is separate from the pilot.</p><label>Email <input type="email" name="email" autocomplete="email" required maxlength="254"></label><button>Send my link</button><p role="status"></p></form></details>':'')+
+    '<details class="action"><summary>Save or email my matches</summary><p>Anyone with this link can see your matches and image. Your answers and ratings stay out of the link.</p><button id="copyLink" class="secondary">Copy my results link</button><p id="urlStatus" role="status"></p><a id="draft">Open my email app with this link</a>'+
+    (deliveryEnabled?'<form id="mail"><p>Enter your own address. Buster’s Google Form stores your address and a link to these matches and the image. Anyone with the link can see them. Your individual answers stay out of the email. This is separate from the pilot.</p><label>Email <input type="email" name="email" autocomplete="email" required maxlength="254"></label><button>Send my link</button><p role="status"></p></form>':'<p>Automatic sending is paused. You can email the link from your own app.</p>')+'</details>':'')+
     '<details class="action"><summary>Help improve the quiz · optional</summary><form id="pilot"><p>Share your answers, confidence choices, matches, scores and optional ratings with Buster in a private Cloudflare database. Shared responses have no expiry and stay until withdrawn or deleted. Beliefs can be personal. No email or name goes into this response. You can delete it with a private link.</p>'+
     views.map(v=>'<label>'+esc(v.name)+'<select name="'+esc(v.id)+'"><option value="">Leave unrated</option><option value="strong">Fits me well</option><option value="partial">Some of it</option><option value="miss">Misses me</option><option value="unclear">I don’t understand it</option></select></label>').join('')+
     '<label><input type="checkbox" required> I agree to share this response with Buster.</label><button>Share my response</button><p role="status"></p></form></details>';
@@ -60,7 +62,16 @@ export function actions(views,esc){
 export function wire(root,views,path){
   if(!root.querySelector('#pilot')?.elements)return;
   const key=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(views.length)sky(root,views);
+  if(views.length){
+    sky(root,views);
+    const url=location.origin+'/#matches='+views.map(v=>v.id).join(',');
+    root.querySelector('#draft').href='mailto:?subject=My%20constellation&body='+encodeURIComponent(url);
+    root.querySelector('#copyLink').onclick=async()=>{
+      const status=root.querySelector('#urlStatus');
+      try{await navigator.clipboard.writeText(url);status.textContent='Link copied.';}
+      catch{status.textContent=url;}
+    };
+  }
   for(const id of ['mail','pilot']){
     const form=root.querySelector('#'+id);
     if(!form)continue;
