@@ -144,6 +144,11 @@
   {
     "id": 104,
     "text": "Could a prayer change something that happens far away?",
+    "wording_candidate": {
+      "text": "Could any of these make rain more likely—praying for it, trying to manifest it, dancing for it, or simply willing it to happen?",
+      "review": "pending",
+      "scored": false
+    },
     "topic": "Action at a distance",
     "review": "draft",
     "yes": [
