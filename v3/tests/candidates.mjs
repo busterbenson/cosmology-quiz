@@ -141,6 +141,25 @@ assert.equal(physical('Philosophical Dualism','dual'),5);
 assert.equal(physical('Universal Mind','mind'),10);
 assert.equal(physical('It from Bit','matter'),.5);
 assert.ok(m.rank([['physical-reality','deeper']]).some(t=>t.q.feature_id==='spacetime'));
+// Both ordinary and named alternatives can supply the single Unsure penalty.
+const byName=name=>all.worldviews.find(v=>v.name===name).id;
+assert.equal(m.responseWeight('god-belief','belief-unsure',byName('Classical theism')).inheritedFrom,'one');
+assert.equal(m.responseWeight('physical-reality','foundation-unsure',byName('It from Bit')).inheritedFrom,'deeper');
+assert.equal(godScore('Classical Pantheism','unsure'),.5); // source ×10 and one ×5
+assert.equal(godScore('Monistic Pantheism','unsure'),.8);
+assert.equal(godScore('Scientific Pantheism','unsure'),1);
+assert.equal(godScore('Epistemological Agnosticism','unsure'),1.25);
+assert.equal(physical('Philosophical Dualism','unsure'),.8);
+assert.equal(physical('Mystical Agnosticism','unsure'),2);
+assert.equal(physical('Simulation hypothesis','unsure'),1);
+const variant=structuredClone(all);
+const key=byName('Philosophical Dualism');
+variant.choices[1].responses.dual.judgments[key].factor=10;
+assert.equal(model(variant).responseWeight('physical-reality','foundation-unsure',key).factor,.5);
+for(const q of all.choices){
+  assert.deepEqual(m.tally([[q.id,'skip']]).rows,now.rows);
+  assert.ok(m.tally([[q.id,'unsure']]).rows.some(r=>r.score<1));
+}
 const wrong=structuredClone(all);
 wrong.choices[1].responses.deeper.contrasts.push('foundation-unsure');
 assert.throws(()=>model(wrong),/Invalid contrast/);
@@ -148,4 +167,11 @@ const bad=structuredClone(all);
 bad.choices[0].options[0].effects.rain='yes';
 assert.throws(()=>model(bad),/Invalid effects/);
 assert.throws(()=>m.tally([[all.choices[0].id,'unknown']]),/Unknown/);
+report.push('','## Unsure by alternative','','Explicit judgments override the strongest direct match. The inherited column counts only penalties supplied by this fallback.','','| Question | ×0.5 | ×0.8 | Neutral | ×1.25 | ×2 | Inherited |','|---|---:|---:|---:|---:|---:|---:|');
+for(const q of all.choices){
+  const rows=m.tally([[q.id,'unsure']]).rows;
+  const a=q.options.find(o=>o.id==='unsure').effects[q.features[0]];
+  const inherited=rows.filter(r=>m.responseWeight(q.id,a,r.id)?.inheritedFrom).length;
+  report.push('| '+[q.name,...[.5,.8,1,1.25,2].map(n=>rows.filter(r=>r.score===n).length),inherited].join(' | ')+' |');
+}
 console.log(report.join('\n'));

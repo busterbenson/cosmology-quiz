@@ -39,7 +39,9 @@ Open **Try multiple choice** before answering a related question. [Options](data
 
 ### Evidence from unselected answers
 
-A missing selection is not a No. Two explicit settings let a response inherit evidence. The selected response names conflicting alternatives in `contrasts`, and a particular profile under that alternative supplies an `ifExcluded` weight and reason. An explicit judgment on the selected response always wins, including a neutral judgment. If several conflicts apply, only the strongest penalty counts. Unsure and Skip never inherit exclusions. The lab and CSV show the resulting factor and reason.
+A missing selection is not a No. Two explicit settings let a response inherit evidence. The selected response names conflicting alternatives in `contrasts`, and a particular profile under that alternative supplies an `ifExcluded` weight and reason. An explicit judgment on the selected response always wins, including a neutral judgment. If several conflicts apply, only the strongest penalty counts. Skip alone bypasses weighting. The lab and CSV show the resulting factor and reason.
+
+For a multiple-choice Unsure response without an explicit judgment, the strongest direct endorsement among the other answers supplies a milder penalty. A 10 gives ×0.5 and a 5 gives ×0.8. Weaker matches and contradictions contribute nothing to this fallback. Two strong matches never stack. Explicit judgments still take priority, including 1 for compatible uncertainty or a boost for agnosticism. For example, Scientific Pantheism can revere nature while leaving the word God open. The ordinary single-feature prompts keep their independent Unsure scores.
 
 For example, a basis deeper than mind and matter conflicts with Reductive Materialism and Universal Mind (each ×0.1). It fits It from Bit and [Mathematical Universe](https://arxiv.org/abs/0704.0646) (each ×5), with room for disagreement about the role of observers. A simulation suggests another layer (×2), though the simulator could inhabit an ordinary physical world. A consciously generated simulation gets ×0.5 instead.
 

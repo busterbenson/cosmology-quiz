@@ -51,7 +51,7 @@ export function model({ worldviews, questions, features, scores, choices=[] }) {
     if(options.size<3||!options.has('skip')||!options.has('unsure'))throw Error('Missing fallback '+q.id);
     for(const opt of q.options){
       const entries=Object.entries(opt.effects);
-      if(!entries.length||entries.some(([k,a])=>!q.features.includes(k)||(!answers.includes(a)&&q.responses?.[a]?.feature!==k))||
+      if((opt.id!=='skip'&&entries.some(([,a])=>a==='skip'))||!entries.length||entries.some(([k,a])=>!q.features.includes(k)||(!answers.includes(a)&&q.responses?.[a]?.feature!==k))||
          (['skip','unsure'].includes(opt.id)&&q.features.some(k=>opt.effects[k]!==opt.id && !(opt.id==='unsure'&&q.responses?.[opt.effects[k]]?.kind==='unsure'))))
         throw Error('Invalid effects '+q.id);
     }
@@ -74,6 +74,32 @@ export function model({ worldviews, questions, features, scores, choices=[] }) {
       if (c.basis==='missing' && c.unsure!==1) throw Error('Missing evidence must stay neutral');
       if (c.basis==='open' && c.unsure<1) throw Error('Cannot penalize an open position');
       if (['open','missing'].includes(c.basis) && (c.yes !== 1 || c.no !== 1)) throw Error('Non-neutral gap');
+    }
+  }
+  // Use the strongest directly endorsed alternative, never a second-hand
+  // contrast or an accumulated product. Explicit Unsure judgments take priority.
+  for(const q of choices){
+    const table=resolved.get(q.id);
+    const unsure=q.options.find(o=>o.id==='unsure');
+    for(const [key,response] of Object.entries(unsure.effects)){
+      if(response==='unsure')continue; // Plain feature answers have explicit weights.
+      const judgments=table.get(response);
+      for(const id of views.keys()){
+        if(Object.hasOwn(judgments,id))continue;
+        let strongest=1, source;
+        for(const opt of q.options){
+          const a=opt.effects[key];
+          if(!a||opt.id==='unsure'||opt.id==='skip')continue;
+          const weight=answers.includes(a)?scores[id].judgments[key][a]:q.responses[a].judgments[id]?.factor;
+          if(weight>strongest){strongest=weight;source=opt;}
+        }
+        if(strongest<5)continue;
+        judgments[id]={
+          factor:strongest===10?0.5:0.8,
+          inheritedFrom:source.id,
+          why:'Unsure inherits a reduced penalty from “'+source.text+'” (×'+strongest+').'
+        };
+      }
     }
   }
   function tally(history = []) {

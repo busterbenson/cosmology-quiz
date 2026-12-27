@@ -411,17 +411,13 @@
             "factor": 0.5,
             "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
           },
-          "theism": {
-            "factor": 0.5,
-            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
-          },
-          "view_cb257a41b5": {
-            "factor": 0.8,
-            "why": "Divine emanation or worship suggests belief while allowing some uncertainty."
-          },
           "view_da18c08275": {
             "factor": 0.8,
             "why": "Divine emanation or worship suggests belief while allowing some uncertainty."
+          },
+          "view_34d044f1db": {
+            "factor": 1,
+            "why": "Reverence for nature is explicit. Uncertainty about calling it God is compatible with this account."
           }
         },
         "kind": "unsure"
@@ -777,66 +773,6 @@
       "foundation-unsure": {
         "feature": "physical",
         "judgments": {
-          "view_03b8587bfe": {
-            "factor": 0.5,
-            "why": "The profile takes a definite position on the priority of mind or matter."
-          },
-          "view_33a18f0ed7": {
-            "factor": 0.5,
-            "why": "The profile takes a definite position on the priority of mind or matter."
-          },
-          "view_6972a18ed5": {
-            "factor": 0.5,
-            "why": "The profile takes a definite position on the priority of mind or matter."
-          },
-          "view_e0bb0ad5be": {
-            "factor": 0.5,
-            "why": "The profile takes a definite position on the priority of mind or matter."
-          },
-          "view_7f1fd73c8a": {
-            "factor": 0.5,
-            "why": "The profile takes a definite position on the priority of mind or matter."
-          },
-          "view_97233789c0": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_a4e8ddb838": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_32f036c5e7": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_8cfee54d05": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_dcebf03875": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_c23f4bc72c": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_dcbac60557": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_412014dc41": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "view_cf4ac9fe90": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
-          "mathematical-universe": {
-            "factor": 0.8,
-            "why": "The profile favors a particular foundation but the response categories leave interpretive room."
-          },
           "view_d62373f871": {
             "factor": 2,
             "why": "The profile explicitly suspends judgment on ultimate explanations."

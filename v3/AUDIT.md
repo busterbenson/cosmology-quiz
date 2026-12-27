@@ -169,13 +169,22 @@ Both variants are optional. Counts use the revised weights from a fresh start. S
 | Belief in God | Yes, potentially more than one god or deity. | 20 | 1 | 106 |
 | Belief in God | I think of the universe itself as God or source. | 17 | 0 | 107 |
 | Belief in God | No, I do not. | 28 | 21 | 86 |
-| Belief in God | I’m not sure. | 23 | 0 | 107 |
+| Belief in God | I’m not sure. | 27 | 0 | 107 |
 | Belief in God | Skip | 0 | 0 | 107 |
 | Belief in God | Minimum exits across substantive choices | — | 0 | — |
 | Physical reality | Matter and energy are fundamental. They eventually gave rise to life and minds. | 19 | 5 | 102 |
 | Physical reality | Mind or consciousness is fundamental. Matter and energy appear within it. | 15 | 4 | 103 |
 | Physical reality | Mind and matter are both fundamental, like spirit and body. Neither comes from the other. | 19 | 7 | 100 |
 | Physical reality | Something else is more fundamental than both mind and matter. | 28 | 8 | 99 |
-| Physical reality | I’m not sure. | 17 | 0 | 107 |
+| Physical reality | I’m not sure. | 18 | 0 | 107 |
 | Physical reality | Skip | 0 | 0 | 107 |
 | Physical reality | Minimum exits across substantive choices | — | 4 | — |
+
+## Unsure by alternative
+
+Explicit judgments override the strongest direct match. The inherited column counts only penalties supplied by this fallback.
+
+| Question | ×0.5 | ×0.8 | Neutral | ×1.25 | ×2 | Inherited |
+|---|---:|---:|---:|---:|---:|---:|
+| Belief in God | 20 | 5 | 80 | 2 | 0 | 6 |
+| Physical reality | 5 | 11 | 89 | 0 | 2 | 16 |

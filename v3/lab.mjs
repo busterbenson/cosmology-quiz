@@ -64,7 +64,7 @@ function mount(base){
     const variants=m.choicePreviews(path);
     if(!variants.length)return '';
     return '<details id="variants" '+(m.alternatives.has(forced)?'open':'')+'><summary>Try multiple choice · '+variants.length+' available</summary>'+
-      '<p class="minor">Draft alternatives. Each selection uses the listed weights once. Only explicit conflicts count against other options. Related evidence may compound.</p>'+
+      '<p class="minor">Draft alternatives. Each selection uses the listed weights once. Unsure can inherit a reduced penalty from a strong commitment. Only Skip bypasses scoring. Related evidence may compound.</p>'+
       variants.map(({q,options,weak})=>{
         const rows=options.map(o=>{
           const formula=Object.entries(o.effects).map(([key,a])=>label[a]?esc(m.topics.get(key).name)+' · '+label[a]:'Response weight · '+esc(q.responses?.[a]?.kind||a)).join('<br>');
