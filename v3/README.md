@@ -147,3 +147,15 @@ node v3/tests/respondents.mjs --json
 ## Verification
 
 The base checks cover 4,096 paths, answer order, recovery and alternate phrasings. Pair checks cover 15 fixed pairs and 150 adaptive plans. Candidate checks exercise all profile bounds, question previews, response mappings, duplicate prevention and source IDs. Lab tests run the UI handlers against a simulated DOM and inspect CSV output.
+
+## Multi-label trial
+
+[Benchmark](BENCHMARK.md) · [Pages build](PAGES.md) · [Real participant plan](REAL_USERS.md)
+
+The standalone quiz uses the frozen validation winner in experiment/selected.json. Existing lab defaults are unchanged. No fitted endorsement probabilities are displayed. The quiz shows positive scores through rank five, including tied results. The benchmark uses fractional credit at the boundary to avoid rewarding long ties.
+
+Run `node v3/tests/multilabel.mjs`, `node v3/tests/cohort.mjs`, `node v3/tests/log.mjs`, `node v3/tests/info.mjs`, and `node v3/tests/optimize.mjs`. Review the selected configuration before updating the deployed JSON. The grid varies score normalization, repeated evidence, boost rarity, routing, option cost and matching strength. Negative evidence of 0.2 or stronger bypasses normalization. Rarity uses the number of positively affected profiles, not prevalence among people.
+
+The generator uses earlier scripts, complementary dimension pairs, answer vocabulary, illustrative backgrounds and perturbations. It has no weight input. Two variants of each pair stay together and exact duplicate plans are dropped. Individual scripts recur across splits. Pairings can still conflict, and background beliefs may also be valid matches. A single split tests generalization to unseen combinations of familiar scripts. The earlier single-target benchmark is not comparable.
+
+For routing, synthetic training examples receive extra mass for exact answer matches, including explicit Unsure. Skip neither changes mass nor scores. For each remaining prompt we sum marginal binary entropy reductions across the 107 targets, discount by response rate, then divide by a length cost. This approximation can count correlated labels twice. Confidence changes wording and answer weights as before. The model does not estimate wording-specific response probabilities. It uses the same ten-turn cap. No participant data is used.

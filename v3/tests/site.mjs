@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const nodes={},select=k=>nodes[k]??={};
+const root=select('#quiz');
+root.querySelector=select;root.focus=()=>{};
+const form=select('form');
+form.querySelector=select;
+form.elements={cue:{value:''}};
+let inputs;
+form.querySelectorAll=()=>inputs=[...root.innerHTML.matchAll(/name="choice" value="([^"]+)"/g)].map(m=>({name:'choice',value:m[1],checked:false}));
+globalThis.document={querySelector:select};
+globalThis.window={scrollTo(){}};
+globalThis.fetch=async()=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../dist/bank.json',import.meta.url)))});
+await import('../dist/quiz.mjs');
+await new Promise(r=>setImmediate(r));
+select('#begin').onclick();
+function answer(key){
+ const input=key?inputs.find(i=>i.value===key):inputs[0];
+ input.checked=true;
+ form.onchange({target:input});
+ form.onsubmit({preventDefault(){}});
+}
+answer();select('#back').onclick();
+for(let t=1;t<=10;t++){
+ assert(root.innerHTML.includes('QUESTION '+t+' /'));
+ answer();
+}
+assert(root.innerHTML.includes('Why this match?'));
+select('#reset').onclick();
+for(let t=1;t<=10;t++)answer('skip');
+assert(root.innerHTML.includes('Still a mystery'));
+console.log('Built quiz, back, results, restart and all skips passed');
