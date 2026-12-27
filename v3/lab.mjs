@@ -2,7 +2,7 @@ import {model, cutoff, isViable} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fmt=n=>Number(n.toPrecision(8)).toString();
-const label={yes:'Yes',no:'No',unsure:'Unsure'};
+const label={yes:'Yes',no:'No',unsure:'I’m not sure',skip:'Skip'};
 const basis={missing:'Insufficient evidence',open:'Left open',core:'Core claim',inference:'Inference'};
 const shade=n=>!isViable(n)?'out':n<1?'soft':n>1?'up':'';
 const val=n=>`<span class="${!isViable(n)?'out':n<1?'neg':n>1?'pos':''}">${fmt(n)}</span>`;
@@ -23,15 +23,15 @@ function mount(data){
   const promptName=id=>title(m.prompts.get(id));
   let path=[], forced='', mode='now', now, pick;
   const name=v=>esc(v.name);
-  const flat=id=>Object.values(scores[id].judgments).every(c=>c.yes===1&&c.no===1);
+  const flat=id=>Object.values(scores[id].judgments).every(c=>c.yes===1&&c.no===1&&c.unsure===1);
   const cell=(id,key)=>scores[id].judgments[key];
   const why=(c)=>c.why||'No evidence for this claim in the individual description.';
-  const pair=(a,b)=>a+' / '+b;
+  const triple=(...values)=>values.join(' / ');
   function summary(options) {
-    const lines=options.map(({q,yes:y,no:n})=>`<tr class="${q===pick?.q?'chosen':''}"><td>${action('pick',q.id,esc(title(q)))}</td>
-      <td>${pair(y.out,n.out)}</td><td>${pair(y.changed,n.changed)}</td><td>${pair(now.viable-y.changed,now.viable-n.changed)}</td>
-      <td>${pair(y.strong,n.strong)}</td></tr>`).join('');
-    return `<details open><summary>Compare ${options.length} questions · Yes / No</summary>
+    const lines=options.map(({q,yes:y,no:n,unsure:u})=>`<tr class="${q===pick?.q?'chosen':''}"><td>${action('pick',q.id,esc(title(q)))}</td>
+      <td>${triple(y.out,n.out,u.out)}</td><td>${triple(y.changed,n.changed,u.changed)}</td><td>${triple(now.viable-y.changed,now.viable-n.changed,now.viable-u.changed)}</td>
+      <td>${triple(y.strong,n.strong,u.strong)}</td></tr>`).join('');
+    return `<details open><summary>Compare ${options.length} questions · Yes / No / Unsure</summary>
       <p class="minor">Counts among ${now.viable} viable views before this answer. Moved includes those going out. Strong means a multiplier of 0.2 or less, or 5 or more.</p>
       ${table(['Feature','Out','Moved','Same','Strong'],lines)}</details>`;
   }
@@ -47,18 +47,18 @@ function mount(data){
     };
     const heading=pick?`<div class="tag">${pick===top?'Suggested':'Selected'} · ${esc(title(pick.q))}</div>
       <h2>${esc(pick.q.text)}</h2><p class="minor">${esc(m.topics.get(pick.q.feature_id).claim)}</p>
-      <p class="minor">The suggested question maximizes exits on the weaker branch, then strong evidence, then total movement. Its weaker branch puts ${top.weak} at or below ${cutoff}.</p>
-      <div class="fork">${branch('yes')}${branch('no')}</div>
-      ${action('answer','unsure','I’m not sure · skip','class="uncertain"')}`:
+      <p class="minor">The suggested question maximizes exits on the weaker Yes or No branch, then strong evidence, then total movement. Its weaker Yes or No branch puts ${top.weak} at or below ${cutoff}.</p>
+      <div class="fork">${branch('yes')}${branch('no')}${branch('unsure')}
+      ${action('answer','skip','<strong>Skip</strong><span>Leave all scores unchanged</span>')}</div>`:
       `<h2>Interview complete</h2><p>${now.rows.filter(r=>r.score>1).length} above 1. ${now.rows.filter(r=>!r.changes).length} never moved.</p><p class="minor">Choose an earlier answer to revisit it, or restart to try another opener.</p>`;
-    $('stage').innerHTML=`<div class="trail"><span>${path.length} of ${features.length} answered</span>${trail}${action('back',0,'Restart',path.length?'':'disabled')}</div>
+    $('stage').innerHTML=`<div class="trail"><span>${path.length} of ${features.length} reviewed</span>${trail}${action('back',0,'Restart',path.length?'':'disabled')}</div>
     <div class="panels"><section class="prompt">${heading}</section><section class="sky" id="sky"></section></div>
     ${pick?summary(options):''}`;
     sky();records();
   }
   function sky(){
     const view=mode==='now'||!pick?now:pick[mode];
-    $('sky').innerHTML=`<div class="line"><h2>${view.viable} of ${worldviews.length} viable</h2><div class="tools">${(pick?['now','yes','no']:['now']).map(a=>action('mode',a,label[a]||'Now','aria-pressed="'+(mode===a)+'"')).join('')}</div></div>
+    $('sky').innerHTML=`<div class="line"><h2>${view.viable} of ${worldviews.length} viable</h2><div class="tools">${(pick?['now','yes','no','unsure']:['now']).map(a=>action('mode',a,label[a]||'Now','aria-pressed="'+(mode===a)+'"')).join('')}</div></div>
     <div class="stars">${view.rows.map(r=>action('world',r.id,'<i class="star '+shade(r.score)+'"></i>','aria-label="'+esc(m.views.get(r.id).name)+' · '+fmt(r.score)+'"')).join('')}</div>
     <div class="legend">${[['up','Above 1'],['','At 1'],['soft',`Above ${cutoff} to below 1`],['out',`Out for now · ≤ ${cutoff}`]].map(([k,l])=>'<span><i class="star '+k+'"></i>'+l+'</span>').join('')}</div>
     <p class="minor">Every view keeps scoring. Only views above ${cutoff} guide the next question. Select a dot for evidence.</p>`;
@@ -67,19 +67,19 @@ function mount(data){
     const term=$('find').value.toLowerCase().trim(), filter=$('filter').value;
     const rows=now.rows.map((r,i)=>{
       const v=m.views.get(r.id), c=pick?cell(r.id,pick.q.feature_id):null;
-      const y=pick?.yes.rows[i].score, n=pick?.no.rows[i].score;
+      const y=pick?.yes.rows[i].score, n=pick?.no.rows[i].score, u=pick?.unsure.rows[i].score;
       if(![v.name,v.family,...v.aliases].join(' ').toLowerCase().includes(term))return;
       if(filter==='proposal'&&v.status!=='proposal')return;
       if(filter==='flat'&&!flat(r.id))return;
-      if(c && !({all:true,active:c.yes!==1||c.no!==1,outY:isViable(r.score)&&!isViable(y),outN:isViable(r.score)&&!isViable(n),
+      if(c && !({all:true,active:c.yes!==1||c.no!==1||c.unsure!==1,unsure:c.unsure!==1,outY:isViable(r.score)&&!isViable(y),outN:isViable(r.score)&&!isViable(n),
         backY:!isViable(r.score)&&isViable(y),backN:!isViable(r.score)&&isViable(n),
         boostY:y>r.score,boostN:n>r.score,open:c.basis==='open',missing:c.basis==='missing',proposal:true,flat:true})[filter])return;
-      return {v,r,c,y,n};
+      return {v,r,c,y,n,u};
     }).filter(Boolean).sort((a,b)=>b.r.score-a.r.score||a.v.name.localeCompare(b.v.name));
     for(const opt of $('filter').options)opt.disabled=!pick&&!['all','proposal','flat'].includes(opt.value);
     $('count').textContent=rows.length+' of '+worldviews.length;
-    $('records').innerHTML=table(pick?['Cosmology','Now','Yes','No']:['Cosmology','Final','Changes'],rows.map(({v,r,c,y,n})=>
-      `<tr><td>${action('world',v.id,name(v))}<small>${esc(v.family)}${v.status==='proposal'?' · Proposal':''}${c?' · '+basis[c.basis]:''}</small></td><td>${val(r.score)}</td>${c?'<td>'+val(y)+'</td><td>'+val(n)+'</td>':'<td>'+r.changes+'</td>'}</tr>`).join(''));
+    $('records').innerHTML=table(pick?['Cosmology','Now','Yes','No','Unsure']:['Cosmology','Final','Changes'],rows.map(({v,r,c,y,n,u})=>
+      `<tr><td>${action('world',v.id,name(v))}<small>${esc(v.family)}${v.status==='proposal'?' · Proposal':''}${c?' · '+basis[c.basis]:''}</small></td><td>${val(r.score)}</td>${c?'<td>'+val(y)+'</td><td>'+val(n)+'</td><td>'+val(u)+'</td>':'<td>'+r.changes+'</td>'}</tr>`).join(''));
   }
   function inspect(id){
     const v=m.views.get(id), review=scores[id];
@@ -94,7 +94,7 @@ function mount(data){
         const c=cell(id,f.id);
         return `<div class="evidence"><div class="line"><h3>${esc(f.name)}</h3><span class="pill">${basis[c.basis]}</span></div>
         <small>${esc(questions.filter(q=>q.feature_id===f.id).map(q=>q.text).join(' '))}</small>
-        Yes ×${val(c.yes)} &nbsp; No ×${val(c.no)}<p>${esc(why(c))}</p>
+        Yes ×${val(c.yes)} &nbsp; No ×${val(c.no)} &nbsp; Unsure ×${val(c.unsure)}<p>${esc(why(c))}</p>
         ${(c.refs||[]).map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(sources[k].url)+'">'+esc(sources[k].title)+'</a>').join('')}</div>`;
       }).join('')}`;
     $('detail').showModal();$('detail').scrollTop=0;
@@ -117,7 +117,7 @@ function mount(data){
     const list=[['ID','Cosmology','Family','Status','Feature','Question','Yes','No','Unsure','Review','Reason','Scope','References']];
     for(const v of worldviews)for(const f of features){
       const c=cell(v.id,f.id);
-      list.push([v.id,v.name,v.family,v.status,f.name,questions.filter(q=>q.feature_id===f.id).map(q=>q.text).join(' '),c.yes,c.no,1,basis[c.basis],why(c),scores[v.id].scope,(c.refs||[]).map(r=>sources[r].url).join(' ')]);
+      list.push([v.id,v.name,v.family,v.status,f.name,questions.filter(q=>q.feature_id===f.id).map(q=>q.text).join(' '),c.yes,c.no,c.unsure,basis[c.basis],why(c),scores[v.id].scope,(c.refs||[]).map(r=>sources[r].url).join(' ')]);
     }
     const csv=list.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
     const link=document.createElement('a');

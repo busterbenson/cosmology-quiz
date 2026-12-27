@@ -3,7 +3,8 @@
 export const cutoff = 0.25;
 export const isViable = score => score > cutoff;
 export const factors = [0, 0.1, 0.2, 0.5, 1, 2, 5, 10];
-export const answers = ['yes', 'no', 'unsure'];
+export const unsureFactors = [0.5, 0.8, 1, 1.25, 2];
+export const answers = ['yes', 'no', 'unsure', 'skip'];
 
 export function model({ worldviews, questions, features, scores }) {
   function byId(items) {
@@ -21,7 +22,9 @@ export function model({ worldviews, questions, features, scores }) {
     if (!cells || Object.keys(cells).length !== topics.size) throw Error('Incomplete row '+id);
     for (const key of topics.keys()) {
       const c = cells[key];
-      if (!c || !factors.includes(c.yes) || !factors.includes(c.no)) throw Error('Invalid cell '+id+' / '+key);
+      if (!c || !factors.includes(c.yes) || !factors.includes(c.no) || !unsureFactors.includes(c.unsure)) throw Error('Invalid cell '+id+' / '+key);
+      if (c.basis==='missing' && c.unsure!==1) throw Error('Missing evidence must stay neutral');
+      if (c.basis==='open' && c.unsure<1) throw Error('Cannot penalize an open position');
       if (['open','missing'].includes(c.basis) && (c.yes !== 1 || c.no !== 1)) throw Error('Non-neutral gap');
     }
   }
@@ -37,7 +40,7 @@ export function model({ worldviews, questions, features, scores }) {
     const rows = worldviews.map(({id}) => {
       let value = 1, changes = 0;
       for (const [key, answer] of steps) {
-        if (answer === 'unsure') continue;
+        if (answer === 'skip') continue;
         const factor = scores[id].judgments[key][answer];
         if (factor !== 1) changes++;
         value *= factor;
@@ -61,7 +64,7 @@ export function model({ worldviews, questions, features, scores }) {
     }
     const yes=branch('yes'), no=branch('no');
     const weaker = k=>Math.min(yes[k],no[k]);
-    return {q,yes,no,weak:weaker('out'),strong:weaker('strong'),reach:weaker('changed')};
+    return {q,yes,no,unsure:branch('unsure'),weak:weaker('out'),strong:weaker('strong'),reach:weaker('changed')};
   }
   function rank(history = []) {
     const {used} = tally(history);

@@ -78,7 +78,7 @@ assert.throws(()=>m.tally([['removed','yes']]));
 const id=worldviews[0].id;
 const edited=structuredClone(data);
 for(const [index,factor] of [0.1,10,0.2].entries()) {
-  edited.scores[id].judgments[features[index].id]={yes:factor,no:1,basis:'core'};
+  edited.scores[id].judgments[features[index].id]={yes:factor,no:1,unsure:1,basis:'core'};
 }
 const demo=model(edited), pick=n=>demo.tally(questions.slice(0,n).map(q=>[q.id,'yes'])).rows[0].score;
 assert.equal(pick(1),.1);
@@ -88,10 +88,10 @@ assert.ok(!isViable(pick(3)));
 // Only one synthetic row moves, so its contribution to the ranking is observable.
 const controlled=structuredClone(data);
 for(const r of Object.values(controlled.scores))for(const c of Object.values(r.judgments)){
-  Object.assign(c,{yes:1,no:1,basis:'open'});
+  Object.assign(c,{yes:1,no:1,unsure:1,basis:'open'});
 }
 for(const [index,yes] of [0.5,0.5,2,0.1].entries()){
-  controlled.scores[id].judgments[questions[index].feature_id]={yes,no:1,basis:yes===0.1?'core':'inference'};
+  controlled.scores[id].judgments[questions[index].feature_id]={yes,no:1,unsure:1,basis:yes===0.1?'core':'inference'};
 }
 const trial=model(controlled);
 const seq=n=>questions.slice(0,n).map(q=>[q.id,'yes']);
@@ -120,8 +120,10 @@ function check(history) {
   for (const row of t.rows) {
     let num=1,den=1;
     history.forEach(([,a],i)=>{
-      const v=a==='unsure'?1:scores[row.id].judgments[questions[i].feature_id][a];
-      if (v===0) num=0;
+      const v=a==='skip'?1:scores[row.id].judgments[questions[i].feature_id][a];
+      if (v===1.25) {num*=5;den*=4;}
+      else if (v===0.8) {num*=4;den*=5;}
+      else if (v===0) num=0;
       else if(v<1) den*=1/v;
       else num*=v;
     });
@@ -130,8 +132,24 @@ function check(history) {
   paths++;
 }
 check([]);
-assert.equal(paths,729);
-assert.equal(m.tally(questions.map(q=>[q.id,'unsure'])).viable,size);
+assert.equal(paths,4096);
+const uncertain=m.tally(questions.map(q=>[q.id,'unsure']));
+assert.equal(uncertain.viable,size-3);
+assert.equal(uncertain.rows.filter(r=>r.score===2.5).length,2);
+assert.deepEqual(m.tally(questions.map(q=>[q.id,'skip'])).rows,m.tally().rows);
+assert.equal(by('Classical theism','one-god').unsure,0.5);
+assert.equal(by('Classical Pantheism','one-god').unsure,0.8);
+assert.equal(by('Mystical Agnosticism','one-god').unsure,1.25);
+for(const {q,unsure} of m.rank()){
+  assert.deepEqual(unsure.rows,m.tally([[q.id,'unsure']]).rows);
+  assert.equal(unsure.out,0);
+}
+const changed=structuredClone(data);
+const cell=changed.scores[id].judgments.physical;
+cell.unsure=1;
+assert.equal(model(changed).tally([['matter-energy','unsure']]).rows[0].score,1);
+delete cell.unsure;
+assert.throws(()=>model(changed),/Invalid cell/);
 console.log('All',paths,'answer patterns passed.',counts,pairs.size,'views with changed scores.');
 console.table(m.rank().map(({q,yes:y,no:n})=>({feature:q.feature_id,Yout:y.out,Nout:n.out,Yup:y.up,Nup:n.up,Ychange:y.changed,Nchange:n.changed,Ystrong:y.strong,Nstrong:n.strong})));
 // Verify the one-answer bounds directly, including the inclusive cutoff.

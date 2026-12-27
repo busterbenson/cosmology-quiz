@@ -6,7 +6,8 @@
     "answers": [
       "yes",
       "no",
-      "unsure"
+      "unsure",
+      "skip"
     ],
     "status": "audit"
   },
@@ -17,7 +18,8 @@
     "answers": [
       "yes",
       "no",
-      "unsure"
+      "unsure",
+      "skip"
     ],
     "status": "audit"
   },
@@ -28,7 +30,8 @@
     "answers": [
       "yes",
       "no",
-      "unsure"
+      "unsure",
+      "skip"
     ],
     "status": "audit"
   },
@@ -39,7 +42,8 @@
     "answers": [
       "yes",
       "no",
-      "unsure"
+      "unsure",
+      "skip"
     ],
     "status": "audit"
   },
@@ -50,7 +54,8 @@
     "answers": [
       "yes",
       "no",
-      "unsure"
+      "unsure",
+      "skip"
     ],
     "status": "audit"
   },
@@ -61,8 +66,10 @@
     "answers": [
       "yes",
       "no",
-      "unsure"
+      "unsure",
+      "skip"
     ],
     "status": "audit"
   }
 ]
+
