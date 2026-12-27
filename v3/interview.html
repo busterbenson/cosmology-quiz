@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive interview · Constellation Lab</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+main{padding:1rem 0}section,details{margin-bottom:1rem}header a{color:white}
+#answers{display:grid;gap:.45rem;margin:.9rem 0}#answers label{display:flex;align-items:center;gap:.8rem;padding:.7rem;background:#f4f4fa;border:1px solid transparent;border-radius:12px;cursor:pointer}
+#answers label:has(:checked){border-color:#5d47ac;background:#efebff}#answers input{min-width:19px;height:19px;accent-color:#5942a9}
+#continue{background:#43348a;color:white;font-weight:bold}#continue:disabled{opacity:.5}
+#preview{color:#17675f;font-weight:600}#standings td:first-child{min-width:12rem}
+#history button{text-align:left}#history{max-height:11rem;overflow:auto}
+progress{width:100%;accent-color:#57a193}summary{cursor:pointer}th,td{white-space:normal}
+#routing tr:first-child{background:#e2f6ef}#answers span{flex:1}
+</style></head>
+<body><header><div class="line wrap"><h1>✧ Constellation Lab <small>Adaptive interview</small></h1><a href="index.html?candidates=1">Question bank</a></div></header>
+<main class="wrap">
+<div class="line"><label>Choose the next question by <select id="policy"><option value="adaptive">Coverage first, then narrow</option><option value="balanced">Coverage and leading matches</option><option value="fresh">Untouched profiles first</option><option value="leaders">Leading matches first</option></select></label><button id="reset">Restart</button></div>
+<div id="history" class="trail"></div>
+<section id="card" aria-live="polite">Loading the interview…</section>
+<details><summary>Why this question?</summary>
+<p class="minor">Each row estimates how many previously untouched profiles would move, what share of leading pairs would receive different weights, and how many viable profiles would fall to 0.25 or lower. Averages use illustrative answer weights. The top eight include ties. The default starts with six turns favoring fresh coverage, then balances it with separating the leaders and reducing the field.</p>
+<div id="routing" class="scroll"></div></details>
+<details open><summary id="counts"></summary>
+<p class="minor">These are compatibility scores. A tie at 1 may mean there is no evidence yet. Preview shows the effect of the current selection.</p>
+<div id="standings" class="scroll"></div></details>
+<footer>Experimental weights · 107 profiles · Answers stay in this tab.</footer>
+</main><script type="module" src="play.mjs"></script></body></html>

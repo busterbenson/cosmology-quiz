@@ -2,9 +2,31 @@
 
 The lab starts with six reviewed questions. Select **Restart with candidates** for 24 additional questions and two multiple-choice alternatives. No production route imports the lab. Current counts, the ranges of all 107 profiles and the effects of every multiple-choice answer are in the [generated audit](AUDIT.md).
 
+## Adaptive interview experiment
+
+Open [the adaptive interview](http://127.0.0.1:8080/interview.html) after starting the server below. The [impact report](INTERVIEW.md) compares the old and expanded six, shows every branch and tests four adaptive policies against a fixed order. The existing six-question and candidate labs remain available for comparisons.
+
+The interview uses 26 possible prompts. It includes the two God and physical reality alternatives, four [new drafts](data/interview.json) and 20 additional questions from the candidate bank. It asks at most ten questions and stops earlier if no remaining prompt can change fresh coverage, leader separation or exits. The limit is a design assumption. A person can revisit answers in the trail. Switching the comparison policy keeps submitted answers.
+
+### Evidence
+
+- Ways of knowing and cosmic purpose are single-choice. A preference for one way of knowing does not reject all others. Deliberate creation and cosmic purpose can vary independently. Being unsure about a creator’s aim differs from explicitly denying an aim.
+- Rain and other realities accept multiple selections. Unchecked boxes give no evidence. None explicitly rejects every listed mechanism or possibility. None, Unsure and Skip are mutually exclusive with all other selections. The possibility of another reality receives less support than a firm commitment. Rejecting every possibility can strongly contradict a profile.
+- Eighteen new features have weights keyed by permanent worldview ID. Five previously scored features are reused. Unspecified pairs are neutral. Inspect each assigned rationale in the data. Rain effects are weak inferences. A profile’s ritual practice does not establish confidence in weather control.
+- One prompt contributes at most its strongest positive and strongest negative factor per profile. Two weak endorsements do not turn into strong evidence by checking two related boxes. This also limits uncertainty to one penalty and one boost per prompt. Uncertainty uses independent feature weights, so a given question can have no uncertainty evidence. Skip always bypasses scoring.
+- The experiment reserves underlying prompts and close substitutes so they cannot be asked again. It tracks whether any submitted answer changed a score, even if later evidence brought it back to 1. A score at or below 0.25 can still recover.
+
+### Choosing the next question
+
+Each step recomputes three estimates using the current scores. The default ranks by mean number of previously untouched profiles moved for the first six turns, then uses a balanced measure. That measure weights profiles that have never moved with a weight of 0.6 times their fraction among viable profiles. Of the remaining weight, 80% rewards giving different factors to pairs among the top eight viable scores including ties, and 20% rewards exits. Each term is a fraction. Other policies keep using the balanced measure, prioritize fresh coverage alone or prioritize leading pairs alone. The balanced measure settles ties. The six-turn switch is provisional. It was chosen after looking at the simulation results and should be checked on new data.
+
+We do not know how often people will choose each option. For comparison only, give each substantive single answer equal weight. For multi-select, give every singleton, None, and the entire group of multi-tick responses one share each. Average within that last group. Skip and Unsure do affect the next question when submitted, but are excluded from the ranking estimate. The benchmark uses the same synthetic answers for each policy. It cannot measure accuracy, user satisfaction or the true prevalence of beliefs.
+
 From the repository root run the following commands.
 
 ```sh
+node v3/tests/play.mjs
+node v3/tests/interview.mjs > v3/INTERVIEW.md
 node v3/tests/check.mjs
 node v3/tests/pairs.mjs
 node v3/tests/lab.mjs

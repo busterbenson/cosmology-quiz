@@ -1,0 +1,150 @@
+import {model, isViable, cutoff, factors, unsureFactors} from './engine.mjs';
+import {includeCandidates} from './candidates.mjs';
+
+const round=x=>Number(x.toPrecision(13));
+const special=['none','unsure','skip'];
+const names={none:'None of these',unsure:'I’m not sure',skip:'Skip'};
+const avg=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+export const limit=10;
+
+// One interview response can contain related evidence. Take the strongest signal
+// in each direction per profile, rather than multiplying every related checkbox.
+function combine(values){
+  return round(Math.min(1,...values)*Math.max(1,...values));
+}
+export function interview(base){
+  const data=includeCandidates(base,base.candidates);
+  const m=model(data), views=data.worldviews;
+  const {features,questions}=base.interview;
+  const cols=new Map(data.features.map(f=>[f.id,views.map(v=>data.scores[v.id].judgments[f.id])]));
+  for(const [key,f] of Object.entries(features)){
+    if(cols.has(key))throw Error('Duplicate feature '+key);
+    for(const [id,c] of Object.entries(f.judgments)){
+      if(!m.views.has(id)||!factors.includes(c.yes)||!factors.includes(c.no)||
+          !unsureFactors.includes(c.unsure)||!c.why)throw Error('Invalid weight '+key+' '+id);
+    }
+    cols.set(key,views.map(v=>f.judgments[v.id]??{yes:1,no:1,unsure:1}));
+  }
+  const pool=new Map();
+  function register(q,compute){
+    if(pool.has(q.id)||q.keys.some(k=>!cols.has(k)))throw Error('Invalid question '+q.id);
+    const ids=q.options.map(o=>o.id);
+    if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>(special.includes(id)&&(q.multi||id!=='none'))||id.includes('+')))throw Error('Invalid option');
+    const branches=new Map();
+    const add=keys=>{
+      const weights=keys[0]==='skip'?views.map(()=>1):compute(keys);
+      const code=keys.join('+');
+      const label=(q.multi&&code==='none'?'None of these':null)||keys.map(k=>q.options.find(o=>o.id===k)?.text??names[k]).join(' + ');
+      branches.set(code,{code,label,weights});
+    };
+    if(q.multi){
+      for(let mask=1;mask<2**ids.length;mask++)add(ids.filter((_,j)=>mask&(1<<j)));
+      add(['none']);
+    }else for(const id of ids)add([id]);
+    add(['unsure']);add(['skip']);
+    pool.set(q.id,{...q,branches});
+  }
+  for(const q of data.choices){
+    register({...q,options:q.options.filter(o=>!['unsure','skip'].includes(o.id)),keys:q.features,main:true},
+      ([a])=>m.tally([[q.id,a]]).rows.map(r=>r.score));
+  }
+  for(const q of questions){
+    const used=[...new Set(q.options.flatMap(o=>Object.keys(o.effects)))];
+    for(const o of q.options)for(const [k,a] of Object.entries(o.effects)){
+      if(!cols.has(k)||!['yes','no','unsure'].includes(a)||(q.multi&&a!=='yes'))throw Error('Invalid effect '+k);
+    }
+    register({...q,keys:[...used,...q.blocks],main:true},selected=>{
+      return views.map((_,i)=>{
+        if(selected[0]==='unsure'){
+          const direct=used.map(k=>cols.get(k)[i].unsure).filter(x=>x!==1);
+          return combine(direct);
+        }
+        if(selected[0]==='none')return combine(used.map(k=>cols.get(k)[i].no));
+        return combine(q.options.filter(o=>selected.includes(o.id)).flatMap(o=>
+          Object.entries(o.effects).map(([k,a])=>{
+            const x=cols.get(k)[i][a];
+            // Endorsing a possibility neither affirms it nor denies another.
+            return o.possible?(x>=10?5:x>=5?2:x<1?1:x):x;
+          })));
+      });
+    });
+  }
+  const reserved=new Set([...pool.values()].flatMap(q=>q.keys));
+  for(const q of data.questions){
+    if(reserved.has(q.feature_id))continue;
+    register({...q,name:m.topics.get(q.feature_id).name,keys:[q.feature_id],
+      options:[{id:'yes',text:'Yes'},{id:'no',text:'No'}]},([a])=>cols.get(q.feature_id).map(c=>c[a]));
+  }
+  function answer(id,selection){
+    const q=pool.get(id);
+    if(!q||!Array.isArray(selection)||!selection.length||new Set(selection).size!==selection.length||
+        (selection.length>1&&(!q.multi||selection.some(k=>special.includes(k))))||
+        selection.some(k=>!q.branches.has(k)||k.includes('+')))throw Error('Invalid selection');
+    return selection.length===1?selection[0]:q.options.filter(o=>selection.includes(o.id)).map(o=>o.id).join('+');
+  }
+  function tally(path=[]){
+    const used=new Set(),seen=new Set(),rows=views.map(v=>({id:v.id,score:1,changes:0}));
+    for(const [id,code] of path){
+      const q=pool.get(id),branch=q?.branches.get(code);
+      if(!branch||seen.has(id)||q.keys.some(k=>used.has(k)))throw Error('Invalid or repeated answer');
+      seen.add(id);
+      q.keys.forEach(k=>used.add(k));
+      rows.forEach((r,i)=>{
+        const x=branch.weights[i];
+        r.score*=x;
+        if(x!==1)r.changes++;
+      });
+    }
+    for(const r of rows)r.score=round(r.score);
+    return {rows,seen,used};
+  }
+  function rank(path=[],policy='adaptive'){
+    const {rows,used}=tally(path);
+    const live=rows.map((r,i)=>i).filter(i=>isViable(rows[i].score));
+    const fresh=live.filter(i=>!rows[i].changes);
+    const threshold=live.map(i=>rows[i].score).sort((a,b)=>b-a)[7]??0;
+    const leaders=live.filter(i=>rows[i].score>=threshold);
+    const pairs=leaders.length*(leaders.length-1)/2;
+    const result=[];
+    for(const q of pool.values()){
+      if(q.keys.some(k=>used.has(k)))continue;
+      const outcomes=[];
+      for(const {code,weights} of q.branches.values()){
+        if(['skip','unsure'].includes(code))continue;
+        const bins=new Map();
+        let split=0;
+        leaders.forEach((i,j)=>{
+          const x=weights[i],n=bins.get(x)||0;
+          split+=j-n;bins.set(x,n+1);
+        });
+        const newly=fresh.filter(i=>weights[i]!==1).length;
+        let exits=0;
+        for(const i of live){
+          if(weights[i]>=1)continue;
+          const value=rows[i].score*weights[i];
+          if(!isViable(Math.abs(value-cutoff)<1e-12?round(value):value))exits++;
+        }
+        outcomes.push({code,newly,exits,split,pairs:pairs?split/pairs:0});
+      }
+      // Equal weight per singleton, explicit none and pooled multi-select group.
+      // Avoid giving a six-checkbox question 57 votes for its larger subsets.
+      const single=outcomes.filter(x=>!x.code.includes('+'));
+      const multi=outcomes.filter(x=>x.code.includes('+'));
+      const mean=k=>avg([...single.map(x=>x[k]),...(multi.length?[avg(multi.map(x=>x[k]))]:[])]);
+      const freshRate=mean('newly')/Math.max(1,fresh.length);
+      const separation=mean('pairs'),exitRate=mean('exits')/Math.max(1,live.length);
+      const weight=.6*fresh.length/Math.max(1,live.length);
+      const merit=weight*freshRate+(1-weight)*(.8*separation+.2*exitRate);
+      const strategy=policy==='adaptive'?(path.length<6?'fresh':'balanced'):policy;
+      const score=strategy==='fresh'?freshRate:strategy==='leaders'?separation:merit;
+      result.push({q,score,merit,newly:mean('newly'),separation,exits:mean('exits'),outcomes});
+    }
+    return result.sort((a,b)=>b.score-a.score||b.merit-a.merit||a.q.id.localeCompare(b.q.id));
+  }
+  function next(path=[],policy='adaptive'){
+    if(path.length>=limit)return null;
+    const ranked=rank(path,policy);
+    return ranked[0]?.merit>0?ranked[0]:null;
+  }
+  return {pool,views,tally,rank,next,answer};
+}
