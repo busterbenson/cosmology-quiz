@@ -51,9 +51,9 @@ We do not know how often people will choose each option. For comparison only, gi
 
 ### Giving overlooked views a chance
 
-The default keeps the existing adaptive policy. Select **Give overlooked views a chance** in the interview lab to compare the experimental policy. This changes the sixth turn only. The first five turns are identical. Later paths can diverge because different answers enter the history. The score preview and tally use the same weights under either policy.
+The default keeps the existing adaptive policy. Select **Give overlooked views a chance** in the interview lab to compare the experimental policy. The dynamic bonus can apply on turns 3–9 outside protected tie breaks. It counts remaining unblocked prompts with a substantive multiplier of at least 2 in the current wording for each untouched viable profile. For profiles with one or two such routes, each supporting question earns log10(peak) divided by the squared route count. If the sum is S, add 0.12 × min(1, untouched / (5 × turns left)) × (1 − exp(−S)) to its routing score. The cap and pressure curve are provisional. This option is deterministic. **Compare fixed sixth turn** retains the earlier seeded rule. Later paths can diverge because different answers enter the history. The score preview and tally use the same weights under either policy.
 
-For each untouched viable profile, count the prompts in the whole active bank with any non-neutral standard response (N). For a candidate prompt let P be its largest substantive multiplier in the proposed wording. Sum log10(P) / N² across profiles where P is at least 2. Add 0.35 times the square root of that sum times U³ to the usual fresh-coverage score. U is a uniform pseudorandom draw per interview and topic, stable until restart. The random term keeps the same rare cluster from taking the slot every time. Coefficients and timing are experimental. The ranking table displays the actual bonus.
+For the fixed comparison, count for each untouched viable profile the prompts in the whole active bank with any non-neutral standard response (N). For a candidate prompt let P be its largest substantive multiplier in the proposed wording. Sum log10(P) / N² across profiles where P is at least 2. Add 0.35 times the square root of that sum times U³ to the usual fresh-coverage score. U is a uniform pseudorandom draw per interview and topic, stable until restart. The random term keeps the same rare cluster from taking the slot every time. Coefficients and timing are experimental. The ranking table displays the actual bonus.
 
 The evaluation fixes the overlooked group to the 34 profiles with at most two opportunities in the previous bank. The algorithm uses a continuous weight for all untouched viable profiles. With all three changes the option increased mean overlooked profiles reached from 13.67 to 14.22 and first-place ties from 138 to 143 in 450 synthetic runs. No ground truth is assumed. See the [comparison and audit](OPPORTUNITY.md).
 
@@ -130,6 +130,19 @@ The review changed 25 of the original 642 weight triples. Of the 365 previously 
 - A meaningful AI interaction does not establish [machine consciousness](https://arxiv.org/abs/2308.08708). A historical or scientific claim appearing in a profile does not establish its truth. See [sources](data/sources.json) and the links in the lab.
 
 The literature informs the distinctions. It does not supply numerical multipliers or validate the quiz. Compare the capped sensitivity run in the audit. Before promotion, check how people understand “source,” “natural,” and “basic,” how often they choose Skip, and whether joint questions hide mixed answers.
+
+## Coverage and respondent experiments
+
+[Audit of the 24 gaps](GAPS.md) covers the standard full menu. Open [the trial](interview.html?coverage=1) to include five extra checklists. Their draft weights address one profile per claim. Keep this isolated from the ordinary bank until shared beliefs and duplicate evidence are reviewed.
+
+[Respondent runs](RESPONDENTS.md) compare both banks with all three routers. [Sparse scripts](recovery.md) remain a separate diagnostic. Use the JSON option to inspect individual answer paths and ties.
+
+```sh
+node v3/tests/gaps.mjs > v3/GAPS.md
+node v3/tests/dynamic.mjs
+node v3/tests/respondents.mjs > v3/RESPONDENTS.md
+node v3/tests/respondents.mjs --json
+```
 
 ## Verification
 

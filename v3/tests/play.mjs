@@ -82,3 +82,14 @@ assert.equal(nodes.routing.innerHTML,order);
 check('skip');submit();
 assert.match(nodes.counts.textContent,/107 untouched/);
 console.log('Opportunity controls passed');
+globalThis.location={search:'?coverage=1'};
+globalThis.document.querySelector=element;
+nodes.policy.value='dynamic';
+await import('../play.mjs?trial');
+await new Promise(resolve=>setImmediate(resolve));
+assert.match(nodes['h1 small'].textContent,/33 prompts/);
+assert.match(nodes.routing.innerHTML,/Spiritual practice/);
+for(let i=0;i<10;i++){check('skip');submit();}
+assert.match(nodes.card.innerHTML,/Interview complete/);
+assert.match(nodes.counts.textContent,/107 untouched/);
+console.log('Coverage trial with dynamic routing passed');
