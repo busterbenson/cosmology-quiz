@@ -35,7 +35,15 @@ The approach borrows [content balancing in adaptive testing](https://pmc.ncbi.nl
 Open **Try multiple choice** before answering a related question. [Options](data/choices.json) carry explicit feature effects. The engine counts each feature once, including across variants. Selecting a joint answer produces one history entry. Omitted features stay available. Skip uses a neutral multiplier and retires the listed features. Undo restores them.
 
 - **Do you believe in God?** uses the proposed six responses. Exactly one reuses the Yes weight. Plurality permits several gods or deities, including worship of one while accepting others. The universe as God or source leaves the count unresolved. Disbelief differs from plurality. Doubt about existence differs from doubt about exclusivity. These responses replace the count weight with an explicit per-profile factor, with 1 as the default. They do not infer a maker or the purpose of creation.
-- **Physical reality** is a new reconstruction. It crosses matter and energy with space and time. Each complete option has the same score as the two separate answers. Respondents uncertain about only one part can use the separate prompts. Neither version excludes consciousness from also being basic.
+- **Which of these views about reality feels most true?** compares matter first, consciousness first, two fundamental aspects and a deeper basis for both. The first choice says matter is fundamental because an evolutionary timeline alone does not exclude mind-first views. This alternative uses the physical foundations feature. Space and time remain available as a separate question.
+
+### Evidence from unselected answers
+
+A missing selection is not a No. Two explicit settings let a response inherit evidence. The selected response names conflicting alternatives in `contrasts`, and a particular profile under that alternative supplies an `ifExcluded` weight and reason. An explicit judgment on the selected response always wins, including a neutral judgment. If several conflicts apply, only the strongest penalty counts. Unsure and Skip never inherit exclusions. The lab and CSV show the resulting factor and reason.
+
+For example, a basis deeper than mind and matter conflicts with Reductive Materialism and Universal Mind (each ×0.1). It fits It from Bit and [Mathematical Universe](https://arxiv.org/abs/0704.0646) (each ×5), with room for disagreement about the role of observers. A simulation suggests another layer (×2), though the simulator could inhabit an ordinary physical world. A consciously generated simulation gets ×0.5 instead.
+
+Treat these as interpretations of the individual descriptions. [Madhyamaka](https://plato.stanford.edu/entries/madhyamaka/) motivates leaving Buddhist Emptiness neutral on a deeper basis. [Yogācāra](https://plato.stanford.edu/archives/spr2026/entries/yogacara/) includes different interpretations of mind-only. [Śaṅkara](https://plato.stanford.edu/archives/fall2022/entries/shankara/) illustrates why nondual language can point to consciousness itself. No tradition receives a blanket multiplier.
 
 The audit treats the multiple-choice questions as alternatives and reports them separately. The bank ranges refer to the single-feature questions. They do not assume that all 30 will be asked in ten turns.
 

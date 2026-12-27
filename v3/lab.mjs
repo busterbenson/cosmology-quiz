@@ -64,7 +64,7 @@ function mount(base){
     const variants=m.choicePreviews(path);
     if(!variants.length)return '';
     return '<details id="variants" '+(m.alternatives.has(forced)?'open':'')+'><summary>Try multiple choice · '+variants.length+' available</summary>'+
-      '<p class="minor">Draft alternatives. Each selection uses the listed weights once. To leave one part open, answer separately. Related evidence may compound.</p>'+
+      '<p class="minor">Draft alternatives. Each selection uses the listed weights once. Only explicit conflicts count against other options. Related evidence may compound.</p>'+
       variants.map(({q,options,weak})=>{
         const rows=options.map(o=>{
           const formula=Object.entries(o.effects).map(([key,a])=>label[a]?esc(m.topics.get(key).name)+' · '+label[a]:'Response weight · '+esc(q.responses?.[a]?.kind||a)).join('<br>');
@@ -72,7 +72,7 @@ function mount(base){
         }).join('');
         const separate=q.features.map(k=>action('pick',questions.find(t=>t.feature_id===k).id,esc(m.topics.get(k).name))).join(' ');
         return '<h3>'+esc(q.text)+'</h3><p class="minor">'+esc(q.note)+' Minimum exits across full answers · '+weak+'</p>'+
-          table(['Choose one','Effects','Moved','Out','Back','Viable'],rows)+'<p>Answer separately · '+separate+'</p>';
+          table(['Choose one','Effects','Moved','Out','Back','Viable'],rows)+'<p>Single-feature version · '+separate+'</p>';
       }).join('')+'</details>';
   }
   function draw(){
@@ -131,7 +131,7 @@ function mount(base){
     return (data.choices||[]).filter(q=>q.responses).map(q=>{
       const rows=q.options.map(o=>{
         const [k,a]=Object.entries(o.effects)[0];
-        const r=q.responses[a],c=r?.judgments[id];
+        const r=q.responses[a],c=m.responseWeight(q.id,a,id);
         const factor=r?(c?.factor??1):a==='skip'?1:cell(id,k)[a];
         const note=r?(c?.why||'No specific evidence.'):(a==='skip'?'No score change.':why(cell(id,k)));
         return '<tr><td>'+esc(o.text)+'</td><td>'+val(factor)+'</td><td>'+esc(note)+'</td></tr>';
@@ -181,7 +181,7 @@ function mount(base){
       const specific=(data.choices||[]).flatMap(q=>q.options.flatMap(o=>{
         const response=q.responses?.[o.effects[f.id]];
         if(!response)return [];
-        const r=response.judgments[v.id];
+        const r=m.responseWeight(q.id,o.effects[f.id],v.id);
         return [o.text+' ×'+(r?.factor??1)+' '+(r?.why||'No specific evidence.')];
       })).join(' | ');
       list.push([v.id,v.name,v.family,v.status,f.id,f.status||"audit",f.name,questions.filter(q=>q.feature_id===f.id).map(q=>q.text).join(' '),c.yes,c.no,c.unsure,basis[c.basis],why(c),scores[v.id].scope,(c.refs||[]).map(r=>sources[r].url).join(' '),(f.refs||[]).map(r=>sources[r].url).join(' '),specific]);

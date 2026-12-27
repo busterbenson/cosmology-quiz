@@ -161,7 +161,7 @@ The final column lists candidates that individually close a remaining gap when a
 
 ## Multiple-choice alternatives
 
-Both variants are optional. Counts use the revised weights from a fresh start. Skip and Unsure are excluded from the minimum. The God variant replaces the count weight for specific responses. The physical variant combines two weights.
+Both variants are optional. Counts use the revised weights from a fresh start. Skip and Unsure are excluded from the minimum. The God variant replaces the count weight for specific responses. The physical variant applies one weight, including explicit conflicts with other foundations.
 
 | Variant | Response | Moved | Out | Viable |
 |---|---|---:|---:|---:|
@@ -172,10 +172,10 @@ Both variants are optional. Counts use the revised weights from a fresh start. S
 | Belief in God | I’m not sure. | 23 | 0 | 107 |
 | Belief in God | Skip | 0 | 0 | 107 |
 | Belief in God | Minimum exits across substantive choices | — | 0 | — |
-| Physical reality | All four are basic. | 33 | 14 | 93 |
-| Physical reality | Matter and energy are basic. Space and time come from something deeper. | 31 | 12 | 95 |
-| Physical reality | Space and time are basic. Matter and energy come from something deeper. | 28 | 5 | 102 |
-| Physical reality | Neither pair is basic. | 29 | 4 | 103 |
-| Physical reality | I’m unsure about both. | 20 | 1 | 106 |
-| Physical reality | Skip both | 0 | 0 | 107 |
+| Physical reality | Matter and energy are fundamental. They eventually gave rise to life and minds. | 19 | 5 | 102 |
+| Physical reality | Mind or consciousness is fundamental. Matter and energy appear within it. | 15 | 4 | 103 |
+| Physical reality | Mind and matter are both fundamental, like spirit and body. Neither comes from the other. | 19 | 7 | 100 |
+| Physical reality | Something else is more fundamental than both mind and matter. | 28 | 8 | 99 |
+| Physical reality | I’m not sure. | 17 | 0 | 107 |
+| Physical reality | Skip | 0 | 0 | 107 |
 | Physical reality | Minimum exits across substantive choices | — | 4 | — |

@@ -19,13 +19,32 @@ export function model({ worldviews, questions, features, scores, choices=[] }) {
   // Compound choices are optional alternatives to the single-feature prompts.
   // Resolve only explicitly listed effects. An omitted feature remains available.
   const alternatives=byId(choices);
+  // A contrast is opt-in on both sides. Resolve one factor per feature.
+  // Explicit judgments (including neutral ones) outrank inherited tensions.
+  const resolved=new Map();
   for(const q of choices){
+    const table=new Map();
+    resolved.set(q.id,table);
     if(prompts.has(q.id)||!q.features.length||new Set(q.features).size!==q.features.length||
        q.features.some(k=>!topics.has(k))) throw Error('Invalid compound question '+q.id);
     const options=byId(q.options);
     for(const [name,r] of Object.entries(q.responses||{})){
       if(answers.includes(name)||!q.features.includes(r.feature))throw Error('Invalid response '+name);
+      const merged={...r.judgments};
+      for(const other of r.contrasts||[]){
+        const source=q.responses[other];
+        if(!source||other===name||source.feature!==r.feature||source.kind==='unsure'||r.kind==='unsure')
+          throw Error('Invalid contrast '+other);
+        for(const [id,c] of Object.entries(source.judgments)){
+          if(!c.ifExcluded||Object.hasOwn(r.judgments,id))continue;
+          if(!merged[id]||merged[id].factor>c.ifExcluded.factor)
+            merged[id]={...c.ifExcluded,inheritedFrom:other};
+        }
+      }
+      table.set(name,merged);
       for(const [id,c] of Object.entries(r.judgments)){
+        if(c.ifExcluded && (c.factor<=1||r.kind==='unsure'||!factors.includes(c.ifExcluded.factor)||
+           c.ifExcluded.factor>=1||!c.ifExcluded.why?.trim()))throw Error('Invalid exclusion '+id);
         if(!views.has(id)||!(r.kind==='unsure'?unsureFactors:factors).includes(c.factor)||!c.why?.trim())throw Error('Invalid choice judgment '+id);
       }
     }
@@ -43,7 +62,7 @@ export function model({ worldviews, questions, features, scores, choices=[] }) {
     const option=alternatives.get(qid)?.options.find(o=>o.id===a);
     if(!option)throw Error('Unknown question or answer');
     return Object.entries(option.effects).map(([key,response])=>
-      [key,response,alternatives.get(qid).responses?.[response]?.judgments]);
+      [key,response,resolved.get(qid).get(response)]);
   }
   if (Object.keys(scores).length !== views.size) throw Error('Wrong roster size');
   for (const id of views.keys()) {
@@ -113,5 +132,6 @@ export function model({ worldviews, questions, features, scores, choices=[] }) {
       return {q,options,weak:Math.min(...substantive.map(o=>o.out))};
     });
   }
-  return {views,prompts,topics,scores,tally,rank,preview,alternatives,choicePreviews};
+  const responseWeight=(qid,response,id)=>resolved.get(qid)?.get(response)?.[id];
+  return {views,prompts,topics,scores,tally,rank,preview,alternatives,choicePreviews,responseWeight};
 }

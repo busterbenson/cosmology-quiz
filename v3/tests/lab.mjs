@@ -28,8 +28,10 @@ for (const expanded of [false,true]){
     assert.match(dom.stage.innerHTML,/Live pairs/);
   }
   if(expanded){
-    click({compound:'physical-reality',option:'stuff'});
-    assert.match(dom.stage.innerHTML,/2 of 30 features/);
+    click({compound:'physical-reality',option:'deeper'});
+    assert.match(dom.stage.innerHTML,/1 of 30 features/);
+    assert.match(dom.stage.innerHTML,/data-pick="ask-spacetime"/);
+    assert.match(csv,/Conflicts with the selected foundation/);
     assert.ok(!dom.stage.innerHTML.includes('data-pick="matter-energy"'));
     click({back:'0'});
     assert.match(dom.stage.innerHTML,/data-compound="god-belief"/);

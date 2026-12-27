@@ -98,16 +98,16 @@ for(const v of all.worldviews){
   report.push('| '+[v.name,v.family,a.low,a.high,b.low,b.high,covered(b)?'Yes':'No',impacts.filter(([,ids])=>ids.has(v.id)).map(([name])=>name).join(', ')||'—'].join(' | ')+' |');
 }
 report.push('','## Multiple-choice alternatives','',
-  'Both variants are optional. Counts use the revised weights from a fresh start. Skip and Unsure are excluded from the minimum. The God variant replaces the count weight for specific responses. The physical variant combines two weights.','',
+  'Both variants are optional. Counts use the revised weights from a fresh start. Skip and Unsure are excluded from the minimum. The God variant replaces the count weight for specific responses. The physical variant applies one weight, including explicit conflicts with other foundations.','',
   '| Variant | Response | Moved | Out | Viable |','|---|---|---:|---:|---:|');
 assert.equal(m.alternatives.size,2);
 for(const {q,options,weak} of m.choicePreviews()){
   for(const opt of options){
     const history=[[q.id,opt.id]];
     const separate=Object.entries(opt.effects).map(([k,a])=>[all.questions.find(t=>t.feature_id===k).id,a]);
-    const response=q.responses?.[opt.effects['one-god']];
+    const key=opt.effects[q.features[0]],response=q.responses?.[key];
     if(response){
-      for(const r of opt.rows)assert.equal(r.score,response.judgments[r.id]?.factor??1);
+      for(const r of opt.rows)assert.equal(r.score,m.responseWeight(q.id,key,r.id)?.factor??1);
     }else assert.deepEqual(m.tally(history),m.tally(separate));
     assert.deepEqual(m.tally(history).rows,opt.rows);
     assert.equal(opt.out,107-opt.viable);
@@ -128,6 +128,22 @@ assert.equal(godScore('Many-worlds interpretation','source'),1);
 assert.equal(godScore('Classical theism','skip'),1);
 assert.equal(godScore('Classical Deism','unsure'),0.5);
 assert.ok(m.rank([['god-belief','source']]).some(t=>t.q.feature_id==='deliberate-creation'));
+const physical=(name,a)=>m.tally([['physical-reality',a]]).rows[all.worldviews.findIndex(v=>v.name===name)].score;
+for(const [name,want] of [
+  ['Reductive Materialism',.1],['Universal Mind',.1],['It from Bit',5],
+  ['Mathematical Universe Hypothesis',5],['Simulation hypothesis',2],
+  ['Buddhist Emptiness',1],['Many-worlds interpretation',1],
+  ['Conscious Simulation',.5],['Philosophical Dualism',1]
+])assert.equal(physical(name,'deeper'),want);
+assert.equal(physical('Reductive Materialism','unsure'),.5);
+assert.equal(physical('Reductive Materialism','skip'),1);
+assert.equal(physical('Philosophical Dualism','dual'),5);
+assert.equal(physical('Universal Mind','mind'),10);
+assert.equal(physical('It from Bit','matter'),.5);
+assert.ok(m.rank([['physical-reality','deeper']]).some(t=>t.q.feature_id==='spacetime'));
+const wrong=structuredClone(all);
+wrong.choices[1].responses.deeper.contrasts.push('foundation-unsure');
+assert.throws(()=>model(wrong),/Invalid contrast/);
 const bad=structuredClone(all);
 bad.choices[0].options[0].effects.rain='yes';
 assert.throws(()=>model(bad),/Invalid effects/);
