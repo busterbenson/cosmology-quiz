@@ -1,3 +1,4 @@
+import {withCoverage} from './coverage.mjs';
 import {interview,limit} from './interview.mjs';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -10,7 +11,9 @@ async function start(){
     if(!r.ok)throw Error('Missing '+k);
     return [k,await r.json()];
   })));
-  const app=interview(data);
+  const trial=typeof location!=='undefined'&&new URLSearchParams(location.search).get('coverage')==='1';
+  const app=interview(trial?withCoverage(data):data);
+  if(trial)document.querySelector('h1 small').textContent='Coverage experiment · 33 prompts';
   const newSeed=()=>Math.floor(Math.random()*4294967296);
   let history=[],seed=newSeed();
   function draw(){

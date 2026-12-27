@@ -1,5 +1,6 @@
 // Provisional wording policy. It measures behavior within this interview only.
 const prompts={
+  ...Object.fromEntries(["inquiry","practice","foundations","selfhood","investigations"].map(id=>[id,["Which statements seem plausible to you?","Which statements would you confidently stand behind?"]])),
   'god-belief':[
     'Which of these views about God could you most easily imagine being true?',
     'Which statement about God would you confidently stand behind?'],
