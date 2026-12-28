@@ -151,6 +151,7 @@ a.setAttribute('r',l>16?15+(l-16):12);a.setAttribute('opacity',l<16?.02:l===16?.
 edges.forEach((e,i)=>{let [a,b]=links[i],v=Math.min(levels[a],levels[b]);e.setAttribute('opacity',v<16?.09:v>16?.86:.32);e.setAttribute('stroke',v>16?'#ffda99':'#a6cbfa')})
 entry(selected)}
 const ordered=stars.map((_,i)=>i).sort((a,b)=>stars[a].name.localeCompare(stars[b].name))
+let pick=null, pickPath
 function resultRow(j){
  return '<button class="match" data-j="'+j+'"><span><b>'+esc(stars[j].name)+'</b>'+esc(voices[stars[j].id])+'</span><i aria-hidden="true">✦</i></button>'
 }
@@ -167,10 +168,9 @@ function syncResults(i){
  for(const row of $('turn').querySelectorAll('.match')){
   const active=+row.dataset.j===i
   row.setAttribute('aria-current',String(active))
-  row.style.background=active?'#ffcf831a':''
-  row.style.boxShadow=active?'inset 3px 0 var(--gold)':''
-  row.style.paddingInline='12px'
-  row.querySelector('i').textContent=active?'◎':'✦'
+  const chosen=+row.dataset.j===pick
+  if(list.contains(row))row.setAttribute('aria-pressed',String(chosen))
+  row.querySelector('i').textContent=chosen?'✓':active?'◎':'✦'
  }
 }
 function entry(i){
@@ -237,17 +237,27 @@ if(up+down&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 if(!q){
 document.body.className=''
 let matches=top.filter((j,i)=>i<5||s[j]===s[top[4]])
-turn.innerHTML='<small>YOUR CONSTELLATION</small><h2>'+ (matches.length?'Which feel like home?':'Still an open sky.')+'</h2><p>'+(matches.length?(matches.length>5?'A tie at the cutoff gave you '+matches.length+' matches. ':'')+'Tap a match to find its star. Tap its name under the sky to read more.':'No cosmology finished above its starting score. Explore any star or revisit your answers.')+'</p><button class="go" id="full">See full results →</button><div id="results">'+matches.map(resultRow).join('')+'</div><div id="exploring" hidden></div><nav><button id="back">← Back</button><button id="again">Start over</button></nav>'
-$('full').onclick=()=>full(path)
+if(pickPath!==path){pickPath=path;pick=null}
+const hint=matches.length?
+ (matches.length>5?'A tie gave you '+matches.length+' matches. ':'')+'Pick a favorite to circle in gold, or leave them all together.':
+ 'No cosmology finished above its starting score. Explore any star or revisit your answers.'
+turn.innerHTML=`<h2>${matches.length?'Which feels like home?':'Still an open sky.'}</h2>
+ <p>${hint}</p>
+ <div id="results">${matches.map(resultRow).join('')}</div>
+ <button class="go" id="full">See full results →</button>
+ ${matches.length?'<small class="saveHint">Download your constellation, email yourself a link or share it.</small>':''}
+ <div id="exploring" hidden></div>
+ <nav class="resultNav"><button id="back">← Back</button><button id="again">Start over</button></nav>`
+$('full').onclick=()=>full(path,pick===null?null:stars[pick].id)
 syncResults(selected)
-function selectResult(e){
+$('results').onclick=e=>{
  const row=e.target.closest('.match')
  if(!row)return
- entry(+row.dataset.j)
- $('space').scrollIntoView({block:'start'})
+ const j=+row.dataset.j
+ pick=pick===j?null:j
+ entry(j)
 }
-$('results').onclick=selectResult
-$('exploring').onclick=selectResult
+$('exploring').onclick=()=>openBook(selected)
 $('again').onclick=welcome;$('back').onclick=()=>revise(path.length-1);return}
 let special=q.multi?['none','unsure','skip']:['unsure','skip'],options=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))]
 turn.innerHTML=`<div class="step"><button type="button" id="back">← Back</button><small>Question ${path.length+1} of 10</small></div><h2>${esc(q.text)}</h2>${q.multi?'<small>Pick as many as you like.</small>':''}${q.note?'<details><summary>A little context</summary>'+esc(q.note)+'</details>':''}<form>${options.map(o=>`<label><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${o.id}" ${saved.includes(o.id)?'checked':''}>${esc(o.text)}</label>`).join('')}<nav><button disabled class="go">${path.length===9?'See my constellation':'Reply'} →</button></nav></form>`

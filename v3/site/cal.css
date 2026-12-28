@@ -35,7 +35,13 @@ h1,h2{font:normal clamp(47px,5.6vw,86px)/1.01 Georgia;letter-spacing:-.05em;marg
 .step{display:flex;align-items:center;gap:16px}
 .step button{min-height:40px;font-size:14px;color:var(--gold)}
 form nav{justify-content:flex-end}
-#full{margin:6px 0 18px}
+#full{display:block;width:100%;margin:22px 0 8px}
+.saveHint{display:block;text-align:center;text-wrap:balance}
+#turn .resultNav{position:static;background:none;padding:0}
+.resultNav button{min-height:44px}
+.match{padding-inline:12px}
+.match[aria-pressed=true]{background:#ffcf831a;box-shadow:inset 3px 0 var(--gold)}
+.match[aria-current=true] i,.match[aria-pressed=true] i{color:var(--gold)}
 footer{text-align:center;color:#b8c6e0;font-size:13px;padding:18px}
 @media(max-width:760px){
  #host svg{width:58px}
