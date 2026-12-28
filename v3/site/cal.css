@@ -36,7 +36,18 @@ h1,h2{font:normal clamp(47px,5.6vw,86px)/1.01 Georgia;letter-spacing:-.05em;marg
 .step button{min-height:40px;font-size:14px;color:var(--gold)}
 form nav{justify-content:flex-end}
 #full{display:block;width:100%;margin:22px 0 8px}
-.saveHint{display:block;text-align:center;text-wrap:balance}
+.quick{margin-top:20px;text-align:center}
+.quick a{display:block}
+.quick summary,#full{color:var(--gold)!important;font:600 16px system-ui;cursor:pointer;padding:14px}
+.quick summary{list-style:none}
+.quick summary::-webkit-details-marker{display:none}
+.quick form{text-align:left;display:grid;gap:12px;padding:8px 0 16px}
+.quick form label{border:0;font-size:14px;padding:0}
+.quick input[type=email]{width:100%;height:46px;min-width:0;border-radius:12px;border:1px solid #ffffff55;padding:10px;color:inherit;background:#11162e;font:16px system-ui}
+.quick p{margin:0}
+.quick p:empty{display:none}
+#turn #full{background:none;margin:0;border-radius:0;border-top:1px solid #ffffff21}
+#turn #full:hover,.quick summary:hover{text-decoration:underline}
 #turn .resultNav{position:static;background:none;padding:0}
 .resultNav button{min-height:44px}
 .match{padding-inline:12px}

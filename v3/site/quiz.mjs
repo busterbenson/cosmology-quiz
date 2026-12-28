@@ -17,7 +17,7 @@ async function boot(){
   const r=await fetch('./bank.json');
   if(!r.ok)throw Error('Missing quiz data');
   const game=engine(await r.json()),{app}=game;
-  if(/^#(atlas$|matches=|sky=|withdraw=)/.test(location.hash)){
+  if(/^#(matches=|sky=|withdraw=)/.test(location.hash)){
     classic(true);
     return restore(root,app.views,escape);
   }

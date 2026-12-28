@@ -1,7 +1,7 @@
 import {patterns} from './patterns.mjs';
 import {encodeLight,decodeLight,reader,resultList,legend} from './affinity.mjs';
 import {voices} from './voices.mjs';
-import {sky,imageCard,comparison} from './atlas.mjs';
+import {sky,imageCard,downloadURL} from './atlas.mjs';
 export async function api(action,body){
   const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok)throw Error(r.status===429?'Please try again in an hour.':'Request failed. Please try again later.');
@@ -9,11 +9,6 @@ export async function api(action,body){
 }
 export async function restore(root,views,esc){
   const hash=typeof location==='undefined'?'':location.hash;
-  if(hash==='#atlas'){
-    root.innerHTML='<section class="explorer"><small>107 WORLDVIEWS</small><h1>Which ideas are neighbors?</h1><p>Tap a star to compare it with the gold one. Switch maps to see which stars stay close.</p><select id="layout" aria-label="Map layout" disabled><option value="Blend">Balanced map</option></select><p class="hint" id="mix" aria-live="polite">50% answers · 30% topics · 20% next questions</p><p id="mapPair" aria-live="polite"></p><canvas aria-label="Worldview atlas. Use the comparison menus below to explore every star."></canvas>'+comparison+'<a class="again" href="/">Take the quiz →</a></section>';
-    sky(root,[],null,true,null,reader(root,views,null,esc,[],undefined,true));
-    return;
-  }
   if(hash.startsWith('#withdraw=')){
     root.innerHTML='<h1>Delete your response?</h1><p>This deletes the answers you shared with me. Your secret link, email request and downloads stay as they are.</p><button>Delete response</button><p role="status"></p>';
     root.querySelector('button').onclick=async()=>{
@@ -31,7 +26,7 @@ export async function restore(root,views,esc){
     const levels=decodeLight(glow);
     const selected=ids.map(id=>views.find(v=>v.id===id));
     if(!selected.length||selected.some(v=>!v))throw Error();
-    root.innerHTML=heading(selected,favorite,esc,true)+imageCard+legend(levels)+resultList(selected,favorite,levels,esc)+patterns(levels,esc)+comparison+
+    root.innerHTML=heading(selected,favorite,esc,true)+imageCard+legend(levels)+resultList(selected,favorite,levels,esc)+patterns(levels,esc)+
       '<a class="again" href="/">Take the quiz →</a>';
     sky(root,selected,favorite,false,levels,reader(root,views,levels,esc));
   }catch{
@@ -53,16 +48,12 @@ export function gift(root,views,favorite,esc,change,catalog,rows,evidence){
     '<button id="copyLink">Copy secret link</button><p id="urlStatus" role="status"></p>'+
     '<form id="mail"><label for="email">Your email</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">'+
     '<button class="secondary">Email my link</button><p role="status"></p><p class="hint">I use a Google Form to save your email and link for delivery.</p></form></section></div>'+
-    resultList(views,favorite,levels,esc)+patterns(levels,esc)+comparison;
+    resultList(views,favorite,levels,esc)+patterns(levels,esc);
   sky(box,views,favorite,false,levels,reader(box,catalog,levels,esc,rows,evidence));
   box.querySelector('#change').onclick=change;
   const shareGlow=box.querySelector('#glow');
   shareGlow.onchange=()=>{box.querySelector('#urlStatus').textContent='The next link will use this setting.';};
-  const pending={};
-  const token=()=>{
-    const pattern=shareGlow.checked?glow:undefined;
-    return pending[pattern]??=api('share',{ids:views.map(v=>v.id),favorite,glow:pattern}).then(r=>r.token).catch(e=>{delete pending[pattern];throw e;});
-  };
+  const token=shareToken(views,()=>favorite,()=>shareGlow.checked?glow:undefined);
   const link=async()=>location.origin+'/#sky='+await token();
   const status=box.querySelector('#urlStatus');
   box.querySelector('#copyLink').onclick=async()=>{
@@ -76,16 +67,58 @@ export function gift(root,views,favorite,esc,change,catalog,rows,evidence){
       try{status.textContent=await link();}catch(e){status.textContent=e.message;}
     }
   };
-  const mail=box.querySelector('#mail');
+  wireMail(box.querySelector('#mail'),token);
+}
+function ordered(views,id){
+  return id?[views.find(v=>v.id===id),...views.filter(v=>v.id!==id)]:views;
+}
+function shareToken(views,getPick,getGlow){
+  const pending={};
+  return ()=>{
+    const favorite=getPick();
+    const pattern=getGlow();
+    const key=JSON.stringify([favorite,pattern]);
+    return pending[key]??=api('share',{ids:ordered(views,favorite).map(v=>v.id),favorite,glow:pattern}).then(r=>r.token).catch(e=>{delete pending[key];throw e;});
+  };
+}
+function wireMail(mail,token){
   mail.onsubmit=async e=>{
     e.preventDefault();
     const button=mail.querySelector('button'),msg=mail.querySelector('[role=status]');
     button.disabled=true;msg.textContent='Sending…';
     try{
       await api('email',{requestEmail:true,email:mail.elements.email.value.trim(),token:await token()});
-      mail.textContent='Email requested. Check your inbox and spam folder.';
+      msg.textContent='Email requested. Check your inbox and spam folder.';button.disabled=false;
     }catch(err){msg.textContent=err.message;button.disabled=false;}
   };
+}
+
+export const quickActions=`<div class="quick">
+  <a download="my-constellation.png" href="#" class="go">Download constellation PNG</a>
+  <details><summary>Email my results</summary>
+    <form>
+      <input type="email" name="email" aria-label="Your email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
+      <button class="go">Email my link</button>
+      <p role="status"></p>
+      <label><input type="checkbox" name="glow"> Include the brightness of all 107 stars</label>
+      <small>Anyone with the link can see your matches and pick. The link never expires. A Google Form saves your email and link for delivery.</small>
+    </form>
+  </details>
+</div>`;
+export function wireQuick(box,views,rows,getPick){
+  const glow=encodeLight(rows),levels=decodeLight(glow);
+  const download=box.querySelector('a'),mail=box.querySelector('form');
+  download.onclick=e=>{
+    try{
+      const id=getPick();
+      download.href=downloadURL(ordered(views,id),id,levels);
+    }catch{
+      e.preventDefault();
+      download.textContent='Try downloading from full results';
+    }
+  };
+  wireMail(mail,shareToken(views,getPick,()=>mail.elements.glow.checked?glow:undefined));
+  return ()=>{if(!mail.querySelector('button').disabled)mail.querySelector('[role=status]').textContent='';};
 }
 export function actions(){
   return '<details class="action"><summary>Help me improve the quiz</summary><form id="pilot"><p>I’ll save your answers, matches, scores and pick in a private Cloudflare database without your name or email. They stay there until you or I delete them. Your secret link is separate.</p>'+

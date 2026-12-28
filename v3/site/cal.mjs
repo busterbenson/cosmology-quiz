@@ -1,3 +1,4 @@
+import {quickActions,wireQuick} from './keepsake.mjs'
 import {stars,links} from './stars.mjs'
 import {voices} from './voices.mjs'
 import {reader,light} from './affinity.mjs'
@@ -244,17 +245,20 @@ const hint=matches.length?
 turn.innerHTML=`<h2>${matches.length?'Which feels like home?':'Still an open sky.'}</h2>
  <p>${hint}</p>
  <div id="results">${matches.map(resultRow).join('')}</div>
+ ${matches.length?quickActions:''}
  <button class="go" id="full">See full results →</button>
- ${matches.length?'<small class="saveHint">Download your constellation, email yourself a link or share it.</small>':''}
  <div id="exploring" hidden></div>
  <nav class="resultNav"><button id="back">← Back</button><button id="again">Start over</button></nav>`
-$('full').onclick=()=>full(path,pick===null?null:stars[pick].id)
+const getPick=()=>pick===null?null:stars[pick].id
+const onPick=matches.length?wireQuick(turn.querySelector('.quick'),matches.map(j=>stars[j]),stars.map(({id},j)=>({id,score:s[j]})),getPick):null
+$('full').onclick=()=>full(path,getPick())
 syncResults(selected)
 $('results').onclick=e=>{
  const row=e.target.closest('.match')
  if(!row)return
  const j=+row.dataset.j
  pick=pick===j?null:j
+ onPick?.()
  entry(j)
 }
 $('exploring').onclick=()=>openBook(selected)

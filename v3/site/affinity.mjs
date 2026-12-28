@@ -171,19 +171,8 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
     (prompts[id]?'<aside>'+esc(prompts[id])+'</aside>':'')+
     (row?'<h3>What counted</h3>'+(evidenceList?'<ul>'+evidenceList+'</ul>':'<p>No answer changed the score for this view.</p>'):'')+
     (next.length?'<h3>One step further</h3>'+next.map(([,b,q])=>'<p>'+esc(q)+'</p><button class="secondary nearby" data-view="'+stars[b].id+'">'+esc(stars[b].name)+' →</button>').join(''):'')+
-    (near.length?'<h3>Related ideas</h3>'+near.map(s=>'<button class="secondary nearby" data-view="'+s.id+'">'+esc(s.name)+' →</button>').join(''):'')+
-    '<button class="compareStar">Compare this idea ↓</button>';
+    (near.length?'<h3>Related ideas</h3>'+near.map(s=>'<button class="secondary nearby" data-view="'+s.id+'">'+esc(s.name)+' →</button>').join(''):'');
   dialog.querySelector('.closebar button').onclick=()=>dialog.close();
-  if(!root.querySelector('.compare'))dialog.querySelector('.compareStar').hidden=true;
-  dialog.querySelector('.compareStar').onclick=()=>{
-   dialog.close();
-   const a=root.querySelector('#star0'),b=root.querySelector('#star1');
-   const key=String(stars.indexOf(star));
-   if(a.value!==key)b.value=key;
-   else if(star.near.length)b.value=String(star.near[0]);
-   b.dispatchEvent(new Event('change'));
-   root.querySelector('.compare').scrollIntoView({block:'start'});
-  };
   if(!dialog.open)dialog.showModal();
   else dialog.querySelector('button').focus();
   dialog.scrollTop=0;
