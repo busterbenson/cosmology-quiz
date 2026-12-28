@@ -13,7 +13,8 @@ import candidates from './data/candidates.json' with {type:"json"};
 import bank from './data/interview.json' with {type:"json"};
 const app=interview(withCoverage({features,worldviews,questions,scores,choices,candidates,interview:bank}));
 const score=scorer(app);
-const site='https://cosmology-quiz.buster-benson.workers.dev';
+const site='https://cosmology-quiz.com';
+const origins=new Set([site,'https://www.cosmology-quiz.com','https://cosmology-quiz.buster-benson.workers.dev']);
 const version='pilot-03';
 const reply=(body={},status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 const reject=()=>reply({error:'Invalid request'},400);
@@ -39,7 +40,7 @@ function validIds(ids){
 }
 async function route(request,env){
   const url=new URL(request.url),db=env.PILOT;
-  if(request.method!=='POST'||request.headers.get('origin')!==url.origin||url.origin!==site||
+  if(request.method!=='POST'||request.headers.get('origin')!==url.origin||!origins.has(url.origin)||
     request.headers.get('content-type')!=='application/json')return reply({},403);
   if(Number(request.headers.get('content-length'))>16384)return reject();
   const text=await request.text();

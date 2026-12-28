@@ -8,7 +8,7 @@ const env={DELIVERY:'enabled',PILOT:{
     return {bind(...v){values=v;return this;},first:()=>q.get(...values),run:()=>q.run(...values),all:()=>({results:q.all(...values)})};
   },batch:qs=>qs.map(q=>q.run())
 }};
-const origin='https://cosmology-quiz.buster-benson.workers.dev';
+const origin='https://cosmology-quiz.com';
 const post=(k,b,cookie='')=>worker.fetch(new Request(origin+'/api/'+k,{method:'POST',headers:{cookie,origin,'content-type':'application/json'},body:JSON.stringify(b)}),env);
 const key='a'.repeat(64);
 const path=['drought','inquiry','knowing','worlds','visitors','god-belief','secrets','why','physical-reality','quantum-mind'].map(k=>[k,k==='physical-reality'?'mind':'skip',null,'standard']);
@@ -36,6 +36,13 @@ assert.match(token,/^[a-f0-9]{48}$/);
 await worker.scheduled({},env);
 assert.deepEqual(await (await post('sky',{token})).json(),{ids,favorite:ids[0]});
 assert.equal((await post('sky',{token:'b'.repeat(48)})).status,404);
+const lookup=(host,source=host)=>worker.fetch(new Request(host+'/api/sky',{method:'POST',
+ headers:{origin:source,'content-type':'application/json'},body:JSON.stringify({token})}),env);
+for(const host of ['https://www.cosmology-quiz.com','https://cosmology-quiz.buster-benson.workers.dev']){
+ assert.deepEqual(await (await lookup(host)).json(),{ids,favorite:ids[0]});
+ assert.equal((await lookup(host,origin)).status,403);
+}
+assert.equal((await lookup('https://cosmology-quiz.com.example.org')).status,403);
 const glow='g'.repeat(107);
 assert.equal((await post('share',{ids,favorite:null,glow:glow+'g'})).status,400);
 const full=await (await post('share',{ids,favorite:null,glow})).json();

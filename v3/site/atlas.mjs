@@ -51,7 +51,7 @@ function draw(canvas,ids,favorite,exploring,levels){
  let seed=777;
  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  for(let k=0;k<1900;k++)dot(rand()*width,rand()*height,.45+rand()*1.3,'#d5ebff40');
- text('C O N S T E L L A T I O N S      /      1 0 7    W O R L D V I E W S',600,57,'22px monospace',gold);
+ text('C O S M O L O G Y   Q U I Z      /      1 0 7    W O R L D V I E W S',600,57,'22px monospace',gold);
  text(exploring?'The sky of ideas':favorite?stars[ids[0]].name:'My corner of the universe',600,137,'60px Georgia');
  for(const [x,y,t] of titles)text(t,left+x*size,top+y*size,'22px monospace','#c7c6e4');
  const set=new Set(ids);

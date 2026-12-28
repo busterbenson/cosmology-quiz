@@ -79,7 +79,7 @@ async function start(){
     }
     wire(root,path,()=>favorite);
     root.querySelector('#save').onclick=()=>{
-      const lines=['Constellations','',root.querySelector('.portrait')?.innerText??'',
+      const lines=['Cosmology Quiz','',root.querySelector('.portrait')?.innerText??'',
         '', 'My pick',picked.find(v=>v.id===favorite)?.name??'No single pick','', 'Matches', ...matches.map(r=>app.views[r.i].name+' — '+app.views[r.i].family),
         '', 'My answers',...path.map(([k,a,c,m])=>{
           const q=app.pool.get(k).forms[m];
