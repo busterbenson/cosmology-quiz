@@ -12,7 +12,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory drafts/cal/preview
 The preparation step rebuilds the generated v3/dist files and copies the dependencies into the ignored preview directory. No login, credentials or external packages are needed.
 
 - [Play the quiz](http://127.0.0.1:8080/sky.html). Responses stay in memory. Reloading resets the quiz.
-- [Compare Cal’s three looks and 17 expressions](http://127.0.0.1:8080/sky.html#cal). Use #blush, #smitten, #wink, #whisper or #sideeye for specific poses. Pip and Dot are also available.
+- [Compare Cal’s three looks and 24 expressions](http://127.0.0.1:8080/sky.html#cal). Use #wistful, #baffled, #intrigued, #envious, #embarrassed, #giggle, #touched, #blush, #smitten, #wink, #whisper or #sideeye for specific poses. Pip and Dot are also available.
 - [Original 12](http://127.0.0.1:8080/) and [second round of 10](http://127.0.0.1:8080/round2.html). The galleries save favorites locally. Their quiz buttons point to the public quiz.
 - [Explore the atlas](http://127.0.0.1:8080/map.html).
 

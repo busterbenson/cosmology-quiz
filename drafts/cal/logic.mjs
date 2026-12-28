@@ -68,8 +68,9 @@ function expression(t){
  if(level===2)return "delight"
  if(n===8||n===10)return "relief"
  if(n===6&&t)return "thinking"
- if(n===4&&t)return t.includes("sleep")?"sleepy":t.includes("Last week")?"smug":"doubt"
+ if(n===4&&t)return "doubt"
  if(n===7&&t)return t.includes("morning")||t.includes("night")?"sleepy":"sheepish"
+ if(n===2&&t.includes('curious'))return 'intrigued'
  if(n===5&&t)return t.includes("eraser")?"sheepish":"smug"
  return ""
 }
@@ -87,15 +88,16 @@ const unsure=path.filter(step=>step[1]==='unsure').length
 const skips=path.filter(step=>step[1]==='skip').length
 if(n===10){
  if(unsure>=3&&skips>=3)return say('I’d happily do this again with you. We could write our own questions.','blush')
- if(unsure>=3)return say('Anyway. It’s been really nice talking to you.','blush')
+ if(unsure>=3)return say('Anyway. It’s been really nice talking to you.','touched')
  if(skips>=3)return say('Thanks for sitting through that with me. Next time, we write the questions.','wink')
+ if(sorted(after).length&&peak<5)return say('It’s really quite beautiful, isn’t it? … I wonder what mine would look like.','wistful')
  return say(sorted(after).length?'There. I’ll put the pencil down. Which of these feel like home?':'We can leave the big questions open. I’m glad we looked together.')
 }
 if(a==='unsure'||a==='skip'){
  const doubt=a==='unsure'
  const lines=doubt?['Perfectly reasonable.','Oh, you too?','Can I tell you something? I’ve taken this quiz 46 times.','I keep hoping I’ll recognize myself in one of these constellations.','Sometimes I wonder if I made this whole thing just to find someone else who doesn’t know.','I’m starting to look forward to your answers.','I drew a little heart in the margin. That’s new.','I wish I’d written more questions.']:
  ['We can skip that one.','Between us, I never liked that question either.','Who writes these things? Actually, I know who.','I asked the writers for shorter questions. They sent me a survey.','They asked for my feedback. I picked “Skip.”','I’m keeping a list for the next meeting.','They’ve stopped inviting me to the meetings.','I’ve still got a key.']
- const expression=doubt?(hits<2?'':hits===2?'shy':hits<5?'blush':'smitten'):(hits<2?'':hits===2?'sideeye':hits<5?'whisper':'wink')
+ const expression=doubt?(hits===3?'embarrassed':hits===5?'touched':hits<2?'':hits===2?'shy':hits<5?'blush':'smitten'):(hits<2?'':hits===2?'sideeye':hits<5?'whisper':'wink')
  const line=previous===5?'…I’m going to need a bigger pencil.':(lines[hits-1]||'')
  return say([line,n===9?'One more. Take your time.':''].filter(Boolean).join(' '),expression)
 }
@@ -112,7 +114,7 @@ if(changed>0&&changed<=4&&turns.length===0&&![2,4,6,7,8].includes(n)&&before.eve
 if(n===1){
  if(open)return say('“I’m not sure.” Wise words. I use them a lot.')
  if(none)return say('Fair enough. You’re allowed to turn down the whole menu.')
- if(multi)return say('I like that. You’ve left room for more than one possibility.')
+ if(multi)return say('I like that. You’ve left room for more than one possibility.','intrigued')
  return say(pick(['And we’re off. First mark on the map.','That gives me a place to start.','I’m curious where that’ll take us.']))
 }
 if(level&&[4,7].includes(n))return say()
@@ -128,12 +130,12 @@ if(n===4){
  'ask-stone-experience':'A pebble asked me the same thing about people.'
  }
  if(open)return say('Oh, good. I was starting to think I was the only one who didn’t know.')
- if(seed%3===0)return say(gossip[id]??'Last week a time traveler asked to change his answer. He’s due in tomorrow.')
+ if(seed%3===0)return say(gossip[id]??'Last week a time traveler asked to change his answer. He’s due in tomorrow.','giggle')
  if(multi)return say('Several at once. I’ve been trying to settle on one since Tuesday.')
  if(none)return say('You crossed out the whole list. I wish I’d thought of that.')
  if(a==='empirical')return say('You trust the instruments. I keep taking mine apart to check.')
- if(a==='mind')return say('Consciousness comes first? Oh, good. Sorry. I’m meant to be impartial.')
- if(mode==='strong')return say('How lovely to feel sure. Do you just get into bed and go to sleep?')
+ if(a==='mind')return say('Consciousness comes first? Oh, good. Sorry. I’m meant to be impartial.','embarrassed')
+ if(mode==='strong')return say('How lovely to feel sure. Do you just get into bed and go to sleep?','envious')
  return say('You picked one. I’m still deciding whether to decide.')
 }
 if(n===7){
@@ -167,13 +169,13 @@ if(n===2||n===6){
  if(target&&(n===2||seed%2)&&!multi)return say(lead[target]??(n===2?'Okay, let me think… Oh, I’m curious how you’ll answer this one.':'I’ve got a hunch. Let me try one more angle.'))
 }
 if(n===2){
- if(multi)return say('I like the combination. Let’s see where it leads.')
+ if(multi)return say('I like the combination. Let’s see where it leads.','intrigued')
  if(none)return say('Duly noted. I’ll leave those boxes empty.')
  if(a==='revisable')return say('Wise words. That’s why I keep an eraser handy.')
  return say(pick(['I’m following you.','Oh, that’s worth a closer look.','That gives me something to think about.','I can follow that.','Interesting. Let’s try another angle.','I’ll make a note of that.']))
 }
 if(n===6&&path.filter(x=>!['skip','unsure'].includes(x[1])).length>=3)return say('I’ve penciled in my best guess. Very lightly.')
-if(n===3&&turns.length>=2)return say()
+if(n===3&&turns.length>=2)return say('','baffled')
 if(n===5&&up+down){
  const earlier=path.slice(0,-1).map((_,j)=>{
   const then=change(path.slice(0,j+1)).delta
@@ -182,9 +184,9 @@ if(n===5&&up+down){
  const reversal=earlier.sort((a,b)=>b.reverse-a.reverse)[0]
  if(reversal.reverse>=2){
   const count=reversal.reverse
-  return say('Wait… '+count+' of the stars that dimmed got brighter on question '+reversal.q+'. Where’s my eraser?')
+  return say('Wait… '+count+' of the stars that dimmed got brighter on question '+reversal.q+'. Where’s my eraser?','baffled')
  }
- if(turns.length>=2)return say()
+ if(turns.length>=2)return say('','baffled')
  const repeat=earlier.sort((a,b)=>b.again-a.again)[0]
  if(repeat.again>=2)return say('Hang on… '+repeat.again+' of the stars that brightened got brighter on question '+repeat.q+' too. I’m underlining that.')
 }
