@@ -25,7 +25,7 @@ export function affinity(level){
  return level==null?'':level===0?'Ruled out':level<=12?'Below cutoff':level<16?'Some tension':level===16?'No net change':level<20?'Some support':level<27?'Moderate support':level<30?'Strong support':'Very strong support';
 }
 export const legend=levels=>levels?
- '<p class="lightkey"><span>Rose · ≤ 0.25×</span><span>Gray · neutral</span><span>Blue · strongest</span></p><p class="hint">Tap a star to see its name, then tap the label to explore. The sky uses 32 brightness levels. A gold ring marks a personal pick.</p>':
+ '<p class="lightkey"><span>Rose · weakest</span><span>Gray · neutral</span><span>Blue · strongest</span></p><p class="hint">Tap a star to see its name, then tap the label to explore. The sky uses 32 brightness levels. A gold ring marks a personal pick.</p>':
  '<p class="hint">This link includes the matches only. Tap a star, then its name to learn more.</p>';
 export function resultList(views,favorite,levels,esc){
  return '<section class="skylist"><h2>Explore your matches</h2>'+views.map((v,i)=>

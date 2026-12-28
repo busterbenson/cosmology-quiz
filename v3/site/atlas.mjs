@@ -86,7 +86,7 @@ function draw(canvas,ids,favorite,exploring,levels){
  });
  if(exploring)return;
  text(levels?'Brighter stars match more strongly.':'Nearby stars often favor similar answers.',600,1310,'34px Georgia',white);
- text(levels?'Rose ≤ 0.25×      Gray · neutral      Blue · strongest':'Lines connect neighbors with shared support.',600,1350,'29px Georgia','#c8c5de');
+ text(levels?'Rose · weakest      Gray · neutral      Blue · strongest':'Lines connect neighbors with shared support.',600,1350,'29px Georgia','#c8c5de');
  ids.forEach((i,j)=>{
   const y=1426+78*j,color=j===0&&favorite?gold:levels?appearance(levels[stars[i].id]).core:ice;
   text(String(j+1).padStart(2,'0'),104,y,'30px monospace',color);
