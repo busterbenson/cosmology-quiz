@@ -32,12 +32,13 @@ const warm=['shy','blush','smitten'].includes(m),secret=['sideeye','whisper','wi
 const aside=m==="sideeye",hush=m==="whisper"
 const bashful=m==="blush"||m==="smitten"
 const tilt=({baffled:15,intrigued:13,envious:6,embarrassed:13,giggle:-6,touched:6,wistful:-9,relief:7,blush:6,smitten:-8,sideeye:6,whisper:-11,thinking:-11,doubt:13,smug:-10,awe:5,sleepy:5,sheepish:10})[m]??(warm?9:secret?-10:stress*-5)
-const [dx,dy]=({'': [1,3,4].includes(i)?[0,0]:undefined,wink:[1,0],blush:[0,-7],smitten:[0,-6],thinking:[6,-7],doubt:[-7,1],awe:[0,-2],sheepish:[-5,5]})[m]??[secret?8:warm?4:stress*3-5,warm?6:secret?-3:stress*3-1]
+const calm=m===''&&[1,3,4].includes(i)
+const [dx,dy]=({wink:[1,0],blush:[0,-7],smitten:[0,-6],thinking:[6,-7],doubt:[-7,1],awe:[0,-2],sheepish:[-5,5]})[m]??[secret?8:warm?4:stress*3-5,warm?6:secret?-3:stress*3-1]
 const eyes=[-1,1].map(j=>{
 const x=j*17
 if(m==='giggle')return `<path d="M${x-j*12} 2l${j*21} -10M${x-j*12} 2l${j*20} 5" stroke="${ink}" stroke-width="5" stroke-linecap="round" fill="none"/>`
 if(m==='envious')return `<g transform="translate(${x})"><path d="M-15 -6L15 ${j<0?-2:-10}Q16 14 0 14Q-15 14 -15 -6" fill="${cream}" stroke="${ink}" stroke-width="3"/><circle cx="-6" cy="3" r="6.5" fill="${ink}"/></g>`
-const gaze={baffled:[j<0?18:12,2,j<0?0:3,5],intrigued:[j<0?19:14,2-j*2,-1,10],sheepish:[14,-5,4,8],embarrassed:[14,7,5,7],touched:[17,-j*2,0,12],wistful:[16,-6,-6,9]}[m]
+const gaze=calm?[17,-j*1.7,0,10]:{baffled:[j<0?18:12,2,j<0?0:3,5],intrigued:[j<0?19:14,2-j*2,-1,10],sheepish:[14,-5,4,8],embarrassed:[14,7,5,7],touched:[17,-j*2,0,12],wistful:[16,-6,-6,9]}[m]
 if(gaze){
  const [ry,px,py,r]=gaze
  return `<g transform="translate(${x})"><ellipse rx="16.6" ry="${ry}" stroke="${ink}" stroke-width="3" fill="${cream}"/><circle cx="${px}" cy="${py}" r="${r}" fill="${ink}"/><circle cx="${px-2}" cy="${py-2}" r="${m==='touched'?4:2}" fill="white"/>${m==='touched'?'<path d="M-11 10Q0 16 11 10Q0 20 -11 10" fill="#8cd8ff"/><circle cx="5" cy="4" r="2" fill="white"/>':''}</g>`
@@ -78,7 +79,7 @@ if(i===3&&moods.indexOf(m)>=17)body=body.replace('height="49"','height="45"')
 if(i===3&&(aside||hush||m==="wink"))body=body.replace('height="49"','height="45"')
 const mouth=({sideeye:'M-18 24q10 4 20 -3',whisper:'M-17 20Q-11 28 5 23Q-9 34 -17 20Z',blush:'M-6 27q6 5 12 -1',smitten:'M-8 25q8 9 16 0',wink:'M-8 24q10 7 21 -3'})[m]??lip[m]??(m==='whisper'?'M-1 19q8 -6 11 2q-4 8 -11 -2':secret?'M-7 24q15 2 21 -8':warm?'M-10 21q10 12 20 0':'M-8 24q8 '+(6-stress*7)+' 16 0')
 const hand=m==='whisper'?`<g transform="translate(-6 2) rotate(-22 19 23)"><rect x="10" y="9" width="19" height="32" rx="9" fill="${c}" stroke="${ink}" stroke-width="2.5"/><path d="M16 11v11M22 11v10" stroke="${ink}" stroke-width="2"/></g>`:''
-const brow=({baffled:'M-36 -18Q-21 -32 -7 -23M4 -15l26 5',intrigued:'M-33 -22Q-23 -34 -7 -23M6 -15Q19 -20 31 -16',sheepish:'M-32 -15Q-17 -13 -7 -23M7 -23Q17 -13 31 -15',envious:'M-32 -13L-6 -18M6 -10Q20 -24 31 -18',embarrassed:'M-30 -13Q-16 -13 -9 -21M8 -21Q18 -13 31 -13',giggle:'M-30 -14q11 -8 21 0M10 -14q10 -8 20 0',touched:'M-31 -18Q-18 -17 -9 -25M9 -25Q21 -17 31 -18',wistful:'M-33 -17Q-18 -18 -11 -24M6 -24Q16 -18 29 -19'})[m]??(m==='relief'?'M-32 -16Q-16 -17 -9 -25M8 -25Q18 -16 32 -17':m==='smug'?'M-33 -12L-5 -9 M4 -14Q19 -28 33 -14':m==='sleepy'?'M-33 -15Q-17 -15 -9 -23M8 -24Q15 -17 32 -16':bashful?'M-31 -19Q-19 -19 -10 -26M10 -26Q19 -19 31 -19':aside?'M-39 -15L-16 -12M-2 -17Q12 -30 25 -17':hush?'M-35 -20Q-24 -29 -8 -19M2 -14L28 -19':`M5 ${-21-stress*3}q14 ${secret?-14:-9} 25 0`)
+const brow=calm?'M-29 -19Q-20 -24 -10 -20M10 -20Q20 -24 29 -19':({baffled:'M-36 -18Q-21 -32 -7 -23M4 -15l26 5',intrigued:'M-33 -22Q-23 -34 -7 -23M6 -15Q19 -20 31 -16',sheepish:'M-32 -15Q-17 -13 -7 -23M7 -23Q17 -13 31 -15',envious:'M-32 -13L-6 -18M6 -10Q20 -24 31 -18',embarrassed:'M-30 -13Q-16 -13 -9 -21M8 -21Q18 -13 31 -13',giggle:'M-30 -14q11 -8 21 0M10 -14q10 -8 20 0',touched:'M-31 -18Q-18 -17 -9 -25M9 -25Q21 -17 31 -18',wistful:'M-33 -17Q-18 -18 -11 -24M6 -24Q16 -18 29 -19'})[m]??(m==='relief'?'M-32 -16Q-16 -17 -9 -25M8 -25Q18 -16 32 -17':m==='smug'?'M-33 -12L-5 -9 M4 -14Q19 -28 33 -14':m==='sleepy'?'M-33 -15Q-17 -15 -9 -23M8 -24Q15 -17 32 -16':bashful?'M-31 -19Q-19 -19 -10 -26M10 -26Q19 -19 31 -19':aside?'M-39 -15L-16 -12M-2 -17Q12 -30 25 -17':hush?'M-35 -20Q-24 -29 -8 -19M2 -14L28 -19':`M5 ${-21-stress*3}q14 ${secret?-14:-9} 25 0`)
 const prop={
 baffled:'<g transform="translate(48 18) rotate(-17)" stroke="#17142d" stroke-width="2"><path d="M-4 -20L0 -32L4 -20V28H-4Z" fill="#ffca59"/><path d="M-4 20H4V28H-4Z" fill="#fb92a6"/><circle cy="9" r="9" fill="#ffd89b"/></g><path d="M44 -33l6 -10m0 17l12 -6" stroke="#ffe79a" stroke-width="4" stroke-linecap="round"/>',
 intrigued:`<g stroke="${ink}" stroke-width="3" fill="${c}"><path d="M14 44Q6 41 3 33Q0 26 9 27L22 30L27 14Q30 7 36 12Q39 14 36 23L31 39Q27 49 14 44Z"/><path d="M6 36l11 2" fill="none"/></g><path d="M-49 -35l-9 -6m17 -2l-4 -11" stroke="#ffe68d" stroke-width="4" stroke-linecap="round"/>`,
@@ -216,6 +217,7 @@ form.onsubmit=e=>{e.preventDefault();if(draft){path=draft;draw([],true)}}
 }
 welcome()
 if(location.hash&&moods.includes(location.hash.slice(1)))studio(location.hash.slice(1))
+if(location.hash==='#calm')studio('')
 if(location.hash==='#cal')studio('thinking')
 if(location.hash==='#observers')studio('panic')
 }
