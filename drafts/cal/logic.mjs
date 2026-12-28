@@ -88,7 +88,7 @@ const unsure=path.filter(step=>step[1]==='unsure').length
 const skips=path.filter(step=>step[1]==='skip').length
 if(n===10){
  if(unsure>=3&&skips>=3)return say('I’d happily do this again with you. We could write our own questions.','blush')
- if(unsure>=3)return say('Anyway. It’s been really nice talking to you.','touched')
+ if(unsure>=3)return say('Can I be honest? I feel like I found a kindred spirit.','touched')
  if(skips>=3)return say('Thanks for sitting through that with me. Next time, we write the questions.','wink')
  if(sorted(after).length&&peak<5)return say('It’s really quite beautiful, isn’t it? … I wonder what mine would look like.','wistful')
  return say(sorted(after).length?'There. I’ll put the pencil down. Which of these feel like home?':'We can leave the big questions open. I’m glad we looked together.')
