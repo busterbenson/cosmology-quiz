@@ -25,12 +25,17 @@ export async function restore(root,views,esc){
   if(!hash.startsWith('#sky=')&&!hash.startsWith('#matches='))return;
   root.innerHTML='<p role="status">Loading…</p>';
   try{
-    const [oldIDs,pattern]=hash.slice(9).split('~');
+    const [oldIDs,pattern,source]=hash.slice(9).split('~');
     const {ids,favorite,glow}=hash.startsWith('#sky=')?await api('sky',{token:hash.slice(5)}):
       {ids:[...new Set(oldIDs.split(','))],favorite:null,glow:pattern};
     const levels=decodeLight(glow);
     const selected=ids.map(id=>views.find(v=>v.id===id));
     if(!selected.length||selected.some(v=>!v))throw Error();
+    if(hash.startsWith('#matches=')&&source==='cal'&&levels){
+      root.innerHTML='<section id="result"><div id="gift"></div></section>';
+      gift(root,selected,null,esc,null,views,[],undefined,glow);
+      return;
+    }
     root.innerHTML=heading(selected,favorite,esc,true)+imageCard+legend(levels)+resultList(selected,favorite,levels,esc)+patterns(levels,esc)+comparison+
       '<a class="again" href="/">Take the quiz →</a>';
     sky(root,selected,favorite,false,levels,reader(root,views,levels,esc));
@@ -42,12 +47,12 @@ function heading(views,id,esc,shared=false){
   return '<small>'+(shared?'SHARED CONSTELLATION': 'YOUR CONSTELLATION')+'</small><h1>'+
     (id?esc(views[0].name):views.length===1?'One match':views.length+' matches')+'</h1>'+(id?'<p class="lead">'+esc(voices[id])+'</p>':'');
 }
-export function gift(root,views,favorite,esc,change,catalog,rows,evidence){
-  const glow=encodeLight(rows),levels=decodeLight(glow);
+export function gift(root,views,favorite,esc,change,catalog,rows,evidence,snapshot){
+  const glow=snapshot??encodeLight(rows),levels=decodeLight(glow);
   const box=root.querySelector('#gift');
   const old=box.querySelector('#image');
   if(old?.href)URL.revokeObjectURL(old.href);
-  box.innerHTML=heading(views,favorite,esc)+'<button class="edit" id="change">← Change my pick</button>'+
+  box.innerHTML=heading(views,favorite,esc)+(change?'<button class="edit" id="change">← Change my pick</button>':'')+
     '<div class="package"><div>'+imageCard+legend(levels)+'</div><section><h2>Save or share</h2>'+
     '<p>Anyone with this link can see your matches, pick and chart. Your answers stay private. The link never expires.</p><label class="optGlow"><input type="checkbox" id="glow">Share how brightly each star lit up</label>'+
     '<button id="copyLink">Copy secret link</button><p id="urlStatus" role="status"></p>'+
@@ -55,7 +60,7 @@ export function gift(root,views,favorite,esc,change,catalog,rows,evidence){
     '<button class="secondary">Email my link</button><p role="status"></p><p class="hint">I use a Google Form to save your email and link for delivery.</p></form></section></div>'+
     resultList(views,favorite,levels,esc)+patterns(levels,esc)+comparison;
   sky(box,views,favorite,false,levels,reader(box,catalog,levels,esc,rows,evidence));
-  box.querySelector('#change').onclick=change;
+  if(change)box.querySelector('#change').onclick=change;
   const shareGlow=box.querySelector('#glow');
   shareGlow.onchange=()=>{box.querySelector('#urlStatus').textContent='The next link will use this setting.';};
   const pending={};
