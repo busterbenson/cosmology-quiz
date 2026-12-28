@@ -25,7 +25,7 @@ $('#copy').onclick=async()=>{await navigator.clipboard.writeText($('code').textC
        await api('login',{credential});
        sessionStorage.removeItem('pilot');
        location.replace('/review');
-     }catch{$('#state').textContent='Sign-in failed. Check the account and reload for a fresh sign-in.';}
+     }catch{$('#state').textContent='Check your Google account, then reload to try again.';}
    }});
    google.accounts.id.renderButton($('#google'),{theme:'outline',size:'large'});
  };

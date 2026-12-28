@@ -1,3 +1,5 @@
+import {preview} from './atlas.mjs';
+import {reader} from './affinity.mjs';
 import {actions,wire,restore,gift} from "./keepsake.mjs";
 import {portrait} from "./portrait.mjs";
 import {interview,limit} from './interview.mjs';
@@ -14,8 +16,10 @@ async function start(){
   const app=interview(withCoverage(data)),rank=information(app,train),score=scorer(app);
   let path=[];
   const begin=document.querySelector('#begin');
-  begin.disabled=false;begin.textContent='Find my constellation →';begin.onclick=draw;
+  begin.disabled=false;begin.textContent='Take the quiz →';begin.onclick=draw;
   await restore(root,app.views,escape);
+  const home=root.querySelector('#home');
+  if(home?.querySelector)preview(home,reader(home,app.views,null,escape,[],undefined,true));
   function show(html){
     root.innerHTML=html;root.focus();window.scrollTo(0,0);
     const back=root.querySelector('#back');
@@ -42,14 +46,14 @@ async function start(){
     const cards=picked.map((v,j)=>{
       return '<article class="belief"><label><input type="radio" name="center" value="'+v.id+'"><span>'+escape(voices[v.id])+'<em>'+escape(v.name)+' · '+escape(v.family)+'</em></span></label><details><summary>Why this match?</summary><ul>'+evidence(matches[j].i)+'</ul></details></article>';
     }).join('');
-    const report='<details class="action"><summary>Explore my answers</summary>'+portrait(app,path,rows,escape)+
-      '<button id="save" class="secondary">Save a private copy</button><p>Downloads your answers and matches as a text file. Keep it somewhere private.</p></details>';
+    const report='<details class="action"><summary>How I answered</summary>'+portrait(app,path,rows,escape)+
+      '<button id="save" class="secondary">Save a private copy</button><p>A text file with your answers and matches.</p></details>';
     const nav='<nav><button class="secondary" id="back">Back to questions</button><button class="secondary" id="reset">Start over</button></nav>';
     let favorite=null;
     if(picked.length){
       const close=matches.length>1&&matches[0].score/matches[1].score<=1.1;
-      show('<section id="choose"><small>YOUR MATCHES &nbsp; / &nbsp; 01 OF 02</small><h1>Which feels most like you?</h1><p>'+(close?'Your closest matches are nearly tied. ':'')+'Pick the idea that feels truest to you. A gold ring will mark your pick. The others get to stay.</p>'+
-        '<form id="centers">'+cards+'<div class="dock"><button id="make" disabled>Build my constellation →</button><button type="button" id="blend" class="secondary">'+(picked.length===1?'Leave the center open':'I’m between a few')+'</button></div></form></section>'+
+      show('<section id="choose"><small>YOUR MATCHES</small><h1>Which feels most like you?</h1><p>'+(close?'It’s practically a tie. ':'')+'I’ll put a gold ring around your favorite. You can keep them all.</p>'+
+        '<form id="centers">'+cards+'<div class="dock"><button id="make" disabled>See my constellation →</button><button type="button" id="blend" class="secondary">No favorite</button></div></form></section>'+
         '<section id="result" hidden><div id="gift"></div>'+report+actions()+'</section>'+nav);
       const form=root.querySelector('#centers');
       const swap=done=>{
@@ -71,11 +75,11 @@ async function start(){
         form.reset();root.querySelector('#make').disabled=true;build(null);
       };
     }else{
-      show('<small>YOUR MATCHES</small><h1>Still a mystery</h1><p>No view received more support than pushback. The universe can handle a little uncertainty. Try revisiting an answer or starting again.</p>'+report+actions()+nav);
+      show('<small>YOUR MATCHES</small><h1>Still a mystery</h1><p>Nothing scored above where it started. I may need better questions.</p>'+report+actions()+nav);
     }
     wire(root,path,()=>favorite);
     root.querySelector('#save').onclick=()=>{
-      const lines=['Constellations · V3 field test','',root.querySelector('.portrait')?.innerText??'',
+      const lines=['Constellations','',root.querySelector('.portrait')?.innerText??'',
         '', 'My pick',picked.find(v=>v.id===favorite)?.name??'No single pick','', 'Matches', ...matches.map(r=>app.views[r.i].name+' — '+app.views[r.i].family),
         '', 'My answers',...path.map(([k,a,c,m])=>{
           const q=app.pool.get(k).forms[m];
@@ -94,10 +98,9 @@ async function start(){
     const special=q.multi?['none','unsure','skip']:['unsure','skip'];
     const choices=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))];
     show('<small>QUESTION '+(path.length+1)+' / '+limit+'</small><progress max="10" value="'+(path.length+1)+'"></progress><h1>'+escape(q.text)+'</h1>'+'<p>'+
-      (q.multi?'Select all that apply. ':'')+escape(q.note||'')+'</p><form>'+
+      (q.multi?'Pick as many as you like. ':'')+escape(q.note||'')+'</p><form>'+
       choices.map(o=>'<label><input type="'+(q.multi?'checkbox':'radio')+'" name="choice" value="'+escape(o.id)+'">'+escape(o.text)+'</label>').join('')+
-      '<fieldset hidden><legend>How sure are you? Optional.</legend><label><input type="radio" name="cue" value="leaning">Leaning</label><label><input type="radio" name="cue" value="confident">Confident</label><label><input type="radio" name="cue" value="" checked>Leave open</label><p class="hint">This helps choose how to word later questions.</p></fieldset>'+
-      '<p><small>Unsure can affect your matches. Skip leaves scores alone.</small></p><nav>'+
+      '<p><small>“I’m not sure” counts as an answer. Skipping doesn’t.</small></p><nav>'+
       (path.length?'<button type="button" id="back" class="secondary">Back</button>':'')+
       '<button disabled type="submit">'+(path.length===limit-1?'See my matches':'Continue →')+'</button></nav></form>');
     const form=root.querySelector('form'),inputs=[...form.querySelectorAll('[name=choice]')];
@@ -109,14 +112,12 @@ async function start(){
       }
       const selected=inputs.filter(i=>i.checked).map(i=>i.value);
       code=selected.length?app.answer(q.id,selected):null;
-      form.querySelector('fieldset').hidden=!code||code==='skip'||code==='unsure';
-      form.querySelector('[name=cue][value=""]').checked=true;
       form.querySelector('[type=submit]').disabled=!code;
     };
     form.onsubmit=e=>{
       e.preventDefault();
       if(!code)return;
-      path=app.record(path,q,code,form.elements.cue.value||null);draw();
+      path=app.record(path,q,code);draw();
     };
   }
 }

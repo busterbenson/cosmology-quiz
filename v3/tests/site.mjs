@@ -5,7 +5,7 @@ const root=select('#quiz');
 root.querySelector=select;root.focus=()=>{};
 const form=select('form');
 form.querySelector=select;
-form.elements={cue:{value:''}};
+
 let inputs;
 form.querySelectorAll=()=>inputs=[...root.innerHTML.matchAll(/name="choice" value="([^"]+)"/g)].map(m=>({name:'choice',value:m[1],checked:false}));
 globalThis.document={querySelector:select};
@@ -23,6 +23,7 @@ function answer(key){
 answer();select('#back').onclick();
 for(let t=1;t<=10;t++){
  assert(root.innerHTML.includes('QUESTION '+t+' /'));
+ assert(!root.innerHTML.includes('name="cue"'));
  answer();
 }
 assert(root.innerHTML.includes('Why this match?'));
@@ -43,8 +44,8 @@ assert(select('#choose').hidden);
 select('#change').onclick();
 assert(!select('#choose').hidden);
 select('#blend').onclick();
-assert(select('#gift').innerHTML.includes('A sky of possibilities'));
-assert(root.innerHTML.includes("Your belief fingerprint"));
+assert(select('#gift').innerHTML.includes('matches</h1>'));
+assert(root.innerHTML.includes("By topic"));
 select('#reset').onclick();
 for(let t=1;t<=10;t++)answer('skip');
 assert(root.innerHTML.includes('Still a mystery'));

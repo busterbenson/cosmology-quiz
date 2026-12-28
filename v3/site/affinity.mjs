@@ -25,12 +25,12 @@ export function affinity(level){
  return level==null?'':level===0?'Ruled out':level<=12?'Below cutoff':level<16?'Some tension':level===16?'No net change':level<20?'Some support':level<27?'Moderate support':level<30?'Strong support':'Very strong support';
 }
 export const legend=levels=>levels?
- '<p class="lightkey"><span>Rose · weakest</span><span>Gray · neutral</span><span>Blue · strongest</span></p><p class="hint">Tap a star to see its name, then tap the label to explore. The sky uses 32 brightness levels. A gold ring marks a personal pick.</p>':
+ '<p class="lightkey"><span>Rose · weakest</span><span>Gray · neutral</span><span>Blue · strongest</span></p><p class="hint">Tap a star, then its name. A gold ring marks a favorite.</p>':
  '<p class="hint">This link includes the matches only. Tap a star, then its name to learn more.</p>';
 export function resultList(views,favorite,levels,esc){
- return '<section class="skylist"><h2>Explore your matches</h2>'+views.map((v,i)=>
+ return '<section class="skylist"><h2>The matches</h2>'+views.map((v,i)=>
   '<button class="story" data-view="'+v.id+'"><small>✦ '+(i<10?(i+1)+' &nbsp; ':'')+esc(v.name)+(v.id===favorite?' · PERSONAL PICK':'')+'</small>'+
-  '<span>'+esc(voices[v.id])+'</span><b>'+(levels?affinity(levels[v.id])+' · ':'')+'Explore this view →</b></button>').join('')+'</section>';
+  '<span>'+esc(voices[v.id])+'</span><b>'+(levels?affinity(levels[v.id])+' · ':'')+'Read more →</b></button>').join('')+'</section>';
 }
 const notes={
  view_c23f4bc72c:'Here, thought can reach beyond the thinker. Imagine two people who prepare for an interview in exactly the same way. One also visualizes getting the job. This view leaves room for the visualization itself to change the outcome, even if it changes nothing about the interview.',
@@ -64,12 +64,13 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
   dialog.innerHTML='<div class="closebar"><small>'+esc(v.family)+'</small><button aria-label="Close details" autofocus>Close ×</button></div>'+
     '<h2 id="view-title">'+esc(v.name)+'</h2><p class="lead">'+esc(voices[id])+'</p>'+
     (levels?'<p class="strength">'+affinity(levels[id])+score+'</p>':'')+
-    '<h3>Inside this worldview</h3><p>'+esc(notes[id]??v.description)+'</p>'+
+    '<h3>What that might mean</h3><p>'+esc(notes[id]??v.description)+'</p>'+
     (prompts[id]?'<aside>'+esc(prompts[id])+'</aside>':'')+
-    (row?'<h3>How your answers fit</h3>'+(evidenceList?'<ul>'+evidenceList+'</ul>':'<p>No answer changed the score for this view.</p>'):'')+
+    (row?'<h3>What counted</h3>'+(evidenceList?'<ul>'+evidenceList+'</ul>':'<p>No answer changed the score for this view.</p>'):'')+
     (near.length?'<h3>Nearby ideas</h3>'+near.map(s=>'<button class="secondary nearby" data-view="'+s.id+'">'+esc(s.name)+' →</button>').join(''):'')+
     '<button class="compareStar">Compare this idea ↓</button>';
   dialog.querySelector('.closebar button').onclick=()=>dialog.close();
+  if(!root.querySelector('.compare'))dialog.querySelector('.compareStar').hidden=true;
   dialog.querySelector('.compareStar').onclick=()=>{
    dialog.close();
    const a=root.querySelector('#star0'),b=root.querySelector('#star1');
@@ -91,7 +92,7 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
   const slot=root.querySelector('.atlas');
   const menu=document.createElement('select');
   menu.setAttribute('aria-label','Explore any worldview');
-  menu.innerHTML='<option value="">Explore any of the '+views.length+' stars…</option>'+[...views].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>'<option value="'+v.id+'">'+esc(v.name)+' · '+esc(v.family)+'</option>').join('');
+  menu.innerHTML='<option value="">Browse all '+views.length+' stars…</option>'+[...views].sort((a,b)=>a.name.localeCompare(b.name)).map(v=>'<option value="'+v.id+'">'+esc(v.name)+' · '+esc(v.family)+'</option>').join('');
   menu.onchange=()=>{if(menu.value)open(menu.value);menu.value='';};
   slot.append(menu);
  }

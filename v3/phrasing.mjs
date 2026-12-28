@@ -1,37 +1,52 @@
 // Provisional wording policy. It measures behavior within this interview only.
 const prompts={
-  ...Object.fromEntries(["inquiry","practice","foundations","selfhood","investigations"].map(id=>[id,["Which statements seem plausible to you?","Which statements would you confidently stand behind?"]])),
+  ...Object.fromEntries(["inquiry","practice","foundations","selfhood","investigations"].map(id=>[id,["Which statements seem plausible to you?","Which of these are you sure about?"]])),
   'god-belief':[
-    'Which of these views about God could you most easily imagine being true?',
-    'Which statement about God would you confidently stand behind?'],
+    'Which idea about God seems most plausible to you?',
+    'What are you sure of about God?'],
   'physical-reality':[
-    'Which of these explanations of reality seems most plausible to you?',
-    'Which view of what reality is made of would you confidently stand behind?'],
+    'Which explanation of reality seems most plausible?',
+    'What are you confident reality is made of?'],
   'life-force':[
     'Which of these do you think people might be able to sense or direct?',
     'Which of these are you confident people can sense or direct?'],
   visitors:[
-    'Which of these things do you think visitors from another planet might have done here?',
-    'Which of these things are you confident visitors from another planet did here?'],
+    'What might visitors from other planets have done here?',
+    'What are you sure visitors from other planets have done here?'],
   secrets:[
-    'Which of these things do you think might be deliberately hidden from us?',
-    'Which of these things are you confident are being deliberately hidden from us?'],
+    'What might someone be hiding from us on purpose?',
+    'What are you sure someone’s deliberately hiding from us?'],
   knowing:[
-    'If you had to start somewhere to understand reality, which approach would you try first?',
+    'Where would you start if you wanted to figure out how reality works?',
     'Which approach would you confidently trust most to understand reality?'],
   why:[
     'Which explanation for why the universe exists are you most open to?',
-    'Which statement about why the universe exists would you confidently stand behind?'],
+    'Which explanation for why the universe exists are you sure of?'],
   drought:[
     'Imagine a drought. Which of these might make rain more likely?',
-    'Imagine a drought. Which of these would you confidently expect to increase the chance of rain?'],
+    'There’s a drought. What are you sure would make rain more likely?'],
   worlds:[
     'Which of these do you think might actually exist?',
     'Which of these are you confident actually exist?']
 };
 const standard={
-  drought:'Imagine a drought. Which of these do you believe would make rain more likely?',
-  worlds:'Which of these do you believe actually exist?'
+  ...Object.fromEntries(['inquiry','practice','foundations','selfhood','investigations'].map(id=>[id,'Which of these ring true for you?'])),
+  drought:'There’s a drought. What would make rain more likely?',
+  worlds:'Which of these do you believe exist?',
+  knowing:'Who or what do you trust most to explain how reality works?',
+  visitors:'What do you think visitors from other planets have done here?',
+  secrets:'What do you think someone’s deliberately hiding from us?',
+  'quantum-mind':'Could a conscious observer change the outcome of a quantum experiment just by watching?',
+  'life-force':'Which of these can people sense or direct?',
+  'ask-independence':'Can anything exist entirely on its own?',
+  'ask-prediction':'If a theory predicted everything perfectly, would you still doubt it describes what’s really there?',
+  'ask-machine-feeling':'Could a machine ever feel anything?'
+};
+const hints={
+ 'god-belief':'Worshipping one god still leaves room for others.',
+ 'physical-reality':'Think about what everything depends on, even if it all showed up at once.',
+ 'quantum-mind':'The equipment does exactly the same thing either way.',
+ 'divine-ai':'Even a machine with a billion worshippers might still just be a machine.'
 };
 export const modes=['exploratory','standard','strong'];
 export function phrasing(q,mode){
@@ -41,8 +56,8 @@ export function phrasing(q,mode){
   const labels=binary&&mode!=='standard'?
     (mode==='strong'?['Confident yes','Confident no']:['I lean yes','I lean no']):null;
   const options=q.options.map((o,i)=>labels?{...o,text:labels[i]}:o);
-  const none=q.expanded?'None of these claims are true.':q.id==='worlds'?'I believe none of these exist.':'I believe none of these would help.';
-  return {text,options,none};
+  const none=q.expanded?'I don’t think any of these are true.':q.id==='worlds'?'I believe none of these exist.':'I believe none of these would help.';
+  return {text,options,none,note:hints[q.id]??(q.note?.startsWith('Choose None')?'':q.note)};
 }
 
 export function responseProfile(path,pool){
@@ -60,16 +75,18 @@ export function responseProfile(path,pool){
       if(n/q.options.length>=.75)broad++;
     }
   }
-  // One broad response is a weak request for more discrimination, not a
-  // confidence vote. Never infer confidence from an ordinary Yes or No.
-  const signals=leaning+confident+unsure;
-  const direction=confident-leaning-unsure;
-  const pressure=(direction+0.5*broad)/(answered+2);
+  // Estimate willingness to commit to an answer, never a per-answer multiplier.
+  // Keep explicit cues for older interviews and the research simulator.
+  const explicit=leaning+confident>0;
+  const signals=explicit?leaning+confident+unsure:answered;
+  const direction=explicit?confident-leaning-unsure:answered-2*unsure;
+  const pressure=direction/(answered+2);
   let mode='standard';
-  if(answered>=2){
-    if(direction<=-2&&pressure<=-.2)mode='exploratory';
-    else if((direction>=2||broad>=2&&direction>=0)&&pressure>=.1)mode='strong';
-  }
+  if(explicit){
+    if(direction<=-2)mode='exploratory';
+    else if(direction>=2)mode='strong';
+  }else if(unsure>=2&&2*unsure>=answered)mode='exploratory';
+  else if(answered>=3&&5*unsure<=answered)mode='strong';
   return {answered,unsure,leaning,confident,signals,multi,selected,offered,broad,pressure,mode};
 }
 

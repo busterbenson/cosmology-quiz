@@ -99,10 +99,10 @@ function panel(parent,ids,exploring){
  if(!panel)return;
  const order=stars.map((_,i)=>i).sort((i,j)=>stars[i].name.localeCompare(stars[j].name));
  const option=i=>'<option value="'+i+'">'+fmt(stars[i].name)+(i===34?' · Islamic philosophy':i===83?' · Theistic evolution':'')+'</option>';
- panel.innerHTML='<h2>What connects these ideas?</h2><p>Nearby stars tend to favor similar answers. Lines mark pairs with a shared answer. '+(exploring?'Tap a star to compare it with the first idea.':'Use the menus to compare any two views.')+'</p>'+
+ panel.innerHTML='<h2>What connects these ideas?</h2><p>Neighbors tend to agree. A line means they share at least one answer. '+(exploring?'':'Pick any two to compare.')+'</p>'+
  '<div class="pair">'+['First idea','Compare with'].map((t,k)=>'<div><label for="star'+k+'">'+t+'</label><select id="star'+k+'">'+order.map(option).join('')+'</select><p class="voice"></p></div>').join('')+'</div>'+
  '<div class="reading" aria-live="polite"></div><div class="neighbors"></div>'+
- '<details class="method"><summary>How to read the sky</summary><p>Every person gets the same map. Numbers identify the ideas in the key. '+(exploring?'Gold marks the first idea and mint marks the second.':'Gold marks your pick. Numbered stars appear in the key.')+' Left, right, up and down have no fixed meaning. Distant stars can still share beliefs.</p><p>We compare how 107 possible answers affect each worldview (70%), which questions matter to it (20%) and broad themes (10%). A two-dimensional projection keeps many close neighbors together. A line requires both similar profiles and at least one answer that supports both. Missing lines can mean sparse evidence.</p></details>';
+ '<details class="method"><summary>How to read the sky</summary><p>The stars stay put from quiz to quiz. '+(exploring?'Gold marks the first idea and mint marks the second.':'Gold marks your pick. Numbered stars appear in the key.')+' Left, right, up and down have no fixed meaning. Distant stars can still share beliefs.</p><p>I grouped the stars by how answers affect their scores (70%), which questions matter to them (20%) and what they’re about (10%). Fitting all that on a flat map means some close cousins end up far apart.</p></details>';
  const [first,second]=panel.querySelectorAll('select');
  const fields=panel.querySelectorAll('.voice');
  const refresh=()=>{
@@ -113,14 +113,14 @@ function panel(parent,ids,exploring){
   const stronger=contrast&&contrast.a>contrast.b?i:j;
   const detail=(name,t)=>block(name,t.label.text)+'<div class="weightpair"><span>'+fmt(stars[i].name)+' &nbsp; '+t.a+'×</span><span>'+fmt(stars[j].name)+' &nbsp; '+t.b+'×</span></div>';
   panel.querySelector('.reading').innerHTML=i===j?'<p>Pick a different star to compare two ideas.</p>':
-   (shared?detail('Both favor this answer · '+shared.label.topic,shared):'<p>The quiz hasn’t identified an answer that supports both. That leaves their relationship open.</p>')+
+   (shared?detail('Both favor this answer · '+shared.label.topic,shared):'<p>I couldn’t find an answer that boosts both.</p>')+
    (contrast?detail('Favors '+stars[stronger].name+' · '+contrast.label.topic,contrast):'<p>So far, the quiz has no answer that supports just one of these two views.</p>');
-  if(i!==j&&(shared||contrast))panel.querySelector('.reading').insertAdjacentHTML('beforeend','<p class="hint">Each number shows how one answer changes a match in isolation. Above 1 boosts it, below 1 lowers it. These weights describe the quiz’s rules.</p>');
+  if(i!==j&&(shared||contrast))panel.querySelector('.reading').insertAdjacentHTML('beforeend','<p class="hint">Here’s how I score this answer on its own. Above 1 helps a match. Below 1 hurts it.</p>');
   const near=stars[i].near;
   const chips=(title,group)=>group.length?'<p>'+title+'</p>'+group.map(k=>'<button class="secondary" data-index="'+k+'" aria-pressed="'+(j===k)+'">'+fmt(stars[k].name)+'</button>').join(''):'';
   const choices=panel.querySelector('.neighbors');
-  choices.innerHTML=chips('Compare another match',ids.filter(k=>k!==i))+chips('Related ideas across the sky',near.filter(k=>!ids.includes(k)))+
-    (near.length?'':'<p>Too little overlap to suggest a reliable neighbor for this idea.</p>');
+  choices.innerHTML=chips('Compare another match',ids.filter(k=>k!==i))+chips('Neighbors',near.filter(k=>!ids.includes(k)))+
+    (near.length?'':'<p>No close neighbors yet.</p>');
   for(const b of choices.querySelectorAll('button'))b.onclick=()=>{second.value=b.dataset.index;refresh();panel.scrollIntoView({block:'nearest'});};
   if(exploring)draw(parent.querySelector('canvas'),[...new Set([i,j])],true,true);
  };
@@ -179,4 +179,49 @@ export function sky(parent,views,favorite,exploring=false,levels=null,openStar=n
   img.alt=canvas.getAttribute('aria-label');img.className='map';img.onclick=hit;
   img.onload=()=>canvas.replaceWith(img);img.src=link.href;
  },'image/png');
+}
+
+// Same fixed positions as the downloadable map. The preview never enters the quiz path.
+export function preview(home,open){
+ const sample=home.querySelector('#sample'),map=sample.querySelector('.starmap');
+ const point=i=>stars[i].xy.map(v=>25+950*v);
+ const line=([i,j])=>{
+  const [x,y]=point(i),[a,b]=point(j);
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'"/>';
+ };
+ let seed=107;
+ const random=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296);
+ const dust=Array.from({length:430},()=>'<circle cx="'+random()*1000+'" cy="'+random()*1000+'" r="'+(random()*1.8+.5)+'"/>').join('');
+ map.innerHTML='<svg viewBox="0 0 1000 1000" role="img" aria-label="107 connected worldviews. Use the previous and next buttons to browse.">'+
+  '<g fill="#daecff" opacity=".35">'+dust+'</g>'+links.map(line).join('')+
+  stars.map((s,i)=>'<g transform="translate('+point(i)+')"><circle class="sun" r="'+(5+i%4)+'"/></g>').join('')+
+  '<g class="selected"><circle r="29" fill="none" stroke="#ffda95" stroke-width="2"/><path d="M0 -24 Q3 -3 19 0 Q3 3 0 24 Q-3 3 -19 0 Q-3 -3 0 -24"/></g></svg>';
+ const svg=map.querySelector('svg'),edges=svg.querySelectorAll('line'),dots=svg.querySelectorAll('.sun');
+ const example=sample.querySelector('.example');
+ let current;
+ function select(i){
+  current=i;
+  const s=stars[i],near=new Set();
+  links.forEach(([a,b],k)=>{
+   edges[k].classList.toggle('lit',a===i||b===i);
+   if(a===i||b===i)near.add(a===i?b:a);
+  });
+  dots.forEach((dot,k)=>{dot.classList.toggle('friend',near.has(k));dot.style.opacity=k===i?'0':'1';});
+  svg.querySelector('.selected').setAttribute('transform','translate('+point(i)+')');
+  example.querySelector('small').textContent=s.name+' →';
+  example.querySelector('span').textContent='“'+voices[s.id]+'”';
+ }
+ svg.onclick=e=>{
+  const {left,top,width}=svg.getBoundingClientRect();
+  let nearest,dist=45;
+  stars.forEach((s,i)=>{
+   const [x,y]=point(i),d=Math.hypot((e.clientX-left)*1000/width-x,(e.clientY-top)*1000/width-y);
+   if(d<dist){nearest=i;dist=d;}
+  });
+  if(nearest!==undefined)select(nearest);
+ };
+ example.onclick=()=>open(current);
+ sample.querySelectorAll('.browse button').forEach((b,k)=>b.onclick=()=>select((current+(k?1:-1)+stars.length)%stars.length));
+ select(byID.get('view_186cdb37f7'));
+ sample.hidden=false;
 }

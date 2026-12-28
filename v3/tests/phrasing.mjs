@@ -17,7 +17,16 @@ assert.equal(next([['god-belief','unsure'],['physical-reality','unsure']]).q.mod
 assert.deepEqual(profile([['god-belief','skip']]),profile([]));
 assert.equal(profile([['why','purpose-unknowable','confident']]).confident,1);
 assert.equal(profile([['why','purpose-unknowable','confident']]).unsure,0);
-assert.equal(profile([['worlds','branches+simulation+cosmic-cycles+spirit-worlds+higher-space'],['drought','spirit-rain+ritual-rain+energy-rain+petition-rain']]).mode,'strong');
+const firm=[['god-belief','none'],['physical-reality','mind'],['worlds','branches+simulation']];
+const doubt=[['why','unsure'],['drought','unsure']];
+assert.equal(profile(firm.slice(0,2)).mode,'standard');
+assert.equal(profile(firm).mode,'strong');
+assert.equal(profile([...firm,doubt[0]]).mode,'standard');
+assert.equal(profile([...firm,doubt[0],['knowing','empirical']]).mode,'strong');
+assert.equal(profile([...firm.slice(0,2),...doubt]).mode,'exploratory');
+assert.equal(profile([...firm,...doubt]).mode,'standard');
+assert.deepEqual(profile([...firm,['why','skip']]),profile(firm));
+assert.equal(profile(firm).confident,0);
 assert.equal(profile([['god-belief','none']]).multi,0);
 const factor=(id,name,code,mode)=>pool.get(id).forms[mode].branches.get(code).weights[views.findIndex(v=>v.name===name)];
 assert.deepEqual(modes.map(mode=>factor('worlds','Many-worlds interpretation','branches',mode)),[2,5,10]);
