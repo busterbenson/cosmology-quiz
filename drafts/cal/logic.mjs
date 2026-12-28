@@ -74,7 +74,7 @@ function expression(t){
  if(n===5&&t)return t.includes("eraser")?"sheepish":"smug"
  return ""
 }
-const say=(t='',m='')=>[m||expression(t),summary+(t?' '+t:'')]
+const say=(t='',m='')=>[m||expression(t),a==='skip'?t:summary+(t?' '+t:'')]
 const hits=path.filter(step=>step[1]===a).length
 const multi=a.includes('+'),open=a==='unsure'||a==='purpose-unknowable'
 const none=a==='none'&&app.pool.get(id).multi
