@@ -10,7 +10,7 @@ export async function api(action,body){
 export async function restore(root,views,esc){
   const hash=typeof location==='undefined'?'':location.hash;
   if(hash==='#atlas'){
-    root.innerHTML='<section class="explorer"><small>107 WORLDVIEWS</small><h1>Which ideas are neighbors?</h1><p>Start with the gold star. Tap another to compare them.</p><canvas aria-label="Worldview atlas. Use the comparison menus below to explore every star."></canvas>'+comparison+'<a class="again" href="/">Take the quiz →</a></section>';
+    root.innerHTML='<section class="explorer"><small>107 WORLDVIEWS</small><h1>Which ideas are neighbors?</h1><p>Tap a star to compare it with the gold one. Switch maps to see which stars stay close.</p><select id="layout" aria-label="Map layout" disabled><option value="Blend">Balanced map</option></select><p class="hint" id="mix" aria-live="polite">50% answers · 30% topics · 20% next questions</p><p id="mapPair" aria-live="polite"></p><canvas aria-label="Worldview atlas. Use the comparison menus below to explore every star."></canvas>'+comparison+'<a class="again" href="/">Take the quiz →</a></section>';
     sky(root,[],null,true,null,reader(root,views,null,esc,[],undefined,true));
     return;
   }

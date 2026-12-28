@@ -1,36 +1,27 @@
-# Sky atlas
+# Cosmology Quiz atlas
 
-Open /#atlas or finish a quiz. Only the highlights change from person to person. Private answers never enter the atlas build. The exported positions are part of the release so a browser never needs to run a projection.
+[Compare the maps](https://cosmology-quiz.com/#atlas) or read [the 107-view audit](AUDIT.md). The default is Balanced (Blend). Changing the map in the atlas keeps the selected pair and does not change the quiz. The original layout is frozen in original.json. The default also supplies coordinates for new renders of old results, so local pattern summaries can change. Scores, IDs and stored brightness are independent of position.
 
-## What distance means
+## Three kinds of connection
 
-We ask which standard single-option answers score similarly across two profiles. A checklist option is scored as the only box selected. This includes the quiz’s omission penalties. Skip, uncertainty, compound checklist submissions and respondent confidence are excluded. The columns describe the quiz’s beliefs about beliefs. They cannot establish how closely people or traditions actually agree.
+- A solid line means a similar answer profile and at least one answer that boosts both views. We compare 107 individual option columns with cosine similarity of log multipliers. We floor multipliers at 0.1. For placement only, we ignore negative checklist entries because each column also scores the omission of every other box. This approximation can hide direct negative evidence too. Without shared positive support, similarity gets a quarter of its usual weight. Quiz scores and the pair comparison still use the actual option weights.
+- A dotted line means a shared topic, even if the two answers differ. The 69 topics in relationships.json overlap. Similarity is 65% cosine of topic membership plus 35% for any overlap. A topic can connect views from different families.
+- A dashed line poses a possible next question. The 66 questions are editorial thought experiments. No implication, hierarchy or actual conversion rate is implied. Direction matters in the text. Layout uses undirected edges and 45% strength for a two-hop connection within a shared topic.
 
-We use cosine similarity of log10 multipliers, floored at 0.1 for the map alone (70%). Neutral entries are zero after taking logs. Two further cosine similarities track the largest absolute log per question (20%) and membership in broad descriptive facets (10%). No family or rank is used. The weights are design choices. Neighbors on the map can disagree. Axis directions have no interpretation.
+Each pair gets at most one line. For distances up to 16% of map width, direct questions take priority, followed by common support with answer similarity of at least 0.28, then topics. Skip ordinary edges when both stars already have three lines or one has six and the other has a line. Original uses the old rules. Absence of a line is inconclusive. No axis has a fixed meaning.
 
-The 2D t-SNE projection uses the resulting chord distance. We spread crowded areas and swap points to reward nearby matches and discourage strongly opposed neighbors. Landmark captions are approximate editorial guides. Recheck them visually on regeneration.
+## How to compare
 
-## Layout comparison
+Six mixes each get six t-SNE runs using perplexities 8, 18, 30 and seeds 7 and 21. Spread and swap points for readability. Select by local similarity with a cost for long question paths. Labels are hand placed on the default. Each trial uses the same 5,671 pairs. The original used 70% answer similarity, 20% question overlap and 10% broad facets. It also used different edge rules. The new runs vary only the three mix weights.
 
-Fraction of five most similar other profiles that appear among five closest physical neighbors, averaged over 107 views. Ties broken by array sort order. This measures display fidelity on the same data used for layout, not independent model accuracy.
+Answer fit and topic fit measure the similarity captured by the five nearest plotted neighbors per star, summed across views and divided by the maximum available sum for five neighbors. Answer fit uses the original unmodified positive cosine with common support so all models face the same reference. Short paths count editorial pairs within 16% of field width. AI gap is the distance between AI-assisted reflection and Robotheism as a percentage of width. These diagnostics describe the map, not people's beliefs. The same inputs inform placement and evaluation. A useful next test would give readers unlabeled versions and ask which neighborhoods make sense to them.
 
-| Layout | Blended similarity | Answer weights only |
-| --- | ---: | ---: |
-| Random reference | 4.9% | 3.6% |
-| Classical scaling | 30.1% | 29.5% |
-| t-SNE, perplexity 30 and seed 21 | 69.2% | 59.3% |
-| Final layout with spacing and swaps | 69.7% | 59.4% |
+Balanced keeps the AI triangle near both spiritual practices and minds beyond biology. More context has slightly better answer and topic fit, but keeps two fewer question paths close. Answers first is best among the new maps for answer fit. Topics first trades away substantial answer fit. Next questions first keeps every path short, with the weakest answer fit.
 
-A separate trial using perplexity 15 and seed 7 with swaps kept 70.5% on the blended measure but only 57.6% on answers and left more empty space. We preferred the more balanced version. Global distance rank correlation in the final layout was 0.455. Avoid interpreting large gaps as philosophical opposites.
+## Rebuild from v3
 
-A drawn line requires similarity of at least 0.32, a map gap under 16% of the field width and a common supporting answer. The comparison list uses the original similarity with a floor of 0.12 and common support, regardless of map gap. It shows up to five. Eight profiles have no candidates. Fifteen have no drawn edge.
-
-## Updating
-
-Run from v3 with NumPy, SciPy, scikit-learn 1.8 and Node 24.
+Use Node 24, Python, NumPy, SciPy and scikit-learn 1.8. The order assertion protects all indexed relationships. Check landmark positions and read the new audit before publishing.
 
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python atlas/layout.py
     node tests/atlas.mjs
     node build-pages.mjs && node tests/site.mjs && node tests/pilot.mjs
-
-The layout is sensitive to numerical and library changes. Inspect the generated atlas and captions before publishing. Comparing pairs and changing highlights never alters a saved personal pick or a quiz score.

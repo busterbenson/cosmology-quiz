@@ -1,5 +1,5 @@
 const cutoff=.25; // Verified against engine.mjs in tests/atlas.mjs
-import {stars} from './stars.mjs';
+import {stars,paths} from './stars.mjs';
 import {voices} from './voices.mjs';
 
 // Map equal multiplicative steps to equal increments, with 1× at the midpoint.
@@ -160,7 +160,9 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
   if(!v||!star)return;
   const row=rows.find(x=>x.id===id);
   const score=row?' · '+Number(row.score.toPrecision(3))+'×':'';
-  const near=star.near.slice(0,3).map(i=>stars[i]);
+  const index=stars.indexOf(star);
+  const next=paths.filter(([a])=>a===index);
+  const near=star.near.filter(i=>!next.some(([,b])=>b===i)).slice(0,4).map(i=>stars[i]);
   const evidenceList=row?evidence(row.i):'';
   dialog.innerHTML='<div class="closebar"><small>'+esc(v.family)+'</small><button aria-label="Close details" autofocus>Close ×</button></div>'+
     '<h2 id="view-title">'+esc(v.name)+'</h2><p class="lead">'+esc(voices[id])+'</p>'+
@@ -168,7 +170,8 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
     '<p>'+esc(notes[id]??v.description)+'</p>'+
     (prompts[id]?'<aside>'+esc(prompts[id])+'</aside>':'')+
     (row?'<h3>What counted</h3>'+(evidenceList?'<ul>'+evidenceList+'</ul>':'<p>No answer changed the score for this view.</p>'):'')+
-    (near.length?'<h3>Nearby ideas</h3>'+near.map(s=>'<button class="secondary nearby" data-view="'+s.id+'">'+esc(s.name)+' →</button>').join(''):'')+
+    (next.length?'<h3>One step further</h3>'+next.map(([,b,q])=>'<p>'+esc(q)+'</p><button class="secondary nearby" data-view="'+stars[b].id+'">'+esc(stars[b].name)+' →</button>').join(''):'')+
+    (near.length?'<h3>Related ideas</h3>'+near.map(s=>'<button class="secondary nearby" data-view="'+s.id+'">'+esc(s.name)+' →</button>').join(''):'')+
     '<button class="compareStar">Compare this idea ↓</button>';
   dialog.querySelector('.closebar button').onclick=()=>dialog.close();
   if(!root.querySelector('.compare'))dialog.querySelector('.compareStar').hidden=true;
@@ -176,8 +179,8 @@ export function reader(root,views,levels,esc,rows=[],evidence=()=>'',exploring=f
    dialog.close();
    const a=root.querySelector('#star0'),b=root.querySelector('#star1');
    const key=String(stars.indexOf(star));
-   if(exploring||a.value!==key)b.value=key;
-   else if(near.length)b.value=String(star.near[0]);
+   if(a.value!==key)b.value=key;
+   else if(star.near.length)b.value=String(star.near[0]);
    b.dispatchEvent(new Event('change'));
    root.querySelector('.compare').scrollIntoView({block:'start'});
   };
