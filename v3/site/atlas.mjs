@@ -107,10 +107,10 @@ function draw(canvas,ids,favorite,exploring,levels,map=base){
   if(j===0&&favorite)text('MY PICK',1050,y,'25px monospace',color);
  });
 }
-export function downloadURL(views,favorite,levels){
+export function renderPNG(views,favorite,levels,ready){
  const canvas=document.createElement('canvas');
  draw(canvas,views.slice(0,10).map(v=>byID.get(v.id)),favorite,false,levels);
- return canvas.toDataURL('image/png');
+ canvas.toBlob(ready,'image/png');
 }
 function panel(parent,ids,exploring,atlas){
  const panel=parent.querySelector('.compare');

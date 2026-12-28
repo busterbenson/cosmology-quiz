@@ -191,7 +191,7 @@ sky.onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sky.getS
 let openBook=()=>{}
 export function start(game,full){
 const {app,next,scores,sorted,react,change}=game
-let original=null
+let quick,original=null
 openBook=reader($('book'),app.views,null,esc,[],undefined,true)
 let turn=$('turn')
 function describe([id,a,c,m]){let q=app.pool.get(id).forms[m];return '<b>'+esc(q.text)+'</b><br>'+esc(q.branches.get(a).label)}
@@ -200,12 +200,14 @@ let d=$('log');d.innerHTML='<div class="closebar"><b>Our conversation</b><button
 d.querySelector('button').onclick=()=>d.close();d.querySelectorAll('p button').forEach((b,i)=>b.onclick=()=>{d.close();revise(i)});d.showModal()}
 function revise(i){original??=path;let old=path[i];path=path.slice(0,i);draw(old[1].split('+'))}
 function welcome(){
+quick?.dispose();quick=null
 original=null;path=[];scrollTo(0,0);document.body.className='';$('historyBtn').hidden=true;selected=70;update(scores([]))
 speak('','Can I guess what you believe about the universe in ten questions? I’ve brought a wrench.')
 turn.innerHTML='<h1>107 cosmologies.<br><em>Which ones feel like home?</em></h1><p class="start">Explore a star, or answer ten questions and watch your constellation take shape.</p><button class="go">Ask away →</button>'
 turn.querySelector('button').onclick=()=>{selected=null;draw()}
 }
 function draw(saved=[],animate=false){
+quick?.dispose();quick=null
 document.body.className='play';$('historyBtn').hidden=!path.length
 let s=scores(path),top=sorted(s),q=next(path)
 update(s)
@@ -250,7 +252,7 @@ turn.innerHTML=`<h2>${matches.length?'Which feels like home?':'Still an open sky
  <div id="exploring" hidden></div>
  <nav class="resultNav"><button id="back">← Back</button><button id="again">Start over</button></nav>`
 const getPick=()=>pick===null?null:stars[pick].id
-const onPick=matches.length?wireQuick(turn.querySelector('.quick'),matches.map(j=>stars[j]),stars.map(({id},j)=>({id,score:s[j]})),getPick):null
+quick=matches.length?wireQuick(turn.querySelector('.quick'),matches.map(j=>stars[j]),stars.map(({id},j)=>({id,score:s[j]})),getPick):null
 $('full').onclick=()=>full(path,getPick())
 syncResults(selected)
 $('results').onclick=e=>{
@@ -258,7 +260,7 @@ $('results').onclick=e=>{
  if(!row)return
  const j=+row.dataset.j
  pick=pick===j?null:j
- onPick?.()
+ quick?.update()
  entry(j)
 }
 $('exploring').onclick=()=>openBook(selected)

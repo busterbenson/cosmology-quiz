@@ -1,7 +1,7 @@
 import {patterns} from './patterns.mjs';
 import {encodeLight,decodeLight,reader,resultList,legend} from './affinity.mjs';
 import {voices} from './voices.mjs';
-import {sky,imageCard,downloadURL} from './atlas.mjs';
+import {sky,imageCard,renderPNG} from './atlas.mjs';
 export async function api(action,body){
   const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok)throw Error(r.status===429?'Please try again in an hour.':'Request failed. Please try again later.');
@@ -94,7 +94,7 @@ function wireMail(mail,token){
 }
 
 export const quickActions=`<div class="quick">
-  <a download="my-constellation.png" href="#" class="go">Download constellation PNG</a>
+  <a download="my-constellation.png" class="go" aria-disabled="true">Download constellation PNG</a>
   <details><summary>Email my results</summary>
     <form>
       <input type="email" name="email" aria-label="Your email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
@@ -108,17 +108,27 @@ export const quickActions=`<div class="quick">
 export function wireQuick(box,views,rows,getPick){
   const glow=encodeLight(rows),levels=decodeLight(glow);
   const download=box.querySelector('a'),mail=box.querySelector('form');
-  download.onclick=e=>{
-    try{
-      const id=getPick();
-      download.href=downloadURL(ordered(views,id),id,levels);
-    }catch{
-      e.preventDefault();
-      download.textContent='Try downloading from full results';
-    }
-  };
+  let revision=0;
+  function prepare(){
+    const version=++revision,id=getPick();
+    if(download.href)URL.revokeObjectURL(download.href);
+    download.removeAttribute('href');
+    download.setAttribute('aria-disabled','true');
+    download.textContent='Preparing image…';
+    renderPNG(ordered(views,id),id,levels,blob=>{
+      if(version!==revision||!download.isConnected)return;
+      if(!blob){download.textContent='Try downloading from full results';return;}
+      download.href=URL.createObjectURL(blob);
+      download.removeAttribute('aria-disabled');
+      download.textContent='Download constellation PNG';
+    });
+  }
+  prepare();
   wireMail(mail,shareToken(views,getPick,()=>mail.elements.glow.checked?glow:undefined));
-  return ()=>{if(!mail.querySelector('button').disabled)mail.querySelector('[role=status]').textContent='';};
+  return {
+    update(){prepare();if(!mail.querySelector('button').disabled)mail.querySelector('[role=status]').textContent='';},
+    dispose(){revision++;if(download.href)URL.revokeObjectURL(download.href);}
+  };
 }
 export function actions(){
   return '<details class="action"><summary>Help me improve the quiz</summary><form id="pilot"><p>I’ll save your answers, matches, scores and pick in a private Cloudflare database without your name or email. They stay there until you or I delete them. Your secret link is separate.</p>'+
