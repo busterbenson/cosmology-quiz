@@ -1,0 +1,30 @@
+import {app,sets} from '../../tests/cohort.mjs';
+import {readFileSync} from 'node:fs';
+import {model,id} from './model.mjs';
+import {mirror} from './portrait.mjs';
+import {engine} from '../../dist/logic.mjs';
+import assert from 'node:assert/strict';
+const bank=JSON.parse(readFileSync(new URL('../../dist/bank.json',import.meta.url)));
+const live=engine(bank),{play,score}=model(app,bank,sets.train);
+for(const {answers} of sets.test){
+  const path=play(answers);
+  assert.deepEqual(score(path).map(r=>r.score),live.scores(path));
+}
+const step=(q,a)=>[q,a,null,'standard'];
+const example=[step('physical-reality','mind'),step('knowing','empirical'),step('god-belief','unsure'),step('why','unsure')];
+const m=mirror(app,example,score);
+assert.deepEqual(m.parts.reality,mirror(app,example.slice(0,1),score).parts.reality);
+assert.deepEqual(m.parts.knowing,mirror(app,example.slice(1,2),score).parts.knowing);
+assert.equal(mirror(app,[step('why','skip')],score).open.length,0);
+assert.deepEqual(mirror(app,[step('why','unsure')],score).parts,{});
+const ai=p=>score(p,{directAI:true}).find(v=>v.id===id.ai).score;
+assert.equal(ai([step('knowing','firsthand')]),1);
+assert(ai([step('selfhood','ai-sacred')])>1);
+assert(ai([step('ask-ai-practice','yes')])>1);
+const a=step('secrets','coordinated-deception'),b=step('investigations','collusion-lead');
+const c=(p,o)=>score(p,o).find(v=>v.id===id.analyst).score;
+assert(Math.abs(c([a,b],{pair:0})-Math.max(c([a]),c([b])))<1e-7);
+assert.equal(c([a,b],{pair:.5}),c([b,a],{pair:.5}));
+assert(score([step('why','skip')],{cap:1.25}).every(r=>r.score===1));
+console.log('Live score parity on 428 paths, independent dimensions, uncertainty, AI and pair checks passed.');
+console.log(JSON.stringify(m));
