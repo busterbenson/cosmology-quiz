@@ -1,0 +1,9 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The sky of ideas</title><link rel=stylesheet href="quiz.css">
+<section class="explorer"><p>Tap a star to compare it with the gold one. Tap its name for the field guide.</p><select id="layout" aria-label="Map layout"><option value="Blend">Balanced map</option></select><p class="hint" id="mix">50% answers · 30% topics · 20% next questions</p><p id="mapPair"></p><canvas aria-label="Worldview atlas"></canvas><section class="compare"></section></section>
+<script type=module>
+import {sky} from './atlas.mjs';import {reader} from './affinity.mjs';import {views} from './views.mjs';import {stars} from './stars.mjs';
+const root=document.querySelector('.explorer'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+sky(root,[],null,true,null,reader(root,views,null,esc,[],undefined,true));
+const i=Number(location.search.slice(1))||0;
+star0.value=i;star1.value=stars[i].near[0];star1.dispatchEvent(new Event('change'))
+</script></html>

@@ -1,0 +1,190 @@
+import {stars,links} from './stars.mjs'
+import {voices} from './voices.mjs'
+import {reader,light} from './affinity.mjs'
+import {engine} from './logic.mjs'
+const $=id=>document.getElementById(id),esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let choice=1,mood='',path=[],selected=70
+const names=['Pip','Cal the Cosmechanic','Dot','Cal the Cosmechanic','Cal the Cosmechanic'],moods=['','uneasy','panic','shy','blush','smitten','sideeye','whisper','wink','thinking','doubt','smug','awe','relief','sleepy','delight','sheepish']
+function face(i,m){
+const ink='#15142c',cream='#fff6d7',c=['#ff9263','#fac55e','#94dbce','#fb9164','#ffc774'][i],stress=m==='panic'?2:m==='uneasy'?1:0
+let body=[
+Array.from({length:16},(_,k)=>'<ellipse fill="'+c+'" cy="-33" rx="10" ry="'+(21+stress*(k%4))+'" transform="rotate('+k*22.5+')"/>').join('')+'<circle r="39" fill="'+c+'"/>',
+'<path d="M-48 24 Q-56 -37 -17 -43 Q10 -54 39 -27 Q55 -9 42 31 Q10 50 -48 24" fill="'+c+'"/><g transform="rotate(-12)"><path d="M-34 -38Q-35 -63 12 -60L32 -40L51 -36L51 -31H-42Z" fill="#88c6c6" stroke="'+ink+'" stroke-width="3"/><path d="M-18 -57L-22 -38M0 -59L-1 -40" stroke="#426b83" stroke-width="3"/></g>',
+'<ellipse rx="39" ry="43" fill="'+c+'"/><ellipse rx="62" ry="16" transform="rotate(-23)" stroke="#f4b678" fill="none" stroke-width="5"/><path d="M-9 -35L-20 -57" stroke="'+cream+'" stroke-width="3"/><circle cx="-21" cy="-57" r="7" fill="#ff9472"/>'][i]
+if(i===3)body=`<g stroke="${ink}" stroke-width="3" stroke-linejoin="round">
+<path d="M-24 -29L-42 -56 M-10 -29L8 -61" stroke="#f7d2ac" stroke-width="4"/>
+<circle cx="-42" cy="-56" r="6" fill="#ffaf75"/><circle cx="8" cy="-61" r="6" fill="#a9e1d8"/>
+<rect x="-57" y="-14" width="114" height="32" rx="9" fill="#86c9c3"/>
+<rect x="-48" y="-36" width="96" height="78" rx="21" fill="#b95241"/>
+<rect x="-48" y="-40" width="96" height="76" rx="20" fill="#ff9867"/>
+<rect x="-40" y="-29" width="80" height="49" rx="16" fill="#ffbb83"/>
+<path d="M-32 -35H-8" stroke="#ffda95" stroke-linecap="round"/>
+<circle cx="34" cy="27" r="4" fill="#a0f3d9" stroke-width="1.5"/>
+<path d="M-33 25v6m5 -6v6m5 -6v6" stroke-linecap="round"/></g>`
+if(i===4)body=`<g stroke="${ink}" stroke-linejoin="round" stroke-width="3">
+<path fill="#9184da" d="M-33 27L-55 19L-45 8L-59 1L-44 -10Q-56 -28 -51 -51L-24 -34Q0 -47 23 -33L49 -53Q55 -30 44 -10L59 1L46 8L54 18L32 27Q24 51 0 54Q-25 51 -33 27Z"/>
+<path fill="#ffca76" d="M0 41C-67 14 -37 -44 0 -22C37 -44 67 14 0 41Z" stroke="none"/>
+<path d="M-29 33Q0 45 31 30L38 42L21 47L29 63L14 58L10 47Q-19 49 -32 43Z" fill="#60c4bd"/>
+<path d="M-30 -27Q-14 -62 20 -44L33 -24Q0 -34 -30 -27Z" fill="#7461b5"/>
+<path d="M-21 -31Q-5 -52 14 -44" stroke="#c5b6ff" fill="none"/>
+<path d="M-48 -10L-54 -32M48 -10L53 -32" stroke="#ffbf6a" stroke-width="5" stroke-linecap="round"/></g>`
+const warm=['shy','blush','smitten'].includes(m),secret=['sideeye','whisper','wink'].includes(m)
+const aside=m==="sideeye",hush=m==="whisper"
+const bashful=m==="blush"||m==="smitten"
+const tilt=({blush:6,smitten:-8,sideeye:6,whisper:-11,thinking:-11,doubt:13,smug:-7,awe:5,sleepy:12,sheepish:10})[m]??(warm?9:secret?-10:stress*-5)
+const [dx,dy]=({wink:[1,0],blush:[0,-7],smitten:[0,-6],thinking:[6,-7],doubt:[-7,1],smug:[5,2],awe:[0,-2],sheepish:[-5,5]})[m]??[secret?8:warm?4:stress*3-5,warm?6:secret?-3:stress*3-1]
+const eyes=[-1,1].map(j=>{
+const x=j*17
+if(aside||hush){
+ const cx=x+(aside?-7:-3),px=cx+(aside?3:1)-j*1.2,w=aside&&j<0?13:16
+ const eye=aside?`M${cx-w} -5 Q${cx} ${j<0?-6:-12} ${cx+w} -7 C${cx+w} 18 ${cx-w} 18 ${cx-w} -5Z`:`M${cx-16} ${j<0?-12:-5}q16 ${j<0?-3:-6} 32 ${j<0?5:-5}c0 29 -32 30 -32 ${j<0?-5:5}Z`
+ return `<path d="${eye}" fill="${cream}" stroke="${ink}" stroke-width="3"/><circle cx="${px}" cy="${aside?1:1.5}" r="${aside?7.5:8.5}" fill="${ink}"/><circle cx="${px-3}" cy="-3" r="2.5" fill="white"/>`
+}
+if(['relief','delight','sleepy'].includes(m))return `<path d="M${x-12} 1q12 ${m==='delight'?-19:10} 24 0" stroke="${i===3?cream:ink}" stroke-width="5" stroke-linecap="round" fill="none"/>`
+if(m==='awe')return `<circle cx="${x}" r="16" fill="${ink}" stroke="${cream}" stroke-width="2"/><path transform="translate(${x})" d="M0 -14Q2 -2 12 0Q2 2 0 14Q-2 2 -12 0Q-2 -2 0 -14Z" fill="#ffe48c"/>`
+if(m==='wink'&&j===1)return `<path d="M4 2q12 -12 26 0" stroke="${ink}" fill="none" stroke-width="5" stroke-linecap="round"/>`
+return `<ellipse cx="${x}" rx="17" ry="${m==='doubt'&&j===1?11:m==='smug'?12:18+stress*2}" fill="${cream}" stroke="${ink}" stroke-width="${i===1?4:1.5}"/><g class="look"><circle cx="${x+dx-(bashful?j*2:0)}" cy="${dy}" r="${bashful?10.5:9-stress*2}" fill="${ink}"/><circle cx="${x+dx-(bashful?j*2:0)-3}" cy="${dy-3}" r="2.5" fill="white"/></g>`
+}).join('')
+const cheeks=(warm||m==='sheepish')&&m!=='shy'?[-1,1].map(j=>`<ellipse cx="${j*25}" cy="${bashful?21:17}" rx="11" ry="6" fill="#eb5772" opacity=".8"/>`).join(''):''
+const heart=m==='smitten'?'<path class="heartPop" transform="translate(7 -4)" d="M40 -42C20 -58 36 -72 43 -59C58 -70 63 -51 40 -42Z" fill="#ff8298" stroke="#ffd5cb" stroke-width="2"/>':''
+const lip={thinking:'M-9 25h10',doubt:'M-9 27q5 -6 17 -3',smug:'M-10 23q18 7 24 -6',awe:'M-4 24a4 5 0 1 0 8 0a4 5 0 1 0 -8 0',relief:'M-10 22q10 10 20 0',sleepy:'M-5 25q3 -5 10 0',delight:'M-11 20h22q-10 20 -22 0Z',sheepish:'M-9 23q6 9 16 2'}
+if(i===3&&bashful)body=body.replace('height="49"','height="49"')
+if(i===3&&(aside||hush||m==="wink"))body=body.replace('height="49"','height="45"')
+const mouth=({sideeye:'M-18 24q10 4 20 -3',whisper:'M-17 20Q-11 28 5 23Q-9 34 -17 20Z',blush:'M-6 27q6 5 12 -1',smitten:'M-8 25q8 9 16 0',wink:'M-8 24q10 7 21 -3'})[m]??lip[m]??(m==='whisper'?'M-1 19q8 -6 11 2q-4 8 -11 -2':secret?'M-7 24q15 2 21 -8':warm?'M-10 21q10 12 20 0':'M-8 24q8 '+(6-stress*7)+' 16 0')
+const hand=m==='whisper'?`<g transform="translate(-6 2) rotate(-22 19 23)"><rect x="10" y="9" width="19" height="32" rx="9" fill="${c}" stroke="${ink}" stroke-width="2.5"/><path d="M16 11v11M22 11v10" stroke="${ink}" stroke-width="2"/></g>`:''
+const brow=bashful?'M-31 -19Q-19 -19 -10 -26M10 -26Q19 -19 31 -19':aside?'M-39 -15L-16 -12M-2 -17Q12 -30 25 -17':hush?'M-35 -20Q-24 -29 -8 -19M2 -14L28 -19':`M5 ${-21-stress*3}q14 ${secret?-14:-9} 25 0`
+const prop={
+thinking:'<g transform="translate(20 32) rotate(37)"><path d="M-4 -22L0 -34L4 -22V30H-4Z" fill="#ffcc50" stroke="#15142c" stroke-width="2"/><path d="M-4 22H4V30H-4Z" fill="#ec7787"/><circle cy="8" r="8" fill="#ffd6a5" stroke="#15142c" stroke-width="2"/></g>',
+sleepy:'<path d="M42 -22h10l-10 11h10m-2 -31h14l-14 13h14" fill="none" stroke="#cee9ff" stroke-width="3"/>',
+delight:'<path d="M48 -25l10 -9m-6 19l14 -3M-54 -20l-10 -7" stroke="#ffda90" stroke-width="4" stroke-linecap="round"/>',
+relief:'<path d="M19 24q15 -5 24 2t14 -1M23 31q10 -2 18 3" stroke="#defaff" stroke-width="2" fill="none"/>',
+sheepish:'<path d="M49 -39q-15 22 0 21q14 0 0 -21" fill="#9ce7ff"/>'
+}[m]||''
+return `<svg viewBox="-73 -73 146 146" aria-hidden="true"><g transform="translate(0 ${bashful?5:0}) rotate(${tilt})">${body}${cheeks}${heart}<g transform="translate(0 ${bashful?(i===3?-1:2):-4})">${eyes}<path d="${brow}" stroke="${ink}" stroke-width="4" fill="none"/></g><path d="${mouth}" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>${hand}${prop}<path class="sweat" d="M48 -39q-15 22 0 21q14 0 0 -21" fill="#9ce7ff"/><g class="tool"><path d="M-34 51L-53 13" stroke="#c2c5de" stroke-width="8"/><path d="M-65 2Q-69 25 -50 20Q-33 13 -48 -2L-48 9L-57 12Z" fill="#c2c5de"/><circle cx="-41" cy="37" r="10" fill="${c}" stroke="${ink}" stroke-width="2"/></g></g></svg>`}
+function speak(m,t){mood=m;$('host').className=m;$('host').innerHTML=face(choice,m)+'<div id="speech" aria-live="polite"><strong style="display:block;color:#fff;margin-bottom:3px">'+names[choice]+'</strong><span>'+esc(t)+'</span></div>'}
+function studio(m,others=false){
+const ids=others?[0,1,2]:[1,3,4]
+const d=$('looks')
+d.innerHTML='<div class="closebar"><b>Cal’s workshop</b><button>Close ×</button></div><p><button id="swap">'+(others?'Compare Cal’s looks':'See Pip and Dot')+'</button> · Tap a look to use it.</p><div class="crew">'+ids.map(i=>`<button class="${m}" aria-pressed="${choice===i}">${face(i,m)}<strong>${['Pip','Classic Cal','Dot','Radio Cal','Night Owl Cal'][i]}</strong><small>${['Solar flare','On duty','Orbital scout','Analog model','Night shift'][i]}</small></button>`).join('')+'</div><nav>'+['Calm','Suspicious','Near collapse','Shy','Blushing','Smitten','Side-eye','Whispering','Winking','Thinking','Doubtful','Smug','Awestruck','Relieved','Sleepy','Delighted','Sheepish'].map((n,i)=>`<button aria-pressed="${m===moods[i]}">${n}</button>`).join('')+'</nav><p>'+['“Ten questions should do it.”','“Has that star always been there?”','“Can you hold the universe for a second? I need both hands.”','“Oh, you too?”','“Can I tell you something?”','“I drew a little heart in the margin. That’s new.”','“Between us, I never liked that question either.”','“Who writes these things? Actually, I know who.”','“They asked for my feedback. I picked ‘Skip.’”','“I’m writing this very lightly.”','“Are we sure we’re sure?”','“I knew that. In retrospect.”','“Oh. Look at that.”','“All 107 still here.”','“I was up all night considering both sides.”','“I love this part.”','“That was my thumb on the dial.”'][moods.indexOf(m)]+'</p>'
+d.querySelector('button').onclick=()=>d.close()
+d.querySelector('#swap').onclick=()=>studio(m,!others)
+d.querySelectorAll('.crew button').forEach((b,k)=>b.onclick=()=>{const i=ids[k];choice=i;$('host').querySelector('svg').outerHTML=face(i,mood);$('speech').querySelector('strong').textContent=names[i];d.close()})
+d.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>studio(moods[i],others))
+if(!d.open)d.showModal()
+}
+$('studio').onclick=()=>studio(mood)
+const xy=stars.map(s=>s.xy.map(x=>24+x*552)),sky=$('sky')
+let seed=28,r=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296)
+sky.innerHTML=Array.from({length:530},()=>`<circle cx="${600*r()}" cy="${600*r()}" r="${r()+.28}" fill="#fff" opacity="${.12+r()*.38}"/>`).join('')+links.map(([a,b,t])=>`<line x1="${xy[a][0]}" y1="${xy[a][1]}" x2="${xy[b][0]}" y2="${xy[b][1]}" stroke="#a6cbfa" stroke-dasharray="${['none','2 5','8 6'][t]}"/>`).join('')+xy.map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="12" fill="#a1dfff" opacity=".1"/><circle r="4.4" fill="#f7f6ff"/></g>`).join('')+'<circle id="focusStar" r="14" fill="none" stroke="#ffcf83" stroke-width="2"/>'
+const dots=sky.querySelectorAll('g'),edges=sky.querySelectorAll('line')
+let current=stars.map(()=>1)
+function clearPulse(){
+sky.querySelectorAll('.wave').forEach(e=>e.remove())
+$('replay')?.remove()
+}
+function pulse(delta){
+sky.querySelectorAll('.wave').forEach(e=>e.remove())
+dots.forEach((g,i)=>{
+if(!delta[i])return
+const ring=document.createElementNS('http://www.w3.org/2000/svg','circle')
+ring.setAttribute('class','wave '+(delta[i]>0?'rise':'fall'))
+ring.setAttribute('r','11')
+ring.setAttribute('fill','none')
+ring.setAttribute('stroke-width','2')
+ring.setAttribute('stroke',delta[i]>0?'#ffda86':'#9ce2ff')
+ring.style.animationDelay=(i%6)*42+'ms'
+g.append(ring)
+ring.addEventListener('animationend',()=>ring.remove(),{once:true})
+})
+}
+function update(s){
+clearPulse()
+current=s
+const levels=s.map(light)
+dots.forEach((g,i)=>{let l=levels[i],a=g.firstChild,b=g.lastChild
+b.setAttribute('r',l<16?Math.max(1.7,l*.22):4.4+(l-16)*.45)
+b.setAttribute('fill',l>16?'#ffdb92':l<16?'#99a5c4':'#f7f6ff')
+b.setAttribute('opacity',l<16?.27+l*.03:1)
+a.setAttribute('r',l>16?15+(l-16):12);a.setAttribute('opacity',l<16?.02:l===16?.09:.23);a.setAttribute('fill',l>16?'#ffca72':'#9de6ff')})
+edges.forEach((e,i)=>{let [a,b]=links[i],v=Math.min(levels[a],levels[b]);e.setAttribute('opacity',v<16?.09:v>16?.86:.32);e.setAttribute('stroke',v>16?'#ffda99':'#a6cbfa')})
+entry(selected)}
+const ordered=stars.map((_,i)=>i).sort((a,b)=>stars[a].name.localeCompare(stars[b].name))
+function entry(i){
+selected=i
+$('focusStar').style.display=i==null?'none':''
+if(i==null){
+$('entry').innerHTML='<p>Tap a star to explore it.</p><select aria-label="Find a cosmology"><option value="">Browse all 107 cosmologies</option>'+ordered.map(j=>'<option value="'+j+'">'+esc(stars[j].name)+'</option>').join('')+'</select>'
+$('entry').querySelector('select').onchange=e=>{if(e.target.value)entry(+e.target.value)}
+return
+}
+let [x,y]=xy[i],s=stars[i];$('focusStar').setAttribute('cx',x);$('focusStar').setAttribute('cy',y)
+$('entry').innerHTML=`<button id="read">${esc(s.name)} ↗</button><p>“${esc(voices[s.id])}”</p><select aria-label="Find a cosmology"><option value="">Tap a star or browse all 107 cosmologies</option>${ordered.map(j=>'<option value="'+j+'">'+esc(stars[j].name)+'</option>').join('')}</select>`
+$('entry').querySelector('select').onchange=e=>{if(e.target.value)entry(+e.target.value)}
+$('read').onclick=()=>openBook(i)}
+sky.onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sky.getScreenCTM().inverse()),d=35,j;xy.forEach(([x,y],i)=>{let a=Math.hypot(p.x-x,p.y-y);if(a<d){d=a;j=i}});if(j!=null)entry(j)}
+let openBook=()=>{}
+async function start(){
+const {app,next,scores,sorted,react,change}=engine(await (await fetch('bank.json')).json())
+openBook=reader($('book'),app.views,null,esc,[],undefined,true)
+let turn=$('turn')
+function describe([id,a,c,m]){let q=app.pool.get(id).forms[m];return '<b>'+esc(q.text)+'</b><br>'+esc(q.branches.get(a).label)}
+$('historyBtn').onclick=()=>{
+let d=$('log');d.innerHTML='<div class="closebar"><b>Our conversation</b><button>Close ×</button></div>'+path.map((step,i)=>'<p>'+describe(step)+'<span class="reply">'+esc(react(path.slice(0,i+1),path[i+1]?.[0])[1])+'</span><button>Revise from here ↗</button></p>').join('')+'<small>Revising an answer clears later questions, since those depend on it.</small>'
+d.querySelector('button').onclick=()=>d.close();d.querySelectorAll('p button').forEach((b,i)=>b.onclick=()=>{d.close();revise(i)});d.showModal()}
+function revise(i){let old=path[i];path=path.slice(0,i);draw(old[1].split('+'))}
+function welcome(){
+path=[];document.body.className='';$('historyBtn').hidden=true;selected=70;update(scores([]))
+speak('','Can I guess what you believe about the universe in ten questions? I’ve brought a wrench.')
+turn.innerHTML='<h1>107 cosmologies.<br><em>Which ones feel like home?</em></h1><p class="start">Explore a star, or answer ten questions and watch your constellation take shape.</p><button class="go">Ask away →</button>'
+turn.querySelector('button').onclick=()=>{selected=null;draw()}
+}
+function draw(saved=[],animate=false){
+document.body.className='play';$('historyBtn').hidden=!path.length
+let s=scores(path),top=sorted(s),q=next(path)
+update(s)
+speak(...(path.length?react(path,q?.id):['','You take your time. I’ll keep score. In pencil.']))
+scrollTo(0,0)
+if(path.length){
+const {delta,up,down,before,after}=change(path)
+if([2,5].includes(path.length)&&up+down){
+ const count=values=>values.filter(v=>v>1).length
+ const old=count(before),now=count(after),note=document.createElement('div')
+ note.className='scratch'
+ note.innerHTML='Brighter than at the start &nbsp; '+(old!==now?'<s>'+old+'</s> &nbsp; '+old+(now>old?' + ':' − ')+Math.abs(now-old)+' = ':'')+'<b>'+now+'</b>'
+ $('speech').append(note)
+}
+if(up+down){
+const b=document.createElement('button')
+b.id='replay';b.textContent='↻ Replay last answer'
+b.onclick=()=>{scrollTo(0,0);pulse(delta)}
+$('host').after(b)
+if(animate)pulse(delta)
+}
+}
+if(!q){
+document.body.className=''
+let matches=top.filter((j,i)=>i<5||s[j]===s[top[4]])
+turn.innerHTML='<small>YOUR CONSTELLATION</small><h2>'+ (matches.length?'Which feel like home?':'Still an open sky.')+'</h2><p>'+(matches.length?'These cosmologies have the strongest support from your answers. Pick one to find it in the sky, then tap its name below the stars to read more.':'No cosmology finished above its starting score. Explore any star or revisit your answers.')+'</p>'+matches.map(j=>'<button class="match" data-j="'+j+'"><span><b>'+esc(stars[j].name)+'</b>'+esc(voices[stars[j].id])+'</span><i>✦</i></button>').join('')+'<nav><button id="back">← Back</button><button id="again">Start over</button></nav>'
+turn.querySelectorAll('.match').forEach(b=>b.onclick=()=>{entry(+b.dataset.j);$('space').scrollIntoView({block:'start'})})
+$('again').onclick=welcome;$('back').onclick=()=>revise(path.length-1);return}
+let special=q.multi?['none','unsure','skip']:['unsure','skip'],options=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))]
+turn.innerHTML=`<small>QUESTION ${path.length+1} / 10</small><h2>${esc(q.text)}</h2>${q.multi?'<small>Pick as many as you like.</small>':''}${q.note?'<details><summary>A little context</summary>'+esc(q.note)+'</details>':''}<form>${options.map(o=>`<label><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${o.id}" ${saved.includes(o.id)?'checked':''}>${esc(o.text)}</label>`).join('')}<nav><button type="button" id="back">← Back</button><button disabled class="go">${path.length===9?'See my constellation':'Reply'} →</button></nav></form>`
+$('back').onclick=()=>path.length?revise(path.length-1):welcome()
+let form=turn.querySelector('form'),inputs=[...form.querySelectorAll('input')],draft=null
+function preview(target){
+if(target?.checked)for(let b of inputs)if(b!==target&&(special.includes(target.value)||special.includes(b.value)))b.checked=false
+let ids=inputs.filter(b=>b.checked).map(b=>b.value)
+draft=ids.length?app.record(path,q,app.answer(q.id,ids)):null
+form.querySelector('.go').disabled=!draft
+}
+form.onchange=e=>preview(e.target);if(saved.length)preview()
+form.onsubmit=e=>{e.preventDefault();if(draft){path=draft;draw([],true)}}
+}
+welcome()
+if(['#blush','#smitten','#wink'].includes(location.hash))studio(location.hash.slice(1))
+if(location.hash==='#sideeye')studio('sideeye')
+if(location.hash==='#whisper')studio('whisper')
+if(location.hash==='#cal')studio('thinking')
+if(location.hash==='#observers')studio('panic')
+}
+start().catch(e=>{console.error(e);$('speech').querySelector('span').textContent='The quiz couldn’t load. Please refresh.'})
