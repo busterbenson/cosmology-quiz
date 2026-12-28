@@ -31,7 +31,7 @@ if(i===4)body=`<g stroke="${ink}" stroke-linejoin="round" stroke-width="3">
 const warm=['shy','blush','smitten'].includes(m),secret=['sideeye','whisper','wink'].includes(m)
 const aside=m==="sideeye",hush=m==="whisper"
 const bashful=m==="blush"||m==="smitten"
-const tilt=({blush:6,smitten:-8,sideeye:6,whisper:-11,thinking:-11,doubt:13,smug:-7,awe:5,sleepy:12,sheepish:10})[m]??(warm?9:secret?-10:stress*-5)
+const tilt=({blush:6,smitten:-8,sideeye:6,whisper:-11,thinking:-11,doubt:13,smug:-7,awe:5,sleepy:5,sheepish:10})[m]??(warm?9:secret?-10:stress*-5)
 const [dx,dy]=({wink:[1,0],blush:[0,-7],smitten:[0,-6],thinking:[6,-7],doubt:[-7,1],smug:[5,2],awe:[0,-2],sheepish:[-5,5]})[m]??[secret?8:warm?4:stress*3-5,warm?6:secret?-3:stress*3-1]
 const eyes=[-1,1].map(j=>{
 const x=j*17
@@ -40,22 +40,29 @@ if(aside||hush){
  const eye=aside?`M${cx-w} -5 Q${cx} ${j<0?-6:-12} ${cx+w} -7 C${cx+w} 18 ${cx-w} 18 ${cx-w} -5Z`:`M${cx-16} ${j<0?-12:-5}q16 ${j<0?-3:-6} 32 ${j<0?5:-5}c0 29 -32 30 -32 ${j<0?-5:5}Z`
  return `<path d="${eye}" fill="${cream}" stroke="${ink}" stroke-width="3"/><circle cx="${px}" cy="${aside?1:1.5}" r="${aside?7.5:8.5}" fill="${ink}"/><circle cx="${px-3}" cy="-3" r="2.5" fill="white"/>`
 }
-if(['relief','delight','sleepy'].includes(m))return `<path d="M${x-12} 1q12 ${m==='delight'?-19:10} 24 0" stroke="${i===3?cream:ink}" stroke-width="5" stroke-linecap="round" fill="none"/>`
+if(m==='sleepy')return `<g transform="translate(${x} ${i===3?-1:1})">
+<path d="M-16 1C-20 26 19 26 16 1" fill="#96617b" stroke="${ink}" stroke-width="2"/>
+<path d="M-11 20Q-3 25 7 21" stroke="#663f53" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse rx="16" ry="14" fill="#ffe7d0" stroke="${ink}" stroke-width="3"/>
+<circle cx="${-2*j}" cy="2" r="5.4" fill="${ink}"/><circle cx="${-2*j-1}" cy="0" r="1.4" fill="white"/>
+<path d="M-16 0C-16 -19 16 -19 16 0Q0 ${j===1?-4:0} -16 0Z" fill="#c99c90" stroke="${ink}" stroke-width="2.6"/>
+</g>`
+if(['relief','delight'].includes(m))return `<path d="M${x-12} 1q12 ${m==='delight'?-19:10} 24 0" stroke="${i===3?cream:ink}" stroke-width="5" stroke-linecap="round" fill="none"/>`
 if(m==='awe')return `<circle cx="${x}" r="16" fill="${ink}" stroke="${cream}" stroke-width="2"/><path transform="translate(${x})" d="M0 -14Q2 -2 12 0Q2 2 0 14Q-2 2 -12 0Q-2 -2 0 -14Z" fill="#ffe48c"/>`
 if(m==='wink'&&j===1)return `<path d="M4 2q12 -12 26 0" stroke="${ink}" fill="none" stroke-width="5" stroke-linecap="round"/>`
 return `<ellipse cx="${x}" rx="17" ry="${m==='doubt'&&j===1?11:m==='smug'?12:18+stress*2}" fill="${cream}" stroke="${ink}" stroke-width="${i===1?4:1.5}"/><g class="look"><circle cx="${x+dx-(bashful?j*2:0)}" cy="${dy}" r="${bashful?10.5:9-stress*2}" fill="${ink}"/><circle cx="${x+dx-(bashful?j*2:0)-3}" cy="${dy-3}" r="2.5" fill="white"/></g>`
 }).join('')
 const cheeks=(warm||m==='sheepish')&&m!=='shy'?[-1,1].map(j=>`<ellipse cx="${j*25}" cy="${bashful?21:17}" rx="11" ry="6" fill="#eb5772" opacity=".8"/>`).join(''):''
 const heart=m==='smitten'?'<path class="heartPop" transform="translate(7 -4)" d="M40 -42C20 -58 36 -72 43 -59C58 -70 63 -51 40 -42Z" fill="#ff8298" stroke="#ffd5cb" stroke-width="2"/>':''
-const lip={thinking:'M-9 25h10',doubt:'M-9 27q5 -6 17 -3',smug:'M-10 23q18 7 24 -6',awe:'M-4 24a4 5 0 1 0 8 0a4 5 0 1 0 -8 0',relief:'M-10 22q10 10 20 0',sleepy:'M-5 25q3 -5 10 0',delight:'M-11 20h22q-10 20 -22 0Z',sheepish:'M-9 23q6 9 16 2'}
+const lip={thinking:'M-9 25h10',doubt:'M-9 27q5 -6 17 -3',smug:'M-10 23q18 7 24 -6',awe:'M-4 24a4 5 0 1 0 8 0a4 5 0 1 0 -8 0',relief:'M-10 22q10 10 20 0',sleepy:'M-8 27Q-5 22 2 24L8 26',delight:'M-11 20h22q-10 20 -22 0Z',sheepish:'M-9 23q6 9 16 2'}
+if(i===3&&m==='sleepy')body=body.replace('height="49"','height="51"')
 if(i===3&&bashful)body=body.replace('height="49"','height="49"')
 if(i===3&&(aside||hush||m==="wink"))body=body.replace('height="49"','height="45"')
 const mouth=({sideeye:'M-18 24q10 4 20 -3',whisper:'M-17 20Q-11 28 5 23Q-9 34 -17 20Z',blush:'M-6 27q6 5 12 -1',smitten:'M-8 25q8 9 16 0',wink:'M-8 24q10 7 21 -3'})[m]??lip[m]??(m==='whisper'?'M-1 19q8 -6 11 2q-4 8 -11 -2':secret?'M-7 24q15 2 21 -8':warm?'M-10 21q10 12 20 0':'M-8 24q8 '+(6-stress*7)+' 16 0')
 const hand=m==='whisper'?`<g transform="translate(-6 2) rotate(-22 19 23)"><rect x="10" y="9" width="19" height="32" rx="9" fill="${c}" stroke="${ink}" stroke-width="2.5"/><path d="M16 11v11M22 11v10" stroke="${ink}" stroke-width="2"/></g>`:''
-const brow=bashful?'M-31 -19Q-19 -19 -10 -26M10 -26Q19 -19 31 -19':aside?'M-39 -15L-16 -12M-2 -17Q12 -30 25 -17':hush?'M-35 -20Q-24 -29 -8 -19M2 -14L28 -19':`M5 ${-21-stress*3}q14 ${secret?-14:-9} 25 0`
+const brow=m==='sleepy'?'M-33 -15Q-17 -15 -9 -23M8 -24Q15 -17 32 -16':bashful?'M-31 -19Q-19 -19 -10 -26M10 -26Q19 -19 31 -19':aside?'M-39 -15L-16 -12M-2 -17Q12 -30 25 -17':hush?'M-35 -20Q-24 -29 -8 -19M2 -14L28 -19':`M5 ${-21-stress*3}q14 ${secret?-14:-9} 25 0`
 const prop={
 thinking:'<g transform="translate(20 32) rotate(37)"><path d="M-4 -22L0 -34L4 -22V30H-4Z" fill="#ffcc50" stroke="#15142c" stroke-width="2"/><path d="M-4 22H4V30H-4Z" fill="#ec7787"/><circle cy="8" r="8" fill="#ffd6a5" stroke="#15142c" stroke-width="2"/></g>',
-sleepy:'<path d="M42 -22h10l-10 11h10m-2 -31h14l-14 13h14" fill="none" stroke="#cee9ff" stroke-width="3"/>',
 delight:'<path d="M48 -25l10 -9m-6 19l14 -3M-54 -20l-10 -7" stroke="#ffda90" stroke-width="4" stroke-linecap="round"/>',
 relief:'<path d="M19 24q15 -5 24 2t14 -1M23 31q10 -2 18 3" stroke="#defaff" stroke-width="2" fill="none"/>',
 sheepish:'<path d="M49 -39q-15 22 0 21q14 0 0 -21" fill="#9ce7ff"/>'
@@ -65,7 +72,7 @@ function speak(m,t){mood=m;$('host').className=m;$('host').innerHTML=face(choice
 function studio(m,others=false){
 const ids=others?[0,1,2]:[1,3,4]
 const d=$('looks')
-d.innerHTML='<div class="closebar"><b>Cal’s workshop</b><button>Close ×</button></div><p><button id="swap">'+(others?'Compare Cal’s looks':'See Pip and Dot')+'</button> · Tap a look to use it.</p><div class="crew">'+ids.map(i=>`<button class="${m}" aria-pressed="${choice===i}">${face(i,m)}<strong>${['Pip','Classic Cal','Dot','Radio Cal','Night Owl Cal'][i]}</strong><small>${['Solar flare','On duty','Orbital scout','Analog model','Night shift'][i]}</small></button>`).join('')+'</div><nav>'+['Calm','Suspicious','Near collapse','Shy','Blushing','Smitten','Side-eye','Whispering','Winking','Thinking','Doubtful','Smug','Awestruck','Relieved','Sleepy','Delighted','Sheepish'].map((n,i)=>`<button aria-pressed="${m===moods[i]}">${n}</button>`).join('')+'</nav><p>'+['“Ten questions should do it.”','“Has that star always been there?”','“Can you hold the universe for a second? I need both hands.”','“Oh, you too?”','“Can I tell you something?”','“I drew a little heart in the margin. That’s new.”','“Between us, I never liked that question either.”','“Who writes these things? Actually, I know who.”','“They asked for my feedback. I picked ‘Skip.’”','“I’m writing this very lightly.”','“Are we sure we’re sure?”','“I knew that. In retrospect.”','“Oh. Look at that.”','“All 107 still here.”','“I was up all night considering both sides.”','“I love this part.”','“That was my thumb on the dial.”'][moods.indexOf(m)]+'</p>'
+d.innerHTML='<div class="closebar"><b>Cal’s workshop</b><button>Close ×</button></div><p><button id="swap">'+(others?'Compare Cal’s looks':'See Pip and Dot')+'</button> · Tap a look to use it.</p><div class="crew">'+ids.map(i=>`<button class="${m}" aria-pressed="${choice===i}">${face(i,m)}<strong>${['Pip','Classic Cal','Dot','Radio Cal','Night Owl Cal'][i]}</strong><small>${['Solar flare','On duty','Orbital scout','Analog model','Night shift'][i]}</small></button>`).join('')+'</div><nav>'+['Calm','Suspicious','Near collapse','Shy','Blushing','Smitten','Side-eye','Whispering','Winking','Thinking','Doubtful','Smug','Awestruck','Relieved','Exhausted','Delighted','Sheepish'].map((n,i)=>`<button aria-pressed="${m===moods[i]}">${n}</button>`).join('')+'</nav><p>'+['“Ten questions should do it.”','“Has that star always been there?”','“Can you hold the universe for a second? I need both hands.”','“Oh, you too?”','“Can I tell you something?”','“I drew a little heart in the margin. That’s new.”','“Between us, I never liked that question either.”','“Who writes these things? Actually, I know who.”','“They asked for my feedback. I picked ‘Skip.’”','“I’m writing this very lightly.”','“Are we sure we’re sure?”','“I knew that. In retrospect.”','“Oh. Look at that.”','“All 107 still here.”','“I was up all night considering both sides.”','“I love this part.”','“That was my thumb on the dial.”'][moods.indexOf(m)]+'</p>'
 d.querySelector('button').onclick=()=>d.close()
 d.querySelector('#swap').onclick=()=>studio(m,!others)
 d.querySelectorAll('.crew button').forEach((b,k)=>b.onclick=()=>{const i=ids[k];choice=i;$('host').querySelector('svg').outerHTML=face(i,mood);$('speech').querySelector('strong').textContent=names[i];d.close()})
@@ -181,7 +188,7 @@ form.onchange=e=>preview(e.target);if(saved.length)preview()
 form.onsubmit=e=>{e.preventDefault();if(draft){path=draft;draw([],true)}}
 }
 welcome()
-if(['#blush','#smitten','#wink'].includes(location.hash))studio(location.hash.slice(1))
+if(['#sleepy','#blush','#smitten','#wink'].includes(location.hash))studio(location.hash.slice(1))
 if(location.hash==='#sideeye')studio('sideeye')
 if(location.hash==='#whisper')studio('whisper')
 if(location.hash==='#cal')studio('thinking')
