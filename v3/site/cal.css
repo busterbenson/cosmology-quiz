@@ -10,7 +10,7 @@ h1,h2{font:normal clamp(47px,5.6vw,86px)/1.01 Georgia;letter-spacing:-.05em;marg
 .fieldguide ul{padding-left:19px;color:#dad7eb}.fieldguide li{margin:12px 0}
 .fieldguide aside{padding:14px 18px;border-left:2px solid var(--gold);font:21px/1.35 Georgia;background:#ffffff08}
 .fieldguide .nearby{margin:8px 0;font-size:15px;padding:10px 14px}
-@media(max-width:760px){header{padding:13px 0;gap:12px;font-size:12px}header b{font-size:18px}main{display:block;max-width:540px}#space,#chat{width:100%;position:static}#sky{width:min(96%,39svh)}#entry{min-height:0}#entry p{font-size:16px;margin:5px auto}#chat{padding:16px 0}#host{font-size:15px;gap:10px;margin-bottom:10px}#host svg{width:52px}h1{font-size:clamp(40px,11vw,53px)}h2{font-size:28px}.start{font-size:17px}nav{position:sticky;bottom:0;background:#10142df7;padding:10px;border-radius:22px}body.play #sky{width:min(84%,31svh)}}
+@media(max-width:760px){header{padding:13px 0;gap:12px;font-size:12px}header b{font-size:18px}main{display:block}#space,#chat{width:100%;position:static}#sky{width:100%}#entry{min-height:0}#entry p{font-size:16px;margin:5px auto}#chat{padding:16px 0}#host{font-size:15px;gap:10px;margin-bottom:10px}#host svg{width:52px}h1{font-size:clamp(40px,11vw,53px)}h2{font-size:28px}.start{font-size:17px}nav{position:sticky;bottom:0;background:#10142df7;padding:10px;border-radius:22px}}
 #studio{margin-top:22px;color:#c6bedf;font-size:14px;text-decoration:underline;text-underline-offset:4px}#looks{width:min(820px,95vw)}.crew{display:flex;gap:12px}.crew button{flex:1;min-width:0;padding:10px 2px;border-radius:14px;font-size:14px}.crew button[aria-pressed=true]{background:#ffffff12;outline:1px solid var(--gold)}.crew svg{display:block;width:100%;margin-bottom:10px}.crew strong{display:block}.crew small{display:block;margin-top:6px}#host svg{width:clamp(70px,8vw,112px)}#looks nav button[aria-pressed=true]{border-bottom:2px solid}#looks nav{position:static;background:none}#host svg,.crew svg{overflow:visible}.panic .tool{transform:rotate(-13deg)}.uneasy .tool{transform:rotate(6deg)}.crew .panic svg{animation-iteration-count:6}.panic .sweat,.uneasy .sweat{opacity:1}.sweat{opacity:0}
 .crew strong{overflow-wrap:anywhere}.crew button{font-size:clamp(12px,3vw,16px)}
 #replay{display:block;font:14px system-ui;color:#bce3fe;margin:-5px 0 16px;text-decoration:underline;text-underline-offset:4px}
@@ -41,7 +41,6 @@ footer{text-align:center;color:#b8c6e0;font-size:13px;padding:18px}
  #host svg{width:58px}
  #player header{flex-wrap:wrap}
  #player header:has(#historyBtn:not([hidden])) a{display:none}
- body.play #sky{width:min(78%,26svh)}
  body.play #chat{padding-top:10px}
  body.play #entry p{font-size:15px}
  #chat nav{z-index:1}
