@@ -222,6 +222,6 @@ export function preview(home,open){
  };
  example.onclick=()=>open(current);
  sample.querySelectorAll('.browse button').forEach((b,k)=>b.onclick=()=>select((current+(k?1:-1)+stars.length)%stars.length));
- select(byID.get('view_186cdb37f7'));
+ select(byID.get('view_6972a18ed5'));
  sample.hidden=false;
 }

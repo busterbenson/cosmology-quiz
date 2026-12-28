@@ -52,7 +52,7 @@ async function start(){
     let favorite=null;
     if(picked.length){
       const close=matches.length>1&&matches[0].score/matches[1].score<=1.1;
-      show('<section id="choose"><small>YOUR MATCHES</small><h1>Which feels most like you?</h1><p>'+(close?'It’s practically a tie. ':'')+'I’ll put a gold ring around your favorite. You can keep them all.</p>'+
+      show('<section id="choose"><small>YOUR MATCHES</small><h1>Which feels most like you?</h1><p>'+(close?'It’s practically a tie. ':'')+'Pick a favorite to circle in gold. The others stay on your map.</p>'+
         '<form id="centers">'+cards+'<div class="dock"><button id="make" disabled>See my constellation →</button><button type="button" id="blend" class="secondary">No favorite</button></div></form></section>'+
         '<section id="result" hidden><div id="gift"></div>'+report+actions()+'</section>'+nav);
       const form=root.querySelector('#centers');
@@ -97,8 +97,8 @@ async function start(){
     if(!q)return finish();
     const special=q.multi?['none','unsure','skip']:['unsure','skip'];
     const choices=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))];
-    show('<small>QUESTION '+(path.length+1)+' / '+limit+'</small><progress max="10" value="'+(path.length+1)+'"></progress><h1>'+escape(q.text)+'</h1>'+'<p>'+
-      (q.multi?'Pick as many as you like. ':'')+escape(q.note||'')+'</p><form>'+
+    show('<small>QUESTION '+(path.length+1)+' / '+limit+'</small><progress max="10" value="'+(path.length+1)+'"></progress><h1>'+escape(q.text)+'</h1>'+
+      (q.multi||q.note?'<p>'+(q.multi?'Pick as many as you like. ':'')+escape(q.note||'')+'</p>':'')+'<form>'+
       choices.map(o=>'<label><input type="'+(q.multi?'checkbox':'radio')+'" name="choice" value="'+escape(o.id)+'">'+escape(o.text)+'</label>').join('')+
       '<p><small>“I’m not sure” counts as an answer. Skipping doesn’t.</small></p><nav>'+
       (path.length?'<button type="button" id="back" class="secondary">Back</button>':'')+

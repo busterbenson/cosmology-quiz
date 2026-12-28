@@ -15,10 +15,8 @@ input{accent-color:var(--gold);flex-shrink:0;width:18px;height:18px;margin:0}
 button{background:var(--gold);color:#22182d;font-weight:650;padding:14px 24px}
 button:disabled{opacity:.45;cursor:default}
 button.secondary{color:var(--ink);background:transparent}
-fieldset{border:0;padding:0;margin:20px 0;display:flex;gap:6px;flex-wrap:wrap}
 [hidden]{display:none}
-fieldset label{padding:9px;font-size:14px}
-legend,footer{color:#b7b6cf;font-size:14px}
+footer{color:#b7b6cf;font-size:14px}
 footer{margin:38px 0 0;padding:20px 0;border-top:1px solid var(--line)}
 nav{margin-top:24px}
 article{padding:22px 0;border-top:1px solid var(--line)}
@@ -145,8 +143,8 @@ body:has(#home){max-width:1250px;padding-inline:5vw;background:
 body:has(#home) header{margin:0}
 body:has(#home) footer{margin:0;font-size:13px}
 #home{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:calc(100svh - 144px);padding:28px 0}
-.welcome h1{font-size:clamp(46px,6.1vw,86px);line-height:1.01;margin:22px 0 30px}
-.welcome p{max-width:34ch;font-size:clamp(17px,1.4vw,20px);line-height:1.5}
+.welcome h1{font-size:clamp(46px,6.1vw,80px);line-height:1.01;margin:22px 0 30px}
+.welcome p{max-width:min(92%,34ch);font-size:clamp(17px,1.4vw,20px);line-height:1.5}
 #begin{margin-top:30px}
 #sample{min-width:0;position:relative}
 .starmap{aspect-ratio:1;max-width:min(100%,61vh);margin:auto;position:relative}
@@ -157,7 +155,7 @@ body:has(#home) footer{margin:0;font-size:13px}
 .starmap .friend{fill:#ffe1a9}
 .starmap .selected{fill:#ffde99;filter:drop-shadow(0 0 13px #ffc069)}
 .peek{display:flex;align-items:start;gap:12px;max-width:510px;margin:8px auto 0;min-height:103px}
-.example{display:block;flex:1;background:none;padding:0;color:var(--ink);text-align:left;border:none;font:21px/1.24 Georgia}
+.example{min-width:0;overflow-wrap:anywhere;display:block;flex:1;background:none;padding:0;color:var(--ink);text-align:left;border:none;font:21px/1.24 Georgia}
 .example small{display:block;margin-bottom:6px}
 .example:hover small{text-decoration:underline}
 .browse{display:flex;gap:6px}
@@ -173,6 +171,7 @@ body:has(#home) footer{margin:0;font-size:13px}
  .example{font-size:19px}
  #sample .hint{margin-top:14px}
  .starmap{max-width:420px}
+ .welcome p{max-width:100%}
 }
 @media(max-width:520px){
  header b{font-size:19px}header a{font-size:12px}header{padding:16px 0}

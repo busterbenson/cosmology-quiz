@@ -77,7 +77,7 @@ const candidates=all.filter(q=>!q.main).map(q=>{
  return [q.name,...[0,4,3].map(i=>after[i]-before[i])];
 });
 for(const r of candidates.sort((a,b)=>b[1]-a[1]||b[2]-a[2]))line(...r);
-md.push('','## Wording by question','','The first two live turns with non-skipped answers use standard wording. The next turn can use the variants below. Binary follow-ups keep their premise and change the response labels.','',
+md.push('','## Wording by question','','Skips do not count. At least two unsure answers making up half or more of responses trigger exploratory wording. After three responses, at least 80% substantive answers trigger strong wording. Otherwise the quiz uses standard wording. Binary follow-ups keep their premise and change the response labels.','',
 '| Topic | Exploratory | Standard | Strong |','|---|---|---|---|');
 for(const q of six)line(q.name,...modes.map(mode=>q.forms[mode].text));
 md.push('','## Paired routing check','','The same 150 synthetic plans per scenario run with standard and adaptive wording, with and without the late tie check. The seed is different from the exploratory run that motivated the tie check. Each plan independently draws an answer per topic. For lists the whole set of combinations with two or more ticks shares the weight of one single option. The uncertain scenario replaces 40% of answers with Unsure. Leaning and confident scenarios mark all substantive answers with the named cue. There are no skips. No assumption that easier wording converts uncertainty to a substantive answer. These are sensitivity tests, not accuracy estimates.','',
