@@ -1,12 +1,14 @@
 # A better mirror
 
-This branch adds an offline benchmark and a prototype for interpreting answers. The public site and its settings are unchanged. [Results for all 107 cosmologies](REPORT.md) · [Original Cal playtest](https://github.com/busterbenson/cosmology-quiz/blob/06df88191be7e24ace37de749b394516b7c4cb42/drafts/cal/PLAYTEST-2026-12-27.md)
+This branch adds an offline benchmark and a prototype for interpreting answers. The public site and its settings are unchanged. [Results for all 107 cosmologies](REPORT.md) · [Follow-up checklist trials](COVERAGE.md) · [Original Cal playtest](https://github.com/busterbenson/cosmology-quiz/blob/06df88191be7e24ace37de749b394516b7c4cb42/drafts/cal/PLAYTEST-2026-12-27.md)
 
 ## What to try next
 
 Keep the current router as the control. Test a neutral “I’m not sure” as an alternative. Keep using uncertainty for wording and follow-up choices. It helped a little on the mixed scripts and helped much more with sparse answers. Only five profiles gained mixed test credit, six lost some, and the rest stayed level. We need human feedback before picking a winner.
 
 For the 107 sparse scripts, 75 saw the intended cosmology. The 32 misses break down into 10 with no net lift and 22 that other views outranked. In 26 cases, at least one unasked question could have provided support in standard wording. In six, the existing script has no further positive answer available. See the last table of the report. For example, Panpsychism never got its question about experience in a stone. Universal Mind got support but finished sixth. Those call for different fixes.
+
+The follow-up trials reuse scripted endorsements to test five candidate checklists. Across separate optional extra-question runs, 16 of the original 32 sparse misses surfaced at least once. That is an upper bound across the five menus, not the performance of a router selecting one. The Limits menu alone improved the mixed test macro recall from 36.69% to 38.67% as an extra question; other menus traded mixed recall for coverage of specific profiles. Keep the ten-question public quiz unchanged. Next, test a routing rule that chooses among menus without knowing the intended profile, develop evidence for the remaining misses, and audit question wording with respondents before using a new menu for scoring.
 
 Of the 107 labels, 26 received zero top-five credit in the mixed test. This does not establish that they are unreachable. The 428 cases include only two distinct primary pairings per profile before varying response style. Small samples and repeated scripts make large per-label swings easy. For example, reducing the empirical boost dropped Scientific Spirituality from 83.33% to 8.33% across just six appearances. Investigate direct questions before replacing the proxy.
 
@@ -50,6 +52,7 @@ From the repository root with Node 24, run
 node v3/build-pages.mjs
 node v3/experiment/mirror/check.mjs
 node v3/experiment/mirror/run.mjs
+node v3/experiment/mirror/coverage.mjs
 ```
 
 The check compares all 107 live scores on each of 428 generated paths with the built app, checks local dimension isolation, and exercises skip, uncertainty, AI and duplicate evidence. The runner reproduces the fixed replay and regenerates the report. It uses the current generated cohorts rather than copying the older BENCHMARK.md totals. Treat these as exploratory comparisons. The historical test split has been examined before, and the coverage experiments followed the first analysis. The 1,708 training examples, 427 validation cases and 428 test cases share a synthetic authoring process. No human accuracy or probabilities follow from these numbers.

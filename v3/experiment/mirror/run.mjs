@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {app,sets} from '../../tests/cohort.mjs';
-import {personas} from '../../tests/personas.mjs';
+import {single} from './scripts.mjs';
 import {evaluate,summary} from '../metrics.mjs';
 import {model,id} from './model.mjs';
 const settings=JSON.parse(readFileSync(new URL('../selected.json',import.meta.url)));
@@ -15,21 +15,6 @@ assert.deepEqual(fixed.map(x=>x[0]),Object.keys(replay));
 const read=(path,o)=>Object.fromEntries(score(path,o).map(r=>[r.id,r.score]));
 const baseline=read(fixed,{});
 assert.deepEqual([id.red,id.poem,id.analyst].map(k=>baseline[k].toFixed(2)),['36.62','12.74','26.67']);
-function script(v){
-  const answers={};
-  for(const token of personas[v.id].split(' ')){
-    let [k,a]=token.split(':');
-    if(/^[+-]/.test(k)){
-      a=k[0]==='+'?'yes':'no';k=k.slice(1);if(!app.pool.has(k))k='ask-'+k;
-    }else if(!a){
-      a=k;const qs=[...app.pool.values()].filter(q=>q.branches.has(a));
-      assert.equal(qs.length,1);k=qs[0].id;
-    }
-    answers[k]=a;
-  }
-  return {answers,labels:[{id:v.id,grade:1}]};
-}
-const single=app.views.map(script);
 const combined={empirical:true,directAI:true,cap:1.25,pair:.5};
 const variants={live:{},empirical:{empirical:true},directAI:{directAI:true},cap:{cap:1.25},noBonus:{rarity:0},halfPair:{pair:.5},onePair:{pair:0},neutralUnsure:{neutral:true},combined,final:{final:true},both:{...combined,final:true},cover1:{cover:1},cover3:{cover:3},coverNeutral:{cover:3,neutral:true}};
 const results={};
