@@ -96,7 +96,7 @@ if(n===10){
 if(a==='unsure'||a==='skip'){
  const doubt=a==='unsure'
  const lines=doubt?['Perfectly reasonable.','Oh, you too?','Can I tell you something? I’ve taken this quiz 46 times.','I keep hoping I’ll recognize myself in one of these constellations.','Sometimes I wonder if I made this whole thing just to find someone else who doesn’t know.','I’m starting to look forward to your answers.','I drew a little heart in the margin. That’s new.','I wish I’d written more questions.']:
- ['We can skip that one.','Between us, I never liked that question either.','Who writes these things? Actually, I know who.','I asked the writers for shorter questions. They sent me a survey.','They asked for my feedback. I picked “Skip.”','I’m keeping a list for the next meeting.','They’ve stopped inviting me to the meetings.','I’ve still got a key.']
+ ['Oh, sure, yeah, of course, we can skip that one.','Between us, I never liked that question either.','Who writes these things? Actually, I know who.','I asked the writers for shorter questions. They sent me a survey.','They asked for my feedback. I picked “Skip.”','I’m keeping a list for the next meeting.','They’ve stopped inviting me to the meetings.','I’ve still got a key.']
  const expression=doubt?(hits===3?'embarrassed':hits===5?'touched':hits<2?'':hits===2?'shy':hits<5?'blush':'smitten'):(hits<2?'':hits===2?'sideeye':hits<5?'whisper':'wink')
  const line=previous===5?'…I’m going to need a bigger pencil.':(lines[hits-1]||'')
  return say([line,n===9?'One more. Take your time.':''].filter(Boolean).join(' '),expression)
