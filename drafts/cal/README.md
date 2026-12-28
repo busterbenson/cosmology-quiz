@@ -25,6 +25,8 @@ Please leave production untouched.
 
 [Play the private prototype](https://cosmology-twelve-bb-27.busterbenson.chatgpt.site/sky.html) · [Compare expressions](https://cosmology-twelve-bb-27.busterbenson.chatgpt.site/sky.html#calm) · [Run locally](#run-locally)
 
+[Playtest and scoring diagnosis](PLAYTEST-2026-12-27.md) · Ten answers, intended meanings and fixed-path scoring experiments.
+
 ### What the player experiences
 
 - **“107 cosmologies. Which ones feel like home?”** People can recognize themselves in several. Use “cosmologies” throughout. Let people explore before answering. Keep one continuous dark page with the sky on the left, above the conversation on mobile. Leave the stars in place so people can learn their way around.
