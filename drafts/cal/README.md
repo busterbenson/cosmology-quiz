@@ -1,6 +1,36 @@
-# Cal the Cosmechanic • December 27, 2026
+# Integrating Cal the Cosmechanic
 
-This draft preserves the two homepage galleries, the atlas and the playable Cal prototype. It uses the 107 cosmologies and adaptive quiz from the v3-foundation branch. It has no production route.
+**Start here.** Bring the conversation, the interactive sky and the short ending into the current quiz. Keep its adaptive questions, scoring and field guide. Work on a draft. The email change is for review only. Leave production untouched.
+
+[Play the private prototype](https://cosmology-twelve-bb-27.busterbenson.chatgpt.site/sky.html) · [Compare expressions](https://cosmology-twelve-bb-27.busterbenson.chatgpt.site/sky.html#calm) · [Run locally](#run-locally)
+
+### What the player experiences
+
+- **“107 cosmologies. Which ones feel like home?”** People can recognize themselves in several. Use “cosmologies” throughout. Let people explore before answering. Keep one continuous dark page with the sky on the left, above the conversation on mobile. Leave the stars in place so people can learn their way around.
+- **A conversation you can revise.** Put ← Back beside the question count. Restore the previous selection, including multiple choices. “Our conversation” lets you revisit any answer. Explain that revising clears later turns because the next question depends on earlier answers. Recompute the sky and Cal’s reactions from the revised history.
+- **Show what changed.** Reply animates the affected stars. “Replay star changes” belongs below the sky and repeats only the animation. A tap on a star reveals its description and a way into the field guide.
+- **Keep the first ending short.** Cal gets one closing line. Show “Which feel like home?”, the strongest matches with short descriptions, and **See full results**. Preserve ties. Highlight the same selection in the list and sky. Tapping a row returns to the sky. Exploring outside the list leaves the ranking intact. If nothing rose above baseline, show the open sky and offer revision.
+
+### How to write Cal
+
+**Night Owl Cal** (the purple night-shift look) hosts at every hour. He greets you with direct eye contact. Keep the other looks in the workshop. [sky.mjs](sky.mjs) draws 24 SVG expressions. [logic.mjs](logic.mjs) chooses his lines and poses from answer history. No model call is needed. His opinions never change the score.
+
+Cal can maintain a universe but can’t settle on a belief. He envies certainty and does his arithmetic in pencil. Let a compliment turn into a tiny confession. A callback should refer to something the player actually said. Read each line aloud once. If the joke needs explaining, cut it.
+
+| What happens | What Cal notices |
+| --- | --- |
+| Ordinary answers | Start encouraging. Describe visible trends, avoid early winners and lists of unfamiliar names. Let a real reversal force him to reach for the eraser. Reserve escalating panic and the rare uncensored outburst for large late shifts. Land gently on turns nine and ten. |
+| “I’m not sure” | He finds a kindred spirit. “Oh, you too?” is Shy, a small warm smile. Blushing comes later with eye contact. Let him get fond of you. End with Touched and “Can I be honest? I feel like I found a kindred spirit.” |
+| Skip | He takes your side against the writers. “They asked for my feedback. I picked ‘Skip.’” sets up his notes for a meeting he no longer gets invited to. Keep gossip fictional. |
+| Both | Count them separately. With at least three of each, he offers to write questions together. Neither needs a report that nothing changed. |
+
+### Integration boundary
+
+Use [sky.mjs](sky.mjs) and [sky.css](sky.css) as references alongside [the current quiz](../../v3/site/quiz.mjs). Keep the galleries out of the player flow. The prototype opens the existing results page with match IDs and encoded star levels in the URL fragment. Anyone with that URL can see the chart. It carries no individual answers. When integrating in the same app, prefer passing the existing quiz state to the full results view so answer details survive.
+
+**Download works on the existing shared view. Email is draft-only.** [keepsake.mjs](../../v3/site/keepsake.mjs) recognizes the extra `~cal` marker and reuses the opt-in form. Test against the draft build before release. No email was sent. Check mobile and desktop, star ↔ list selection, Back and revision, all skips, all unsure, alternating answers, and an ordinary finish.
+
+## Run locally
 
 From the repository root, use Node 20+ and Python 3.
 
