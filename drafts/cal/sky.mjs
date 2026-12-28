@@ -127,7 +127,6 @@ const dots=sky.querySelectorAll('g'),edges=sky.querySelectorAll('line')
 let current=stars.map(()=>1)
 function clearPulse(){
 sky.querySelectorAll('.wave').forEach(e=>e.remove())
-$('replay')?.remove()
 }
 function pulse(delta){
 sky.querySelectorAll('.wave').forEach(e=>e.remove())
@@ -200,13 +199,7 @@ if([2,5].includes(path.length)&&up+down){
  note.innerHTML='Brighter than at the start &nbsp; '+(old!==now?'<s>'+old+'</s> &nbsp; '+old+(now>old?' + ':' − ')+Math.abs(now-old)+' = ':'')+'<b>'+now+'</b>'
  $('speech').append(note)
 }
-if(up+down){
-const b=document.createElement('button')
-b.id='replay';b.textContent='↻ Replay last answer'
-b.onclick=()=>{scrollTo(0,0);pulse(delta)}
-$('host').after(b)
-if(animate)pulse(delta)
-}
+if(animate&&(up+down))pulse(delta)
 }
 if(!q){
 document.body.className=''
@@ -215,7 +208,7 @@ turn.innerHTML='<small>YOUR CONSTELLATION</small><h2>'+ (matches.length?'Which f
 turn.querySelectorAll('.match').forEach(b=>b.onclick=()=>{entry(+b.dataset.j);$('space').scrollIntoView({block:'start'})})
 $('again').onclick=welcome;$('back').onclick=()=>revise(path.length-1);return}
 let special=q.multi?['none','unsure','skip']:['unsure','skip'],options=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))]
-turn.innerHTML=`<small>QUESTION ${path.length+1} / 10</small><h2>${esc(q.text)}</h2>${q.multi?'<small>Pick as many as you like.</small>':''}${q.note?'<details><summary>A little context</summary>'+esc(q.note)+'</details>':''}<form>${options.map(o=>`<label><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${o.id}" ${saved.includes(o.id)?'checked':''}>${esc(o.text)}</label>`).join('')}<nav><button type="button" id="back">← Back</button><button disabled class="go">${path.length===9?'See my constellation':'Reply'} →</button></nav></form>`
+turn.innerHTML=`<div style="display:flex;align-items:center;gap:16px"><button type="button" id="back" style="min-height:38px;font-size:14px;color:var(--gold)">← Back</button><small>Question ${path.length+1} of 10</small></div><h2>${esc(q.text)}</h2>${q.multi?'<small>Pick as many as you like.</small>':''}${q.note?'<details><summary>A little context</summary>'+esc(q.note)+'</details>':''}<form>${options.map(o=>`<label><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${o.id}" ${saved.includes(o.id)?'checked':''}>${esc(o.text)}</label>`).join('')}<nav style="justify-content:flex-end"><button disabled class="go">${path.length===9?'See my constellation':'Reply'} →</button></nav></form>`
 $('back').onclick=()=>path.length?revise(path.length-1):welcome()
 let form=turn.querySelector('form'),inputs=[...form.querySelectorAll('input')],draft=null
 function preview(target){
