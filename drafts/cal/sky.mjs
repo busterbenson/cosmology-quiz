@@ -28,13 +28,14 @@ if(i===4)body=`<g stroke="${ink}" stroke-linejoin="round" stroke-width="3">
 <path d="M-30 -27Q-14 -62 20 -44L33 -24Q0 -34 -30 -27Z" fill="#7461b5"/>
 <path d="M-21 -31Q-5 -52 14 -44" stroke="#c5b6ff" fill="none"/>
 <path d="M-48 -10L-54 -32M48 -10L53 -32" stroke="#ffbf6a" stroke-width="5" stroke-linecap="round"/></g>`
-const shy=m==='shy'&&[1,3,4].includes(i)
+const isCal=[1,3,4].includes(i)
+const shy=m==='shy'&&isCal
 const warm=['shy','blush','smitten'].includes(m),secret=['sideeye','whisper','wink'].includes(m)
 const aside=m==="sideeye",hush=m==="whisper"
 const bashful=m==="blush"||m==="smitten"
 const tilt=({baffled:15,intrigued:13,envious:6,embarrassed:13,giggle:-6,touched:6,wistful:-9,relief:7,blush:6,smitten:-8,sideeye:6,whisper:-11,thinking:-11,doubt:13,smug:-10,awe:5,sleepy:5,sheepish:10})[m]??(warm?9:secret?-10:stress*-5)
 const calm=m===''&&[1,3,4].includes(i)
-const [dx,dy]=({wink:[1,0],blush:[0,-7],smitten:[0,-6],thinking:[6,-7],doubt:[-7,1],awe:[0,-2],sheepish:[-5,5]})[m]??[secret?8:warm?4:stress*3-5,warm?6:secret?-3:stress*3-1]
+const [dx,dy]=({wink:[1,0],blush:[0,isCal?-2:-7],smitten:[0,isCal?-2.5:-6],thinking:[6,-7],doubt:[-7,1],awe:[0,-2],sheepish:[-5,5]})[m]??[secret?8:warm?4:stress*3-5,warm?6:secret?-3:stress*3-1]
 const eyes=[-1,1].map(j=>{
 const x=j*17
 if(m==='giggle')return `<path d="M${x-j*12} 2l${j*21} -10M${x-j*12} 2l${j*20} 5" stroke="${ink}" stroke-width="5" stroke-linecap="round" fill="none"/>`
@@ -81,6 +82,9 @@ if(i===3&&(aside||hush||m==="wink"))body=body.replace('height="49"','height="45"
 const mouth=shy?'M-5 23q5 2 10 -1':({sideeye:'M-18 24q10 4 20 -3',whisper:'M-17 20Q-11 28 5 23Q-9 34 -17 20Z',blush:'M-6 27q6 5 12 -1',smitten:'M-8 25q8 9 16 0',wink:'M-8 24q10 7 21 -3'})[m]??lip[m]??(m==='whisper'?'M-1 19q8 -6 11 2q-4 8 -11 -2':secret?'M-7 24q15 2 21 -8':warm?'M-10 21q10 12 20 0':'M-8 24q8 '+(6-stress*7)+' 16 0')
 const hand=m==='whisper'?`<g transform="translate(-6 2) rotate(-22 19 23)"><rect x="10" y="9" width="19" height="32" rx="9" fill="${c}" stroke="${ink}" stroke-width="2.5"/><path d="M16 11v11M22 11v10" stroke="${ink}" stroke-width="2"/></g>`:''
 const brow=shy?'M-31 -16Q-18 -15 -8 -22M8 -22Q18 -15 31 -16':calm?'M-29 -19Q-20 -24 -10 -20M10 -20Q20 -24 29 -19':({baffled:'M-36 -18Q-21 -32 -7 -23M4 -15l26 5',intrigued:'M-33 -22Q-23 -34 -7 -23M6 -15Q19 -20 31 -16',sheepish:'M-32 -15Q-17 -13 -7 -23M7 -23Q17 -13 31 -15',envious:'M-32 -13L-6 -18M6 -10Q20 -24 31 -18',embarrassed:'M-30 -13Q-16 -13 -9 -21M8 -21Q18 -13 31 -13',giggle:'M-30 -14q11 -8 21 0M10 -14q10 -8 20 0',touched:'M-31 -18Q-18 -17 -9 -25M9 -25Q21 -17 31 -18',wistful:'M-33 -17Q-18 -18 -11 -24M6 -24Q16 -18 29 -19'})[m]??(m==='relief'?'M-32 -16Q-16 -17 -9 -25M8 -25Q18 -16 32 -17':m==='smug'?'M-33 -12L-5 -9 M4 -14Q19 -28 33 -14':m==='sleepy'?'M-33 -15Q-17 -15 -9 -23M8 -24Q15 -17 32 -16':bashful?'M-31 -19Q-19 -19 -10 -26M10 -26Q19 -19 31 -19':aside?'M-39 -15L-16 -12M-2 -17Q12 -30 25 -17':hush?'M-35 -20Q-24 -29 -8 -19M2 -14L28 -19':`M5 ${-21-stress*3}q14 ${secret?-14:-9} 25 0`)
+// Let the head hide the shoulder and most of the bent arm.
+const scratch=m==='sheepish'&&isCal
+if(scratch) body=`<path d="M19 21Q62 26 48 -12L58 -16C76 17 61 41 19 35Z" stroke="${ink}" stroke-width="3" fill="${c}"/>`+body
 const prop={
 baffled:'<g transform="translate(48 18) rotate(-17)" stroke="#17142d" stroke-width="2"><path d="M-4 -20L0 -32L4 -20V28H-4Z" fill="#ffca59"/><path d="M-4 20H4V28H-4Z" fill="#fb92a6"/><circle cy="9" r="9" fill="#ffd89b"/></g><path d="M44 -33l6 -10m0 17l12 -6" stroke="#ffe79a" stroke-width="4" stroke-linecap="round"/>',
 intrigued:`<g stroke="${ink}" stroke-width="3" fill="${c}"><path d="M14 44Q6 41 3 33Q0 26 9 27L22 30L27 14Q30 7 36 12Q39 14 36 23L31 39Q27 49 14 44Z"/><path d="M6 36l11 2" fill="none"/></g><path d="M-49 -35l-9 -6m17 -2l-4 -11" stroke="#ffe68d" stroke-width="4" stroke-linecap="round"/>`,
@@ -94,7 +98,7 @@ delight:'<path d="M48 -25l10 -9m-6 19l14 -3M-54 -20l-10 -7" stroke="#ffda90" str
 relief:`<style>@media(prefers-reduced-motion:no-preference){.calPuff{animation:calBreath 1.2s ease-out both}.calDrop{animation:calSlide .9s ease-out both}@keyframes calBreath{0%{opacity:0;transform:translate(-4px,-2px) scale(.55)}55%{opacity:1;transform:translate(3px,1px)}100%{transform:none}}@keyframes calSlide{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}}</style>
 <g class="calDrop"><path d="M-46 -36Q-66 -12 -50 -10Q-36 -9 -46 -36Z" fill="#8fe9ff" stroke="${ink}" stroke-width="2"/><path d="M-52 -17l2 -5" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
 <g class="calPuff" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18Q27 18 36 16C43 4 54 8 54 15C68 11 71 30 58 31C54 43 39 38 38 31Z" fill="#d6f5ff" stroke="#365471" stroke-width="2"/><path d="M34 22l10 -1m-7 4l8 2" fill="none" stroke="#83b8ce" stroke-width="2"/></g>`,
-sheepish:`<g stroke="${ink}" stroke-width="3" stroke-linecap="round" fill="${c}"><path d="M37 31Q65 29 49 -6L56 -14Q78 28 44 42Z"/><rect x="37" y="-26" width="23" height="26" rx="10" transform="rotate(-22 48 -13)"/><path d="M42 -22l4 9m3 -12l4 9M-3 24v5M4 24v5" stroke-width="2"/></g><path d="M-46 -38Q-61 -17 -46 -17Q-32 -17 -46 -38" fill="#9ce7ff" stroke="${ink}" stroke-width="2"/>`
+sheepish:scratch?`<g stroke="${ink}" stroke-width="2.7" stroke-linecap="round" fill="${c}"><path d="M51 -1Q43 0 40 -6L35 -15C32 -21 38 -24 42 -19L39 -24C37 -30 44 -31 47 -26L49 -23C48 -29 54 -30 57 -25Q65 -15 62 -5"/><path d="M42 -19L46 -13M49 -23L53 -17M-3 24v5M4 24v5" stroke-width="2"/><path d="M-46 -38Q-61 -17 -46 -17Q-32 -17 -46 -38" fill="#9ce7ff"/></g>`:`<g stroke="${ink}" stroke-width="3" stroke-linecap="round" fill="${c}"><path d="M37 31Q65 29 49 -6L56 -14Q78 28 44 42Z"/><rect x="37" y="-26" width="23" height="26" rx="10" transform="rotate(-22 48 -13)"/><path d="M42 -22l4 9m3 -12l4 9M-3 24v5M4 24v5" stroke-width="2"/></g><path d="M-46 -38Q-61 -17 -46 -17Q-32 -17 -46 -38" fill="#9ce7ff" stroke="${ink}" stroke-width="2"/>`
 }[m]||''
 const tuck=shy?'translate(0 11) scale(.82) ':''
 return `<svg viewBox="-73 -73 146 146" aria-hidden="true"><g transform="${tuck}translate(0 ${bashful?5:0}) rotate(${tilt})">${body}${cheeks}${heart}<g transform="translate(0 ${shy?0:bashful?(i===3?-1:2):m==='smug'?-7:-4})">${eyes}<path d="${brow}" stroke="${ink}" stroke-width="4" fill="none"/></g><path d="${mouth}" fill="${m==='sheepish'?cream:'none'}" stroke="${ink}" stroke-width="${m==='smug'?4:3}" stroke-linecap="round"/>${hand}${prop}<path class="sweat" d="M48 -39q-15 22 0 21q14 0 0 -21" fill="#9ce7ff"/><g class="tool"${shy?' transform="translate(14 -2) rotate(-12 -41 37)"':''}><path d="M-34 51L-53 13" stroke="#c2c5de" stroke-width="8"/><path d="M-65 2Q-69 25 -50 20Q-33 13 -48 -2L-48 9L-57 12Z" fill="#c2c5de"/><circle cx="-41" cy="37" r="10" fill="${c}" stroke="${ink}" stroke-width="2"/></g></g></svg>`}
