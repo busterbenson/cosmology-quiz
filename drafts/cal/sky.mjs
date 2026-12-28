@@ -126,6 +126,7 @@ sky.innerHTML=Array.from({length:530},()=>`<circle cx="${600*r()}" cy="${600*r()
 const dots=sky.querySelectorAll('g'),edges=sky.querySelectorAll('line')
 let current=stars.map(()=>1)
 function clearPulse(){
+$('replay')?.remove()
 sky.querySelectorAll('.wave').forEach(e=>e.remove())
 }
 function pulse(delta){
@@ -188,7 +189,7 @@ function draw(saved=[],animate=false){
 document.body.className='play';$('historyBtn').hidden=!path.length
 let s=scores(path),top=sorted(s),q=next(path)
 update(s)
-speak(...(path.length?react(path,q?.id):['','You take your time. I’ll keep score. In pencil.']))
+speak(...(path.length?react(path,q?.id):['','Take your time. I’ll keep score. Don’t worry, you can change your answers later if you change your mind.']))
 scrollTo(0,0)
 if(path.length){
 const {delta,up,down,before,after}=change(path)
@@ -199,7 +200,20 @@ if([2,5].includes(path.length)&&up+down){
  note.innerHTML='Brighter than at the start &nbsp; '+(old!==now?'<s>'+old+'</s> &nbsp; '+old+(now>old?' + ':' − ')+Math.abs(now-old)+' = ':'')+'<b>'+now+'</b>'
  $('speech').append(note)
 }
-if(animate&&(up+down))pulse(delta)
+if(up+down){
+ const replay=document.createElement('button')
+ replay.type='button'
+ replay.id='replay'
+ replay.textContent='↻ Replay star changes'
+ replay.setAttribute('aria-label','Replay how the last answer changed the stars')
+ replay.style.cssText='margin:0 auto;min-height:40px;padding:0 10px'
+ replay.onclick=()=>{
+  sky.scrollIntoView({block:'nearest'})
+  pulse(delta)
+ }
+ sky.after(replay)
+ if(animate)pulse(delta)
+}
 }
 if(!q){
 document.body.className=''
