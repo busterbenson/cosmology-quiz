@@ -1,32 +1,35 @@
-import {preview} from './atlas.mjs';
-import {reader} from './affinity.mjs';
+import {start} from './cal.mjs';
+import {engine} from './logic.mjs';
 import {actions,wire,restore,gift} from "./keepsake.mjs";
 import {portrait} from "./portrait.mjs";
-import {interview,limit} from './interview.mjs';
-import {withCoverage} from './coverage.mjs';
-import {information} from './experiment/information.mjs';
-import {scorer} from './experiment/scoring.mjs';
 import {voices} from './voices.mjs';
 const root=document.querySelector('#quiz');
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-async function start(){
+
+const $=id=>document.getElementById(id);
+function classic(on){
+  $('classic').media=on?'all':'not all';
+  $('calstyle').media=on?'not all':'all';
+  $('classicView').hidden=!on;
+  $('player').hidden=on;
+  window.scrollTo(0,0);
+}
+async function boot(){
   const r=await fetch('./bank.json');
   if(!r.ok)throw Error('Missing quiz data');
-  const {data,train,route,params}=await r.json();
-  const app=interview(withCoverage(data)),rank=information(app,train),score=scorer(app);
-  let path=[];
-  const begin=document.querySelector('#begin');
-  begin.disabled=false;begin.textContent='Take the quiz →';begin.onclick=draw;
-  await restore(root,app.views,escape);
-  const home=root.querySelector('#home');
-  if(home?.querySelector)preview(home,reader(home,app.views,null,escape,[],undefined,true));
-  function show(html){
-    root.innerHTML=html;root.focus();window.scrollTo(0,0);
-    const back=root.querySelector('#back');
-    if(back)back.onclick=()=>{path.pop();draw();};
+  const game=engine(await r.json()),{app}=game;
+  if(/^#(atlas$|matches=|sky=|withdraw=)/.test(location.hash)){
+    classic(true);
+    return restore(root,app.views,escape);
   }
-  function finish(){
-    const all=score(path,params).map((r,i)=>({...r,i}));
+  let previous;
+  start(game,finish);
+  function finish(path){
+    classic(true);
+    root.focus();
+    if(previous===path)return;
+    previous=path;
+    const all=game.scores(path).map((score,i)=>({id:app.views[i].id,score,i}));
     const rows=all.filter(r=>r.score>1)
       .sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
     const matches=rows.filter((r,i)=>i<5||r.score===rows[4]?.score);
@@ -48,12 +51,16 @@ async function start(){
     }).join('');
     const report='<details class="action"><summary>How I answered</summary>'+portrait(app,path,rows,escape)+
       '<button id="save" class="secondary">Save a private copy</button><p>A text file with your answers and matches.</p></details>';
-    const nav='<nav><button class="secondary" id="back">Back to questions</button><button class="secondary" id="reset">Start over</button></nav>';
+    function show(html){
+      root.innerHTML=html;
+      root.querySelector('#returnSky').onclick=()=>{classic(false);$('full').focus();};
+    }
+    const nav='<nav><button class="secondary" id="returnSky">Back to my sky</button><button class="secondary" id="reset">Start over</button></nav>';
     let favorite=null;
     if(picked.length){
       const close=matches.length>1&&matches[0].score/matches[1].score<=1.1;
-      show('<section id="choose"><small>YOUR MATCHES</small><h1>Which feels most like you?</h1><p>'+(close?'It’s practically a tie. ':'')+'Pick a favorite to circle in gold. The others stay on your map.</p>'+
-        '<form id="centers">'+cards+'<div class="dock"><button id="make" disabled>See my constellation →</button><button type="button" id="blend" class="secondary">No favorite</button></div></form></section>'+
+      show('<section id="choose"><small>YOUR MATCHES</small><h1>Circle a favorite?</h1><p>'+(close?'It’s practically a tie. ':'')+'You can leave the whole constellation as it is.</p>'+
+        '<form id="centers">'+cards+'<div class="dock"><button id="make" disabled>Make my keepsake →</button><button type="button" id="blend" class="secondary">Keep them all</button></div></form></section>'+
         '<section id="result" hidden><div id="gift"></div>'+report+actions()+'</section>'+nav);
       const form=root.querySelector('#centers');
       const swap=done=>{
@@ -90,36 +97,12 @@ async function start(){
       link.download='my-constellation.txt';link.click();
       setTimeout(()=>URL.revokeObjectURL(link.href),30000);
     };
-    root.querySelector('#reset').onclick=()=>{path=[];draw();};
-  }
-  function draw(){
-    const q=path.length<limit?rank(path,'auto',route.cost,route.match).find(x=>x.merit>0)?.q:null;
-    if(!q)return finish();
-    const special=q.multi?['none','unsure','skip']:['unsure','skip'];
-    const choices=[...q.options,...special.map(id=>({id,text:q.branches.get(id).label}))];
-    show('<small>QUESTION '+(path.length+1)+' / '+limit+'</small><progress max="10" value="'+(path.length+1)+'"></progress><h1>'+escape(q.text)+'</h1>'+
-      (q.multi||q.note?'<p>'+(q.multi?'Pick as many as you like. ':'')+escape(q.note||'')+'</p>':'')+'<form>'+
-      choices.map(o=>'<label><input type="'+(q.multi?'checkbox':'radio')+'" name="choice" value="'+escape(o.id)+'">'+escape(o.text)+'</label>').join('')+
-      '<p><small>“I’m not sure” counts as an answer. Skipping doesn’t.</small></p><nav>'+
-      (path.length?'<button type="button" id="back" class="secondary">Back</button>':'')+
-      '<button disabled type="submit">'+(path.length===limit-1?'See my matches':'Continue →')+'</button></nav></form>');
-    const form=root.querySelector('form'),inputs=[...form.querySelectorAll('[name=choice]')];
-    let code;
-    form.onchange=({target})=>{
-      if(target.name!=='choice')return;
-      if(target.checked)for(const input of inputs){
-        if(input!==target&&(special.includes(input.value)||special.includes(target.value)))input.checked=false;
-      }
-      const selected=inputs.filter(i=>i.checked).map(i=>i.value);
-      code=selected.length?app.answer(q.id,selected):null;
-      form.querySelector('[type=submit]').disabled=!code;
-    };
-    form.onsubmit=e=>{
-      e.preventDefault();
-      if(!code)return;
-      path=app.record(path,q,code);draw();
-    };
+    root.querySelector('#reset').onclick=()=>location.reload();
   }
 }
-start().catch(()=>{root.textContent='The quiz could not load. Please refresh to try again.';});
-window.addEventListener?.('hashchange',()=>location.reload());
+boot().catch(err=>{
+  console.error(err);
+  classic(true);
+  root.textContent='The quiz could not load. Please refresh to try again.';
+});
+window.addEventListener('hashchange',()=>location.reload());

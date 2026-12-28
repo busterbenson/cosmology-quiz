@@ -8,33 +8,37 @@ with sync_playwright() as driver:
         errors=[]
         page.on('pageerror',lambda err:errors.append(err))
         page.goto('http://127.0.0.1:8113/')
-        page.wait_for_selector('.starmap svg')
-        assert page.locator('.sun').count()==107
+        page.wait_for_selector('#read')
+        assert page.locator('#sky g').count()==107
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
-        before=page.locator('.example small').inner_text()
-        page.click('[aria-label="Next star"]')
-        assert page.locator('.example small').inner_text()!=before
-        page.click('.example')
-        assert page.locator('dialog').is_visible()
-        page.click('[aria-label="Close details"]')
-        page.click('#begin',timeout=5000)
+        page.click('#read')
+        assert page.locator('dialog[open]').is_visible()
+        page.keyboard.press('Escape')
+        page.click('#turn .go')
         for turn in range(10):
-            assert page.locator('progress').get_attribute('value')==str(turn+1)
+            assert f'Question {turn+1} of 10' in page.inner_text('#turn')
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
             if turn==1:
                 page.click('#back')
-                page.locator('input[name=choice]').first.check()
-                page.click('button[type=submit]')
-            page.locator('input[name=choice]').first.check()
-            assert page.locator('[name=cue]').count()==0
-            page.click('button[type=submit]')
-        assert page.locator('article').count()>0
-        page.locator('summary').first.click()
-        page.click('#reset')
+                assert page.locator('#turn input').first.is_checked()
+                page.click('#turn .go')
+            page.locator('#turn input').first.check()
+            page.click('#turn .go')
+        page.locator('#results .match').first.click()
+        assert page.locator('#results [aria-current=true] b').inner_text() in page.inner_text('#read')
+        page.click('#historyBtn')
+        page.locator('#log p button').first.click()
+        page.click('#turn .go')
+        page.click('#full')
+        page.click('#blend')
+        assert page.is_visible('#copyLink')
+        page.click('#returnSky')
+        page.click('#again')
+        page.click('#turn .go')
         for _ in range(10):
             page.check('[value=skip]')
-            page.click('button[type=submit]')
-        assert page.locator('article').count()==0
+            page.click('#turn .go')
+        assert 'Still an open sky' in page.inner_text('#turn')
         assert not errors,errors
         print(width,'OK')
     browser.close()
