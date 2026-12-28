@@ -1,5 +1,26 @@
 # Integrating Cal the Cosmechanic
 
+## Copy this note into the integration session
+
+```text
+Please integrate the Cal prototype into the current Cosmology Quiz.
+Start with drafts/cal/README.md on the drafts/cal-cosmechanic branch
+of busterbenson/cosmology-quiz. It explains the decisions and how to
+run the prototype.
+
+Keep Night Owl Cal as the default at all hours. Preserve his expressions,
+voice and different reactions to uncertainty, skipped questions and
+changes in the stars. Keep the adaptive questions, scoring and field guide.
+
+Preserve the interactive sky, Back and the ability to revise earlier
+answers from Our conversation. Keep the ending short, with the star
+and match selections in sync. Put download and email behind See full results.
+
+Use the prototype as a reference and adapt the implementation as needed.
+Keep all changes in draft for review, including the email form.
+Please leave production untouched.
+```
+
 **Start here.** Bring the conversation, the interactive sky and the short ending into the current quiz. Keep its adaptive questions, scoring and field guide. Work on a draft. The email change is for review only. Leave production untouched.
 
 [Play the private prototype](https://cosmology-twelve-bb-27.busterbenson.chatgpt.site/sky.html) · [Compare expressions](https://cosmology-twelve-bb-27.busterbenson.chatgpt.site/sky.html#calm) · [Run locally](#run-locally)
