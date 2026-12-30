@@ -1,0 +1,75 @@
+[
+  {
+    "id": "matter-energy",
+    "text": "Are matter and energy basic ingredients of reality, even if other things are just as basic?",
+    "feature_id": "physical",
+    "answers": [
+      "yes",
+      "no",
+      "unsure",
+      "skip"
+    ],
+    "status": "audit"
+  },
+  {
+    "id": "only-one-god",
+    "text": "Do you believe there’s one and only one God?",
+    "feature_id": "one-god",
+    "answers": [
+      "yes",
+      "no",
+      "unsure",
+      "skip"
+    ],
+    "status": "audit"
+  },
+  {
+    "id": "experience-teaching",
+    "text": "If a spiritual teaching went against your own experience, would you trust your experience more?",
+    "feature_id": "experience",
+    "answers": [
+      "yes",
+      "no",
+      "unsure",
+      "skip"
+    ],
+    "status": "audit"
+  },
+  {
+    "id": "cosmic-purpose",
+    "text": "Does the universe have a purpose of its own?",
+    "feature_id": "purpose",
+    "answers": [
+      "yes",
+      "no",
+      "unsure",
+      "skip"
+    ],
+    "status": "audit"
+  },
+  {
+    "id": "rain",
+    "text": "Could any of these make rain more likely—praying for it, trying to manifest it, dancing for it, or simply willing it to happen?",
+    "feature_id": "rain",
+    "answers": [
+      "yes",
+      "no",
+      "unsure",
+      "skip"
+    ],
+    "status": "audit"
+  },
+  {
+    "id": "simulated-world",
+    "text": "Is the world we live in a simulation?",
+    "feature_id": "simulation",
+    "answers": [
+      "yes",
+      "no",
+      "unsure",
+      "skip"
+    ],
+    "status": "audit"
+  }
+]
+

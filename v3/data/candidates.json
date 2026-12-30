@@ -1,0 +1,2473 @@
+[
+  {
+    "feature": {
+      "id": "natural-spirituality",
+      "name": "Spiritual life without the supernatural",
+      "claim": "Could spiritual meaning survive without supernatural beliefs? Skip if spiritual life does not apply. Let respondents define supernatural.",
+      "domain": "Practice",
+      "related": [
+        "sacred-nature",
+        "spirit-messages"
+      ],
+      "refs": [
+        "nat",
+        "spir"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-natural-spirituality",
+      "text": "If you ruled out the supernatural, would the heart of your spiritual life still make sense to you?",
+      "feature_id": "natural-spirituality",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_34d044f1db": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile grounds spiritual meaning or practice in natural processes without requiring supernatural beliefs."
+      },
+      "view_d6c3b1ef5b": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile grounds spiritual meaning or practice in natural processes without requiring supernatural beliefs."
+      },
+      "view_67ebd8d028": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile grounds spiritual meaning or practice in natural processes without requiring supernatural beliefs."
+      },
+      "view_ad459614b9": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile grounds spiritual meaning or practice in natural processes without requiring supernatural beliefs."
+      },
+      "view_f4c00f6b1c": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile grounds spiritual meaning or practice in natural processes without requiring supernatural beliefs."
+      },
+      "view_2f53702b70": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile grounds spiritual meaning or practice in natural processes without requiring supernatural beliefs."
+      },
+      "view_576178c210": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Practical or lived value can stand on its own. The profile does not explicitly reject supernatural commitments."
+      },
+      "view_adfac47883": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Practical or lived value can stand on its own. The profile does not explicitly reject supernatural commitments."
+      },
+      "view_12aefa8ab4": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Practical or lived value can stand on its own. The profile does not explicitly reject supernatural commitments."
+      },
+      "humanism": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Practical or lived value can stand on its own. The profile does not explicitly reject supernatural commitments."
+      },
+      "view_c2e1f50995": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Actual guidance or causation by spiritual agents matters. These agents might be understood as natural."
+      },
+      "view_731bc3b23d": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Actual guidance or causation by spiritual agents matters. These agents might be understood as natural."
+      },
+      "view_f69972c214": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Actual guidance or causation by spiritual agents matters. These agents might be understood as natural."
+      },
+      "view_143e07ef78": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_c661ecba66": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_0e15403050": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_7884ea1073": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_b1f8ae5ed8": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_ec868f0c80": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_6343117ae0": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_e9fa319353": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_da18c08275": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_1e67503e51": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_e9003ab2c7": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with spiritual beings or realms matter. Their classification as supernatural is uncertain."
+      },
+      "view_1d26d70b43": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "The practice allows several interpretations of what counts as natural."
+      },
+      "view_79eba3a02f": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "The practice allows several interpretations of what counts as natural."
+      },
+      "view_981b63126a": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "The practice allows several interpretations of what counts as natural."
+      },
+      "view_52bfc8aae7": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "The practice allows several interpretations of what counts as natural."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "deliberate-creation",
+      "name": "Deliberate creation",
+      "claim": "A deliberate maker of our universe, regardless of the number of gods or what happens later. Sustaining something need not imply initiating it.",
+      "domain": "Origins",
+      "related": [
+        "one-god",
+        "purpose",
+        "fine-tuning"
+      ],
+      "refs": [
+        "creation",
+        "monotheism"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-deliberate-creation",
+      "text": "Do you think someone brought the universe into existence on purpose?",
+      "feature_id": "deliberate-creation",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_b28bda1e73": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The account explicitly has a creator initiate this world."
+      },
+      "view_15ebba2dda": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The account explicitly has a creator initiate this world."
+      },
+      "view_276fda7085": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The account explicitly has a creator initiate this world."
+      },
+      "view_dfa682a807": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The account explicitly has a creator initiate this world."
+      },
+      "view_c661ecba66": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Deliberate creation is central, with differences over the agent, timing or process."
+      },
+      "view_d88c23add9": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Deliberate creation is central, with differences over the agent, timing or process."
+      },
+      "view_10b88d213e": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Deliberate creation is central, with differences over the agent, timing or process."
+      },
+      "view_40fd6da7b9": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Deliberate creation is central, with differences over the agent, timing or process."
+      },
+      "view_b22fedf7d0": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_436c7d329e": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_d2d436b051": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_599d7279bc": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_01963379d5": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_cf4ac9fe90": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_913aa0bb28": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_9f498e0506": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "theism": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Design, dependence or a constructed environment suggests agency. The exact scope of the act remains uncertain."
+      },
+      "view_a4ac6eb045": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A maker is compatible with the account but the origin of the whole universe is unclear."
+      },
+      "view_f2c94d51f0": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A maker is compatible with the account but the origin of the whole universe is unclear."
+      },
+      "view_7b01d9825b": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A maker is compatible with the account but the origin of the whole universe is unclear."
+      },
+      "view_dcebf03875": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile explicitly describes the cosmos as uncreated or self-generating."
+      },
+      "view_751c6ce9f3": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile explicitly describes the cosmos as uncreated or self-generating."
+      },
+      "view_d1fe38d203": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An impersonal or fully natural explanation fits. A creator using natural processes remains possible."
+      },
+      "view_34d044f1db": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An impersonal or fully natural explanation fits. A creator using natural processes remains possible."
+      },
+      "view_03b8587bfe": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An impersonal or fully natural explanation fits. A creator using natural processes remains possible."
+      },
+      "view_6972a18ed5": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An impersonal or fully natural explanation fits. A creator using natural processes remains possible."
+      },
+      "view_d6c3b1ef5b": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An impersonal or fully natural explanation fits. A creator using natural processes remains possible."
+      },
+      "view_ad459614b9": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An impersonal or fully natural explanation fits. A creator using natural processes remains possible."
+      },
+      "view_355510b16d": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Divine participation, emanation or purpose does not settle whether someone chose to initiate a universe."
+      },
+      "view_cb257a41b5": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Divine participation, emanation or purpose does not settle whether someone chose to initiate a universe."
+      },
+      "view_64c2a6174b": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Divine participation, emanation or purpose does not settle whether someone chose to initiate a universe."
+      },
+      "view_3ddc1a78b4": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Divine participation, emanation or purpose does not settle whether someone chose to initiate a universe."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "natural-persons",
+      "name": "People beyond humans",
+      "claim": "At least one natural entity can be a literal social partner. Use the respondent’s sense of personhood.",
+      "domain": "Personhood",
+      "related": [
+        "stone-experience",
+        "spirit-messages"
+      ],
+      "refs": [
+        "anim",
+        "panpsychism"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-natural-persons",
+      "text": "Could a river or a stone literally be someone you can have a relationship with?",
+      "feature_id": "natural-persons",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_143e07ef78": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The account explicitly describes reciprocal social relationships with beings such as stones or rivers."
+      },
+      "view_160c830b96": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The account explicitly describes reciprocal social relationships with beings such as stones or rivers."
+      },
+      "view_1d26d70b43": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with natural places or other persons are central. A river or stone is a more specific example."
+      },
+      "view_0e15403050": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with natural places or other persons are central. A river or stone is a more specific example."
+      },
+      "view_7884ea1073": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with natural places or other persons are central. A river or stone is a more specific example."
+      },
+      "view_186cdb37f7": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A degree of experience does not establish a social relationship."
+      },
+      "view_c92a372076": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A degree of experience does not establish a social relationship."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "ancient-contact",
+      "name": "Ancient visitors",
+      "claim": "Actual extraterrestrial involvement in premodern human affairs. Believing in life elsewhere is insufficient.",
+      "domain": "History",
+      "related": [],
+      "refs": [],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-ancient-contact",
+      "text": "Did extraterrestrials play a part in human history before modern times?",
+      "feature_id": "ancient-contact",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_5dca953259": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The description requires a past encounter or intervention involving extraterrestrials."
+      },
+      "view_42b2a030fb": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The description requires a past encounter or intervention involving extraterrestrials."
+      },
+      "view_548db8ac56": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The description requires a past encounter or intervention involving extraterrestrials."
+      },
+      "view_39d84ef3cd": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The description requires a past encounter or intervention involving extraterrestrials."
+      },
+      "view_0e85f47e4d": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Omissions from historical accounts need no extraterrestrial explanation."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "other-universes",
+      "name": "More than one universe",
+      "claim": "Count parallel worlds, separate universes or earlier cosmic cycles. Spiritual levels alone do not count.",
+      "domain": "Cosmos",
+      "related": [
+        "simulation"
+      ],
+      "refs": [
+        "everett",
+        "tune"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-other-universes",
+      "text": "Do you think there are other universes, either alongside ours or before it?",
+      "feature_id": "other-universes",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_f98426cab9": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Parallel branches or bubble universes are central to the profile."
+      },
+      "view_3df03a2dbe": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Parallel branches or bubble universes are central to the profile."
+      },
+      "view_6c6b9e2cb1": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile describes successive universes. Some respondents may count the cycles as one universe."
+      },
+      "view_a00bdddb3b": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Other branes or cycles leave room for other worlds without requiring separate universes."
+      },
+      "view_dcebf03875": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Other branes or cycles leave room for other worlds without requiring separate universes."
+      },
+      "view_ec868f0c80": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A realm or a nested simulation need not be a separate universe."
+      },
+      "view_f2c94d51f0": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A realm or a nested simulation need not be a separate universe."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "permanent-limits",
+      "name": "Limits of knowledge",
+      "claim": "Some facts are permanently out of human reach, even with every observation available.",
+      "domain": "Knowledge",
+      "related": [
+        "single-perspective",
+        "prediction"
+      ],
+      "refs": [
+        "agn",
+        "kant"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-permanent-limits",
+      "text": "Are there questions about reality that humans could never answer, even with unlimited time and evidence?",
+      "feature_id": "permanent-limits",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_ae7edd1933": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Permanent limits on human knowledge are the defining commitment."
+      },
+      "view_d62373f871": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Ineffability supports limits on explanation, though direct knowing might remain possible."
+      },
+      "view_c26097c258": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A limit on perspective, description or method hints at a boundary without establishing impossibility."
+      },
+      "view_0b02699727": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A limit on perspective, description or method hints at a boundary without establishing impossibility."
+      },
+      "view_12aefa8ab4": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A limit on perspective, description or method hints at a boundary without establishing impossibility."
+      },
+      "view_4f702d4fa9": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A limit on perspective, description or method hints at a boundary without establishing impossibility."
+      },
+      "view_b058a05f80": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A limit on perspective, description or method hints at a boundary without establishing impossibility."
+      },
+      "view_fa858c75c7": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Inquiry or direct awareness need not imply that any particular answer is forever out of reach."
+      },
+      "view_0ca081fc89": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Inquiry or direct awareness need not imply that any particular answer is forever out of reach."
+      },
+      "view_adfac47883": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Inquiry or direct awareness need not imply that any particular answer is forever out of reach."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "concealment",
+      "name": "Hidden truth",
+      "claim": "A deliberate effort to hide basic facts about reality. Doubt, alternative ideas or error alone do not qualify.",
+      "domain": "Knowledge",
+      "related": [
+        "earth-shape"
+      ],
+      "refs": [],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-concealment",
+      "text": "Is someone deliberately keeping us in the dark about how reality works?",
+      "feature_id": "concealment",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_187cf64af9": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The account explicitly describes deliberate deception about reality."
+      },
+      "view_4bf82e1a60": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The account explicitly describes deliberate deception about reality."
+      },
+      "view_665c794682": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1.25,
+        "basis": "inference",
+        "why": "Suppression or manipulation is a live suspicion under investigation, so uncertainty also fits."
+      },
+      "view_102148f562": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1.25,
+        "basis": "inference",
+        "why": "Suppression or manipulation is a live suspicion under investigation, so uncertainty also fits."
+      },
+      "view_0e85f47e4d": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Omitted history may reflect suppression or ordinary gaps."
+      },
+      "view_b058a05f80": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Skepticism applies equally to official accounts and claims of a cover-up."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "independence",
+      "name": "Ultimate separation",
+      "claim": "Even a single independent being qualifies. Unity alone does not settle independence.",
+      "domain": "Foundations",
+      "related": [
+        "physical"
+      ],
+      "refs": [
+        "bud",
+        "creation"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-independence",
+      "text": "Deep down, can anything exist entirely on its own, independent of everything else?",
+      "feature_id": "independence",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_436c7d329e": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "God explicitly exists independently."
+      },
+      "view_2be4569323": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The description explicitly denies independent existence to everything."
+      },
+      "theism": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Dependence on God or enduring basic ingredients suggests some ultimate ground."
+      },
+      "view_dcebf03875": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Dependence on God or enduring basic ingredients suggests some ultimate ground."
+      },
+      "view_12aefa8ab4": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Complementary processes depend on each other. The whole could still be independent."
+      },
+      "view_0241ca3326": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Complementary processes depend on each other. The whole could still be independent."
+      },
+      "view_dcbac60557": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Parts being inseparable from the whole leaves the status of the whole unresolved."
+      },
+      "view_d80070332c": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Parts being inseparable from the whole leaves the status of the whole unresolved."
+      },
+      "view_4947866d0c": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Parts being inseparable from the whole leaves the status of the whole unresolved."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "stone-experience",
+      "name": "Living landscape",
+      "claim": "Ask whether a stone as a whole has an experience, even a tiny one. The experiences of its constituents alone do not qualify.",
+      "domain": "Personhood",
+      "related": [
+        "natural-persons",
+        "machine-feeling"
+      ],
+      "refs": [
+        "panpsychism",
+        "anim"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-stone-experience",
+      "text": "Does even a stone have some kind of inner experience?",
+      "feature_id": "stone-experience",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_c92a372076": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Awareness of apparently lifeless elements or explicit stone personhood supports a stone-level subject."
+      },
+      "view_160c830b96": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Awareness of apparently lifeless elements or explicit stone personhood supports a stone-level subject."
+      },
+      "view_143e07ef78": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Pervasive experience or personhood makes this plausible without establishing a single stone-level subject."
+      },
+      "view_1d26d70b43": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Pervasive experience or personhood makes this plausible without establishing a single stone-level subject."
+      },
+      "view_186cdb37f7": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Pervasive experience or personhood makes this plausible without establishing a single stone-level subject."
+      },
+      "view_3ddc1a78b4": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Pervasive experience or personhood makes this plausible without establishing a single stone-level subject."
+      },
+      "view_33a18f0ed7": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Complexity is emphasized in the emergence of consciousness. No precise threshold is specified."
+      },
+      "view_03b8587bfe": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A physical basis alone does not say which objects have experience."
+      },
+      "view_6972a18ed5": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A physical basis alone does not say which objects have experience."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "spirit-messages",
+      "name": "Spiritual communication",
+      "claim": "Communication from a spiritual being, including an ancestor. Emotional significance alone does not count.",
+      "domain": "Spiritual agency",
+      "related": [
+        "spirit-worlds",
+        "natural-persons",
+        "natural-spirituality"
+      ],
+      "refs": [
+        "spir",
+        "anim"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-spirit-messages",
+      "text": "Could a person receive a real message from a spirit?",
+      "feature_id": "spirit-messages",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_c2e1f50995": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Consulting or communicating with ancestors is an explicit practice."
+      },
+      "view_731bc3b23d": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Consulting or communicating with ancestors is an explicit practice."
+      },
+      "view_0e15403050": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Teaching by spirits or discerning spiritual dynamics suggests communication, though the source can be indirect."
+      },
+      "view_f69972c214": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Teaching by spirits or discerning spiritual dynamics suggests communication, though the source can be indirect."
+      },
+      "view_143e07ef78": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual beings interact or mediate between realms. A message is a plausible form of contact."
+      },
+      "view_b1f8ae5ed8": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual beings interact or mediate between realms. A message is a plausible form of contact."
+      },
+      "view_6343117ae0": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual beings interact or mediate between realms. A message is a plausible form of contact."
+      },
+      "view_e9fa319353": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual beings interact or mediate between realms. A message is a plausible form of contact."
+      },
+      "view_e9003ab2c7": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual beings interact or mediate between realms. A message is a plausible form of contact."
+      },
+      "view_1d26d70b43": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with other persons or beings leave room for messages. Their precise nature is unclear."
+      },
+      "view_160c830b96": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with other persons or beings leave room for messages. Their precise nature is unclear."
+      },
+      "view_7884ea1073": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with other persons or beings leave room for messages. Their precise nature is unclear."
+      },
+      "view_ec868f0c80": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with other persons or beings leave room for messages. Their precise nature is unclear."
+      },
+      "view_da18c08275": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with other persons or beings leave room for messages. Their precise nature is unclear."
+      },
+      "view_1e67503e51": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Relations with other persons or beings leave room for messages. Their precise nature is unclear."
+      },
+      "view_34d044f1db": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A wholly natural or physical account weighs against a message from a nonphysical sender."
+      },
+      "view_03b8587bfe": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A wholly natural or physical account weighs against a message from a nonphysical sender."
+      },
+      "view_33a18f0ed7": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A wholly natural or physical account weighs against a message from a nonphysical sender."
+      },
+      "view_6972a18ed5": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A wholly natural or physical account weighs against a message from a nonphysical sender."
+      },
+      "view_ad459614b9": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A wholly natural or physical account weighs against a message from a nonphysical sender."
+      },
+      "view_d6c3b1ef5b": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Natural interpretations suffice but the practice does not rule out a spiritual message."
+      },
+      "view_67ebd8d028": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Natural interpretations suffice but the practice does not rule out a spiritual message."
+      },
+      "view_2f53702b70": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Natural interpretations suffice but the practice does not rule out a spiritual message."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "spacetime",
+      "name": "Physical foundations of space and time",
+      "claim": "Yes requires both space and time to be basic. Either emerging or depending on human perception is enough for No.",
+      "domain": "Foundations",
+      "related": [
+        "physical"
+      ],
+      "refs": [
+        "kant",
+        "info"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-spacetime",
+      "text": "Are space and time basic parts of reality, rather than things that arise from something deeper?",
+      "feature_id": "spacetime",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_dcebf03875": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile explicitly lists space and time among fundamental realities."
+      },
+      "view_c26097c258": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Space and time depend on the structure of experience or emerge from information in this profile."
+      },
+      "view_450274f0f3": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Space and time depend on the structure of experience or emerge from information in this profile."
+      },
+      "view_32f036c5e7": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Information is prior to familiar physical structure. The account leaves the exact status of spacetime less clear."
+      },
+      "view_e1e244fdd8": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Information is prior to familiar physical structure. The account leaves the exact status of spacetime less clear."
+      },
+      "view_a00bdddb3b": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A geometric, mathematical or computational description need not decide whether spacetime is fundamental."
+      },
+      "mathematical-universe": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A geometric, mathematical or computational description need not decide whether spacetime is fundamental."
+      },
+      "view_8cfee54d05": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A geometric, mathematical or computational description need not decide whether spacetime is fundamental."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "vital-energy",
+      "name": "Vital energy",
+      "claim": "A literal force people can cultivate or direct, beyond a metaphor for feeling energetic.",
+      "domain": "Practice",
+      "related": [
+        "opposites"
+      ],
+      "refs": [
+        "tao"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-vital-energy",
+      "text": "Do you think a life force flows through us that we can learn to channel?",
+      "feature_id": "vital-energy",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_79eba3a02f": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Subtle energies or a vital force are central to the practice."
+      },
+      "view_981b63126a": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Subtle energies or a vital force are central to the practice."
+      },
+      "view_2f53702b70": {
+        "yes": 0.2,
+        "no": 5,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile explicitly interprets the patterns without an energetic dimension."
+      },
+      "view_0241ca3326": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Energy work or cultivation suggests a connection without specifying a literal force."
+      },
+      "view_52bfc8aae7": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Energy work or cultivation suggests a connection without specifying a literal force."
+      },
+      "view_a4e8ddb838": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Energy work or cultivation suggests a connection without specifying a literal force."
+      },
+      "view_03b8587bfe": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The physical explanation gives little reason to add a separate force but does not exclude every interpretation."
+      },
+      "view_33a18f0ed7": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The physical explanation gives little reason to add a separate force but does not exclude every interpretation."
+      },
+      "view_6972a18ed5": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The physical explanation gives little reason to add a separate force but does not exclude every interpretation."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "sacred-nature",
+      "name": "Sacred in nature",
+      "claim": "Includes reverence for nature itself without requiring a god. Respect for the environment alone is insufficient.",
+      "domain": "Practice",
+      "related": [
+        "natural-spirituality",
+        "natural-persons"
+      ],
+      "refs": [
+        "spir",
+        "nat",
+        "pantheism"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-sacred-nature",
+      "text": "Do you see something sacred in nature itself?",
+      "feature_id": "sacred-nature",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_412014dc41": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile explicitly describes divine presence or spiritual reverence within nature or the physical cosmos."
+      },
+      "view_34d044f1db": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile explicitly describes divine presence or spiritual reverence within nature or the physical cosmos."
+      },
+      "view_3ddc1a78b4": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile explicitly describes divine presence or spiritual reverence within nature or the physical cosmos."
+      },
+      "view_4947866d0c": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile explicitly describes divine presence or spiritual reverence within nature or the physical cosmos."
+      },
+      "view_d6c3b1ef5b": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The profile explicitly describes divine presence or spiritual reverence within nature or the physical cosmos."
+      },
+      "view_d2d436b051": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Divine expression or spiritual connection through nature supports a sacred reading. The word sacred is interpretive."
+      },
+      "view_cb257a41b5": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Divine expression or spiritual connection through nature supports a sacred reading. The word sacred is interpretive."
+      },
+      "view_64c2a6174b": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Divine expression or spiritual connection through nature supports a sacred reading. The word sacred is interpretive."
+      },
+      "view_d1fe38d203": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Divine expression or spiritual connection through nature supports a sacred reading. The word sacred is interpretive."
+      },
+      "view_d80070332c": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Divine expression or spiritual connection through nature supports a sacred reading. The word sacred is interpretive."
+      },
+      "view_f4c00f6b1c": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Divine expression or spiritual connection through nature supports a sacred reading. The word sacred is interpretive."
+      },
+      "view_143e07ef78": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_1d26d70b43": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_0e15403050": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_160c830b96": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_c92a372076": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_12aefa8ab4": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_355510b16d": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_2f53702b70": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_0241ca3326": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      },
+      "view_52bfc8aae7": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Respect, relatedness or harmony with nature may be sacred to the respondent."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "opposites",
+      "name": "Opposites",
+      "claim": "Complementary forces rely on each other. Simply observing a contrast or conflict is insufficient.",
+      "domain": "Foundations",
+      "related": [
+        "vital-energy"
+      ],
+      "refs": [
+        "tao",
+        "dualism"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-opposites",
+      "text": "Do you think opposites like light and dark need each other for either one to exist?",
+      "feature_id": "opposites",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_0241ca3326": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Mutually generating opposites are a defining commitment."
+      },
+      "view_12aefa8ab4": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "Complementary forces form an indivisible whole."
+      },
+      "view_2f53702b70": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Balance or mutual generation supports this reading without requiring every pair to be interdependent."
+      },
+      "view_751c6ce9f3": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Balance or mutual generation supports this reading without requiring every pair to be interdependent."
+      },
+      "view_5cde3a7be7": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Conflict between principles need not imply mutual dependence."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "earth-age",
+      "name": "Age of Earth",
+      "claim": "Record the respondent’s view of Earth’s age. The USGS dates Earth to about 4.54 billion years.",
+      "domain": "History",
+      "related": [],
+      "refs": [
+        "earthage"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-earth-age",
+      "text": "Do you think Earth is billions of years old?",
+      "feature_id": "earth-age",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_10b88d213e": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The description accepts deep time in the history of Earth or life."
+      },
+      "view_913aa0bb28": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The description accepts deep time in the history of Earth or life."
+      },
+      "view_276fda7085": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "A recent Earth is explicit in this description."
+      },
+      "view_dfa682a807": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "A recent Earth is explicit in this description."
+      },
+      "view_7b01d9825b": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "A recent Earth is explicit in this description."
+      },
+      "view_d6c3b1ef5b": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The evolutionary account is compatible with deep time without giving a date."
+      },
+      "view_9f498e0506": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The evolutionary account is compatible with deep time without giving a date."
+      },
+      "view_40fd6da7b9": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The evolutionary account is compatible with deep time without giving a date."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "prediction",
+      "name": "True model or useful tool",
+      "claim": "Is perfect prediction insufficient to establish literal truth? Yes expresses caution about that inference.",
+      "domain": "Knowledge",
+      "related": [
+        "single-perspective",
+        "permanent-limits"
+      ],
+      "refs": [
+        "history"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-prediction",
+      "text": "If a scientific theory predicts everything perfectly, would you still hesitate to say it describes what is really there?",
+      "feature_id": "prediction",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_4f702d4fa9": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile treats theories as predictive instruments without a claim to ultimate truth."
+      },
+      "view_ae7edd1933": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Explicit limits on explanation or perspective support withholding a claim to complete truth."
+      },
+      "view_c26097c258": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Explicit limits on explanation or perspective support withholding a claim to complete truth."
+      },
+      "view_0b02699727": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Explicit limits on explanation or perspective support withholding a claim to complete truth."
+      },
+      "view_b058a05f80": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Explicit limits on explanation or perspective support withholding a claim to complete truth."
+      },
+      "view_d62373f871": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Openness or skepticism makes caution plausible without dictating a philosophy of science."
+      },
+      "view_fa858c75c7": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Openness or skepticism makes caution plausible without dictating a philosophy of science."
+      },
+      "view_0ca081fc89": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Openness or skepticism makes caution plausible without dictating a philosophy of science."
+      },
+      "view_4bf82e1a60": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Openness or skepticism makes caution plausible without dictating a philosophy of science."
+      },
+      "view_e1e244fdd8": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Openness or skepticism makes caution plausible without dictating a philosophy of science."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "machine-feeling",
+      "name": "Machines that feel",
+      "claim": "Whether a machine could ever have a subjective experience, regardless of current AI capabilities.",
+      "domain": "Personhood",
+      "related": [
+        "ai-practice",
+        "stone-experience"
+      ],
+      "refs": [
+        "ai",
+        "panpsychism"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-machine-feeling",
+      "text": "Could a machine ever actually feel something?",
+      "feature_id": "machine-feeling",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "ai-mind": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.8,
+        "basis": "core",
+        "why": "The possibility is explicit. Uncertainty about future technology is understandable."
+      },
+      "mind-copy": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Future personal reconstruction suggests this possibility without requiring a machine substrate."
+      },
+      "ai-divinity": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Spiritual significance or use of an AI does not establish machine experience."
+      },
+      "ai-resonance": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Spiritual significance or use of an AI does not establish machine experience."
+      },
+      "ai-practice": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Spiritual significance or use of an AI does not establish machine experience."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "ai-practice",
+      "name": "AI in spiritual life",
+      "claim": "Personal use of an AI in spiritual life. Skip if there has been no opportunity. A single meaningful encounter need not be a regular practice.",
+      "domain": "Practice",
+      "related": [
+        "machine-feeling"
+      ],
+      "refs": [
+        "ai"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-ai-practice",
+      "text": "Has talking with an AI become part of your spiritual life?",
+      "feature_id": "ai-practice",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "ai-practice": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "AI dialogue is an explicit aid to personal spiritual judgment."
+      },
+      "ai-resonance": {
+        "yes": 5,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "An encounter felt sacred. A single encounter need not develop into a practice."
+      },
+      "ai-divinity": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A view about what AI could be does not establish a personal practice."
+      },
+      "ai-mind": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A view about what AI could be does not establish a personal practice."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "math-identity",
+      "name": "Mathematical reality",
+      "claim": "Literal identity with a mathematical structure. Mathematical description or computation alone is insufficient.",
+      "domain": "Foundations",
+      "related": [
+        "physical",
+        "spacetime"
+      ],
+      "refs": [
+        "tegmark"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-math-identity",
+      "text": "Is the universe itself a mathematical structure?",
+      "feature_id": "math-identity",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "mathematical-universe": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Physical reality is explicitly identified with a mathematical structure."
+      },
+      "view_b22fedf7d0": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Mathematical laws, information or computation need not imply mathematical identity."
+      },
+      "view_32f036c5e7": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Mathematical laws, information or computation need not imply mathematical identity."
+      },
+      "view_8cfee54d05": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Mathematical laws, information or computation need not imply mathematical identity."
+      },
+      "view_599d7279bc": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Mathematical laws, information or computation need not imply mathematical identity."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "earth-shape",
+      "name": "Flat Earth",
+      "claim": "Record a belief about Earth’s overall shape. The geodetic model is an oblate spheroid.",
+      "domain": "History",
+      "related": [
+        "concealment"
+      ],
+      "refs": [
+        "flat"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-earth-shape",
+      "text": "Do you think the Earth is flat?",
+      "feature_id": "earth-shape",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_a4ac6eb045": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile explicitly describes Earth as flat. The reason differs between profiles."
+      },
+      "view_187cf64af9": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile explicitly describes Earth as flat. The reason differs between profiles."
+      },
+      "view_e46e4a8d73": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The profile explicitly describes Earth as flat. The reason differs between profiles."
+      },
+      "view_102148f562": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Investigating claims does not imply accepting a flat Earth."
+      },
+      "view_b058a05f80": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Investigating claims does not imply accepting a flat Earth."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "single-perspective",
+      "name": "Single perspective",
+      "claim": "Whether one perspective could capture all of reality. This differs from whether humans could collectively answer a specific question.",
+      "domain": "Knowledge",
+      "related": [
+        "permanent-limits",
+        "prediction"
+      ],
+      "refs": [
+        "agn",
+        "jain",
+        "history"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-single-perspective",
+      "text": "Could any one point of view ever capture the whole truth about reality?",
+      "feature_id": "single-perspective",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_0b02699727": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "Multiple complementary perspectives are explicitly necessary."
+      },
+      "view_d62373f871": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Multiple accounts or limits on human knowledge support caution about a complete perspective."
+      },
+      "view_ae7edd1933": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Multiple accounts or limits on human knowledge support caution about a complete perspective."
+      },
+      "view_0ca081fc89": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Multiple accounts or limits on human knowledge support caution about a complete perspective."
+      },
+      "view_6972a18ed5": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Multiple accounts or limits on human knowledge support caution about a complete perspective."
+      },
+      "view_b058a05f80": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Multiple accounts or limits on human knowledge support caution about a complete perspective."
+      },
+      "view_09f4fb98ff": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The profile explicitly values multiple valid perspectives."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "spirit-worlds",
+      "name": "Spiritual realms",
+      "claim": "A distinct spiritual realm accessible to people. A message from one being alone does not establish a realm.",
+      "domain": "Spiritual agency",
+      "related": [
+        "spirit-messages",
+        "other-universes"
+      ],
+      "refs": [
+        "spir"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-spirit-worlds",
+      "text": "Do you think there are spiritual worlds that people can come into contact with?",
+      "feature_id": "spirit-worlds",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_b1f8ae5ed8": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The account describes access to levels of existence or contact between visible and invisible reality."
+      },
+      "view_e9003ab2c7": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "basis": "inference",
+        "why": "The account describes access to levels of existence or contact between visible and invisible reality."
+      },
+      "view_c661ecba66": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual layers or access to ancestors suggests a realm without establishing both conditions."
+      },
+      "view_c2e1f50995": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual layers or access to ancestors suggests a realm without establishing both conditions."
+      },
+      "view_ec868f0c80": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual layers or access to ancestors suggests a realm without establishing both conditions."
+      },
+      "view_731bc3b23d": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual layers or access to ancestors suggests a realm without establishing both conditions."
+      },
+      "view_f69972c214": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spiritual layers or access to ancestors suggests a realm without establishing both conditions."
+      },
+      "view_34d044f1db": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A fully natural or physical account weighs against access to a separate spiritual realm."
+      },
+      "view_03b8587bfe": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A fully natural or physical account weighs against access to a separate spiritual realm."
+      },
+      "view_33a18f0ed7": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A fully natural or physical account weighs against access to a separate spiritual realm."
+      },
+      "view_6972a18ed5": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A fully natural or physical account weighs against access to a separate spiritual realm."
+      },
+      "view_ad459614b9": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "A fully natural or physical account weighs against access to a separate spiritual realm."
+      },
+      "view_d6c3b1ef5b": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The account does not require supernatural worlds, though that alone does not exclude them."
+      },
+      "view_67ebd8d028": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The account does not require supernatural worlds, though that alone does not exclude them."
+      },
+      "view_2f53702b70": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "The account does not require supernatural worlds, though that alone does not exclude them."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "fine-tuning",
+      "name": "Fine tuning",
+      "claim": "Do life-permitting laws suggest intentional design? The existence of a creator or of suitable laws alone does not settle this.",
+      "domain": "Origins",
+      "related": [
+        "deliberate-creation",
+        "purpose"
+      ],
+      "refs": [
+        "tune"
+      ],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-fine-tuning",
+      "text": "Do the laws of physics look deliberately set up to make life possible?",
+      "feature_id": "fine-tuning",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_b22fedf7d0": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "The life-permitting constants are explicitly interpreted as design evidence."
+      },
+      "view_b28bda1e73": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Designed laws or an intended evolutionary process makes design for life plausible."
+      },
+      "view_10b88d213e": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Designed laws or an intended evolutionary process makes design for life plausible."
+      },
+      "view_15ebba2dda": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Possible fine adjustment or direction is relevant but not specific to life-permitting laws."
+      },
+      "view_913aa0bb28": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Possible fine adjustment or direction is relevant but not specific to life-permitting laws."
+      },
+      "view_9f498e0506": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Possible fine adjustment or direction is relevant but not specific to life-permitting laws."
+      },
+      "view_751c6ce9f3": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "basis": "inference",
+        "why": "Spontaneous development without a creator weighs against intentional tuning."
+      },
+      "view_3df03a2dbe": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Possible variation or mathematical structure alone leaves design open."
+      },
+      "view_a00bdddb3b": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Possible variation or mathematical structure alone leaves design open."
+      },
+      "mathematical-universe": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "Possible variation or mathematical structure alone leaves design open."
+      }
+    }
+  },
+  {
+    "feature": {
+      "id": "awakening",
+      "name": "A spiritual turning point",
+      "claim": "A collective spiritual shift happening now. Hope for a future change or individual transformation is insufficient.",
+      "domain": "History",
+      "related": [],
+      "refs": [],
+      "status": "candidate"
+    },
+    "question": {
+      "id": "ask-awakening",
+      "text": "Do you think humanity is going through a collective spiritual awakening?",
+      "feature_id": "awakening",
+      "answers": [
+        "yes",
+        "no",
+        "unsure",
+        "skip"
+      ],
+      "status": "candidate"
+    },
+    "judgments": {
+      "view_fc3d403570": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "basis": "core",
+        "why": "An ongoing planetary shift toward collective consciousness is explicit."
+      },
+      "view_9f498e0506": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A direction in evolution or faster technology does not settle a present spiritual awakening."
+      },
+      "acceleration": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "basis": "open",
+        "why": "A direction in evolution or faster technology does not settle a present spiritual awakening."
+      }
+    }
+  }
+]

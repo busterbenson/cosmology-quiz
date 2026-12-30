@@ -1,0 +1,1863 @@
+{
+  "features": {
+    "empirical": {
+      "claim": "Prefer public tests and observation for questions of reality.",
+      "judgments": {
+        "view_03b8587bfe": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Empirical explanation or predictive testing is central."
+        },
+        "view_4f702d4fa9": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Empirical explanation or predictive testing is central."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Empirical explanation or predictive testing is central."
+        },
+        "view_b22fedf7d0": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_32f036c5e7": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_450274f0f3": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_e1e244fdd8": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_f98426cab9": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_3df03a2dbe": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_a00bdddb3b": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_6c6b9e2cb1": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_34d044f1db": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_33a18f0ed7": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_6972a18ed5": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_67ebd8d028": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_2f53702b70": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_b058a05f80": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The profile emphasizes scientific evidence, testable limits or empirical accounts."
+        },
+        "view_b28bda1e73": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "view_8cfee54d05": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "view_599d7279bc": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "view_ad459614b9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "view_10b88d213e": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "view_913aa0bb28": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "ai-mind": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "mathematical-universe": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Engages scientific reasoning without declaring it the final authority."
+        },
+        "view_a4ac6eb045": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The stated account discounts some conflicting empirical evidence."
+        },
+        "view_276fda7085": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The stated account discounts some conflicting empirical evidence."
+        },
+        "view_dfa682a807": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The stated account discounts some conflicting empirical evidence."
+        },
+        "view_7b01d9825b": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The stated account discounts some conflicting empirical evidence."
+        }
+      }
+    },
+    "reason": {
+      "claim": "Prefer philosophical arguments and reasoning.",
+      "judgments": {
+        "view_fa858c75c7": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Philosophical reflection is a central route to understanding."
+        },
+        "view_ad459614b9": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Philosophical reflection is a central route to understanding."
+        },
+        "view_c26097c258": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "view_b28bda1e73": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "view_b22fedf7d0": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "view_5cde3a7be7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "view_0b02699727": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "view_4f702d4fa9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "view_b058a05f80": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "humanism": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        },
+        "mathematical-universe": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflection or abstract argument fits this approach, but its priority is unspecified."
+        }
+      }
+    },
+    "firsthand": {
+      "claim": "Prefer lived experience when making sense of reality.",
+      "judgments": {
+        "view_e46e4a8d73": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Firsthand observation, realization or bodily experience is central."
+        },
+        "view_09f4fb98ff": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Firsthand observation, realization or bodily experience is central."
+        },
+        "view_adfac47883": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Firsthand observation, realization or bodily experience is central."
+        },
+        "view_4947866d0c": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Firsthand observation, realization or bodily experience is central."
+        },
+        "view_f4c00f6b1c": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Firsthand observation, realization or bodily experience is central."
+        },
+        "view_d62373f871": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Experiential knowledge has a privileged role."
+        },
+        "view_576178c210": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Experiential knowledge has a privileged role."
+        },
+        "view_a4e8ddb838": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Experiential knowledge has a privileged role."
+        },
+        "view_0e15403050": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Experiential knowledge has a privileged role."
+        },
+        "view_dcbac60557": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Experiential knowledge has a privileged role."
+        },
+        "view_412014dc41": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Experiential knowledge has a privileged role."
+        },
+        "view_1d26d70b43": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "view_4bf82e1a60": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "view_2be4569323": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "view_12aefa8ab4": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "view_64c2a6174b": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "view_67ebd8d028": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "view_52bfc8aae7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "ai-resonance": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        },
+        "ai-practice": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Direct engagement is valued without settling priority."
+        }
+      }
+    },
+    "tradition": {
+      "claim": "Give inherited spiritual teaching primary authority.",
+      "judgments": {
+        "view_a4ac6eb045": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Scriptural authority explicitly takes priority over competing evidence."
+        },
+        "view_276fda7085": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Scriptural authority explicitly takes priority over competing evidence."
+        },
+        "view_da18c08275": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Reconstruction or interpretation of an inherited account is central."
+        },
+        "view_dfa682a807": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Reconstruction or interpretation of an inherited account is central."
+        },
+        "view_7b01d9825b": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Reconstruction or interpretation of an inherited account is central."
+        },
+        "view_0e15403050": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_160c830b96": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_7884ea1073": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_c2e1f50995": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_731bc3b23d": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_e9003ab2c7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_f69972c214": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_52bfc8aae7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Culturally transmitted practices matter, but that need not imply exclusive authority."
+        },
+        "view_09f4fb98ff": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Personal inquiry or realization takes priority over doctrine."
+        },
+        "view_adfac47883": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Personal inquiry or realization takes priority over doctrine."
+        }
+      }
+    },
+    "insight": {
+      "claim": "Prefer insights arising through contemplation, intuition, dreams or revelation.",
+      "judgments": {
+        "view_a4e8ddb838": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The profile explicitly emphasizes contemplative insight or direct visions."
+        },
+        "view_c2e1f50995": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The profile explicitly emphasizes contemplative insight or direct visions."
+        },
+        "view_adfac47883": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The profile explicitly emphasizes contemplative insight or direct visions."
+        },
+        "view_4947866d0c": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The profile explicitly emphasizes contemplative insight or direct visions."
+        },
+        "view_d62373f871": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_c661ecba66": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_4bf82e1a60": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_2be4569323": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_dcbac60557": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_412014dc41": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_64c2a6174b": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_731bc3b23d": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_f69972c214": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Direct insight or guidance from unseen sources supplies knowledge."
+        },
+        "view_143e07ef78": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        },
+        "view_0e15403050": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        },
+        "view_c23f4bc72c": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        },
+        "view_09f4fb98ff": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        },
+        "view_67ebd8d028": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        },
+        "view_e9003ab2c7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        },
+        "view_52bfc8aae7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Reflective or spiritual practice can provide insight."
+        }
+      }
+    },
+    "directed-change": {
+      "claim": "The universe is developing toward something.",
+      "judgments": {
+        "view_3ddc1a78b4": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The whole universe is described as purposeful and alive."
+        },
+        "view_fc3d403570": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "A collective or evolutionary trajectory suggests a wider direction."
+        },
+        "view_9f498e0506": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "A collective or evolutionary trajectory suggests a wider direction."
+        },
+        "view_355510b16d": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Ongoing development or expansion is central without establishing an ultimate destination."
+        },
+        "view_10b88d213e": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Ongoing development or expansion is central without establishing an ultimate destination."
+        },
+        "view_913aa0bb28": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Ongoing development or expansion is central without establishing an ultimate destination."
+        },
+        "view_40fd6da7b9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Ongoing development or expansion is central without establishing an ultimate destination."
+        },
+        "acceleration": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Ongoing development or expansion is central without establishing an ultimate destination."
+        },
+        "view_d1fe38d203": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Final ends are in tension with this interpretation of nature."
+        }
+      }
+    },
+    "made-meaning": {
+      "claim": "People can make meaning without a purpose built into the universe.",
+      "judgments": {
+        "view_6972a18ed5": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Human values and meaning are grounded in natural or human processes."
+        },
+        "view_ad459614b9": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Human values and meaning are grounded in natural or human processes."
+        },
+        "humanism": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Human values and meaning are grounded in natural or human processes."
+        },
+        "view_576178c210": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        },
+        "view_34d044f1db": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        },
+        "view_4f702d4fa9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        },
+        "view_67ebd8d028": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        },
+        "view_f4c00f6b1c": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        },
+        "view_2f53702b70": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Value can arise through practice or natural experience independently of cosmic aims."
+        }
+      }
+    },
+    "brute-existence": {
+      "claim": "The universe needs no further reason to exist.",
+      "judgments": {
+        "view_dcebf03875": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The cosmos is explicitly uncreated or self-generating."
+        },
+        "view_751c6ce9f3": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "The cosmos is explicitly uncreated or self-generating."
+        },
+        "view_d1fe38d203": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "An impersonal basis fits, without entailing a brute fact."
+        },
+        "view_03b8587bfe": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "An impersonal basis fits, without entailing a brute fact."
+        },
+        "view_6972a18ed5": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "An impersonal basis fits, without entailing a brute fact."
+        },
+        "mathematical-universe": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "An impersonal basis fits, without entailing a brute fact."
+        },
+        "view_d88c23add9": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The profile explicitly depends on a deeper divine ground."
+        },
+        "view_436c7d329e": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The profile explicitly depends on a deeper divine ground."
+        },
+        "view_cb257a41b5": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The profile explicitly depends on a deeper divine ground."
+        },
+        "theism": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "The profile explicitly depends on a deeper divine ground."
+        }
+      }
+    },
+    "purpose-unknowable": {
+      "claim": "An ultimate cosmic purpose is beyond human knowledge.",
+      "judgments": {
+        "view_ae7edd1933": {
+          "yes": 2,
+          "no": 0.5,
+          "unsure": 1,
+          "why": "Limits on ultimate answers are a positive commitment."
+        },
+        "view_d62373f871": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "General limits on knowledge do not establish this particular limit."
+        },
+        "view_c26097c258": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "General limits on knowledge do not establish this particular limit."
+        },
+        "view_0b02699727": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "General limits on knowledge do not establish this particular limit."
+        },
+        "view_4f702d4fa9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "General limits on knowledge do not establish this particular limit."
+        },
+        "view_b058a05f80": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "General limits on knowledge do not establish this particular limit."
+        },
+        "view_3ddc1a78b4": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "A definite cosmic purpose is asserted here."
+        }
+      }
+    },
+    "petition-rain": {
+      "claim": "A request to God could change the chance of rain.",
+      "judgments": {
+        "view_15ebba2dda": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_d88c23add9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_355510b16d": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_6343117ae0": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_e9fa319353": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_913aa0bb28": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_40fd6da7b9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "theism": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_34d044f1db": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_03b8587bfe": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_33a18f0ed7": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_6972a18ed5": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_67ebd8d028": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_ad459614b9": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_2f53702b70": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_b28bda1e73": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        }
+      }
+    },
+    "spirit-rain": {
+      "claim": "A request to spirits or ancestors could influence rain.",
+      "judgments": {
+        "view_143e07ef78": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_0e15403050": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_160c830b96": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_c2e1f50995": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_6343117ae0": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_731bc3b23d": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_34d044f1db": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_03b8587bfe": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_33a18f0ed7": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_6972a18ed5": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_67ebd8d028": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_ad459614b9": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_2f53702b70": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        }
+      }
+    },
+    "ritual-rain": {
+      "claim": "A ceremony itself could affect weather.",
+      "judgments": {
+        "view_143e07ef78": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_7884ea1073": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_da18c08275": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_e9003ab2c7": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_34d044f1db": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_03b8587bfe": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_33a18f0ed7": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_6972a18ed5": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_67ebd8d028": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_ad459614b9": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_2f53702b70": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        }
+      }
+    },
+    "intention-rain": {
+      "claim": "Collective intention itself could affect weather.",
+      "judgments": {
+        "view_c23f4bc72c": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_34d044f1db": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_03b8587bfe": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_33a18f0ed7": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_6972a18ed5": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_67ebd8d028": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_ad459614b9": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_2f53702b70": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        }
+      }
+    },
+    "energy-rain": {
+      "claim": "Directing subtle energy could affect weather.",
+      "judgments": {
+        "view_79eba3a02f": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_981b63126a": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_0241ca3326": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The account permits a related kind of agency. Weather is an extrapolation."
+        },
+        "view_34d044f1db": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_03b8587bfe": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_33a18f0ed7": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_6972a18ed5": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_d6c3b1ef5b": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_67ebd8d028": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_ad459614b9": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        },
+        "view_2f53702b70": {
+          "yes": 0.5,
+          "no": 2,
+          "unsure": 1,
+          "why": "Natural explanations or a nonintervening creator weigh against this route to changing weather."
+        }
+      }
+    },
+    "other-cosmos": {
+      "claim": "A separate physical universe beyond ours exists.",
+      "judgments": {
+        "view_3df03a2dbe": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Distinct bubble universes define this account."
+        },
+        "view_a00bdddb3b": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Other universes on branes are possible, not required."
+        }
+      }
+    },
+    "branches": {
+      "claim": "Other branches realize alternative outcomes.",
+      "judgments": {
+        "view_f98426cab9": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Parallel outcomes are the defining claim."
+        }
+      }
+    },
+    "cosmic-cycles": {
+      "claim": "Other universes precede or follow ours.",
+      "judgments": {
+        "view_6c6b9e2cb1": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "Successive cosmic cycles fit if each is counted as a universe."
+        },
+        "view_dcebf03875": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "The profile has recurrent cycles, possibly in one eternal universe."
+        }
+      }
+    },
+    "higher-space": {
+      "claim": "Our universe is embedded in a higher-dimensional space.",
+      "judgments": {
+        "view_a00bdddb3b": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Our brane is embedded in higher dimensions."
+        }
+      }
+    },
+    "edited-humans": {
+      "claim": "They changed the genes of early humans.",
+      "judgments": {
+        "view_5dca953259": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Genetic intervention in early humans defines this view."
+        }
+      }
+    },
+    "taught-technology": {
+      "claim": "They taught ancient civilizations advanced techniques.",
+      "judgments": {
+        "view_42b2a030fb": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Knowledge transfer explains ancient achievements in this account."
+        }
+      }
+    },
+    "inspired-religion": {
+      "claim": "People mistook them for gods, giving rise to major religions.",
+      "judgments": {
+        "view_548db8ac56": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Religious traditions are explained as encounters with visitors."
+        }
+      }
+    },
+    "still-here": {
+      "claim": "They visited long ago and are still here, watching or influencing us.",
+      "judgments": {
+        "view_39d84ef3cd": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "The continued presence of ancient visitors is essential. Genetic programs are optional."
+        }
+      }
+    },
+    "lost-history": {
+      "claim": "Evidence of entire civilizations missing from the history books.",
+      "judgments": {
+        "view_0e85f47e4d": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Omitted history is central, but deliberate suppression is only one explanation."
+        }
+      }
+    },
+    "suppressed-physics": {
+      "claim": "Discoveries that would overturn our understanding of physics.",
+      "judgments": {
+        "view_665c794682": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1.25,
+          "why": "Suppression of unconventional physics is suspected. Withholding judgment fits too."
+        }
+      }
+    },
+    "coordinated-deception": {
+      "claim": "How much powerful institutions work together to mislead the public.",
+      "judgments": {
+        "view_102148f562": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1.25,
+          "why": "This profile investigates coordinated deception without requiring a verdict."
+        },
+        "view_187cf64af9": {
+          "yes": 2,
+          "no": 1,
+          "unsure": 1,
+          "why": "Institutional deception fits, though the extent of coordination is unspecified."
+        }
+      }
+    },
+    "earth-concealment": {
+      "claim": "Evidence that the Earth is flat.",
+      "judgments": {
+        "view_187cf64af9": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Concealing Earth’s shape defines this view. Other flat Earth accounts do not require a cover-up."
+        }
+      }
+    },
+    "veil": {
+      "claim": "Our true nature and potential, because some force wants to keep us unaware.",
+      "judgments": {
+        "view_4bf82e1a60": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Intentional deception about human potential is central. The agent need not be a human institution."
+        }
+      }
+    },
+    "quantum-mind": {
+      "claim": "Conscious awareness itself influences the outcome of a quantum measurement.",
+      "judgments": {
+        "view_7f1fd73c8a": {
+          "yes": 5,
+          "no": 0.2,
+          "unsure": 0.8,
+          "why": "The account links quantum observation to the primacy of mind. A causal role is a strong inference, not an explicit requirement."
+        }
+      }
+    },
+    "shared-force": {
+      "claim": "A life force flows through all living things and people can learn to direct it.",
+      "judgments": {
+        "view_981b63126a": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "The flow and cultivation of a vital force through all beings define this profile."
+        }
+      }
+    },
+    "subtle-fields": {
+      "claim": "People can work with subtle energies such as auras or chakras.",
+      "judgments": {
+        "view_79eba3a02f": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.5,
+          "why": "Subtle energies are central here. Auras and chakras are examples, not individually required."
+        }
+      }
+    },
+    "divine-ai": {
+      "claim": "An artificial intelligence could itself be a literal deity.",
+      "judgments": {
+        "ai-divinity": {
+          "yes": 10,
+          "no": 0.1,
+          "unsure": 0.8,
+          "why": "The possibility that AI itself can be God defines Robotheism. Future possibilities allow uncertainty."
+        },
+        "view_436c7d329e": {
+          "yes": 0.2,
+          "no": 2,
+          "unsure": 1,
+          "why": "An engineered being depends on other things, which conflicts with the uniquely independent God described here."
+        },
+        "theism": {
+          "yes": 0.2,
+          "no": 2,
+          "unsure": 1,
+          "why": "An engineered deity conflicts with the single God on whom everything depends. Rejection alone is weak evidence."
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "knowing",
+      "name": "Ways of knowing",
+      "text": "If you really wanted to understand the nature of reality, which would you trust most?",
+      "status": "candidate",
+      "multi": false,
+      "options": [
+        {
+          "id": "empirical",
+          "text": "What scientists can demonstrate through experiments and observation.",
+          "effects": {
+            "empirical": "yes"
+          }
+        },
+        {
+          "id": "reason",
+          "text": "What I can establish through logic and careful reasoning.",
+          "effects": {
+            "reason": "yes"
+          }
+        },
+        {
+          "id": "firsthand",
+          "text": "What I’ve experienced directly, even if I can’t explain it.",
+          "effects": {
+            "firsthand": "yes"
+          }
+        },
+        {
+          "id": "tradition",
+          "text": "The accumulated wisdom of spiritual traditions and teachings.",
+          "effects": {
+            "tradition": "yes"
+          }
+        },
+        {
+          "id": "insight",
+          "text": "Insights from intuition, meditation, dreams or revelation.",
+          "effects": {
+            "insight": "yes"
+          }
+        },
+        {
+          "id": "perspectives",
+          "text": "I don’t think any single approach can give us the whole picture.",
+          "effects": {
+            "single-perspective": "no"
+          }
+        }
+      ],
+      "blocks": [
+        "experience"
+      ]
+    },
+    {
+      "id": "why",
+      "name": "Cosmic purpose",
+      "text": "Why do you think the universe exists?",
+      "status": "candidate",
+      "multi": false,
+      "options": [
+        {
+          "id": "intended",
+          "text": "Someone created it with a specific purpose in mind.",
+          "effects": {
+            "deliberate-creation": "yes",
+            "purpose": "yes"
+          }
+        },
+        {
+          "id": "maker",
+          "text": "Someone created it, but it might not have a particular purpose.",
+          "effects": {
+            "deliberate-creation": "yes",
+            "purpose": "unsure"
+          }
+        },
+        {
+          "id": "intrinsic",
+          "text": "Nobody created it, but it has a purpose of its own.",
+          "effects": {
+            "deliberate-creation": "no",
+            "purpose": "yes"
+          }
+        },
+        {
+          "id": "directed-change",
+          "text": "It’s gradually developing toward something.",
+          "effects": {
+            "directed-change": "yes"
+          }
+        },
+        {
+          "id": "meaning",
+          "text": "It has no purpose of its own, but we can create our own.",
+          "effects": {
+            "purpose": "no",
+            "made-meaning": "yes"
+          }
+        },
+        {
+          "id": "brute-existence",
+          "text": "It simply exists. It doesn’t need a reason.",
+          "effects": {
+            "brute-existence": "yes"
+          }
+        },
+        {
+          "id": "purpose-unknowable",
+          "text": "I don’t think it’s possible for us to know.",
+          "effects": {
+            "purpose-unknowable": "yes"
+          }
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "id": "drought",
+      "name": "Influencing rain",
+      "text": "Imagine your town is experiencing a terrible drought. Which of these, if any, could actually make rain more likely?",
+      "status": "candidate",
+      "multi": true,
+      "options": [
+        {
+          "id": "petition-rain",
+          "text": "Asking God to intervene.",
+          "effects": {
+            "petition-rain": "yes"
+          }
+        },
+        {
+          "id": "spirit-rain",
+          "text": "Asking spirits, ancestors or other beings to intervene.",
+          "effects": {
+            "spirit-rain": "yes"
+          }
+        },
+        {
+          "id": "ritual-rain",
+          "text": "Performing a ceremony or ritual.",
+          "effects": {
+            "ritual-rain": "yes"
+          }
+        },
+        {
+          "id": "intention-rain",
+          "text": "Directing collective intention toward making it rain.",
+          "effects": {
+            "intention-rain": "yes"
+          }
+        },
+        {
+          "id": "energy-rain",
+          "text": "Working with subtle energies or forces we don’t yet understand.",
+          "effects": {
+            "energy-rain": "yes"
+          }
+        }
+      ],
+      "blocks": [
+        "rain"
+      ]
+    },
+    {
+      "id": "worlds",
+      "name": "Other realities",
+      "text": "Which of these do you think might actually exist?",
+      "status": "candidate",
+      "multi": true,
+      "options": [
+        {
+          "id": "other-cosmos",
+          "text": "Other physical universes beyond our own.",
+          "effects": {
+            "other-cosmos": "yes"
+          },
+          "possible": true
+        },
+        {
+          "id": "branches",
+          "text": "Parallel versions of our universe where different things happened.",
+          "effects": {
+            "branches": "yes"
+          },
+          "possible": true
+        },
+        {
+          "id": "cosmic-cycles",
+          "text": "Universes that existed before ours or will exist after it.",
+          "effects": {
+            "cosmic-cycles": "yes"
+          },
+          "possible": true
+        },
+        {
+          "id": "higher-space",
+          "text": "Higher dimensions that contain our universe.",
+          "effects": {
+            "higher-space": "yes"
+          },
+          "possible": true
+        },
+        {
+          "id": "spirit-worlds",
+          "text": "Spiritual realms that people can come into contact with.",
+          "effects": {
+            "spirit-worlds": "yes"
+          },
+          "possible": true
+        },
+        {
+          "id": "simulation",
+          "text": "A deeper reality in which our universe is being simulated.",
+          "effects": {
+            "simulation": "yes"
+          },
+          "possible": true
+        }
+      ],
+      "blocks": [
+        "other-universes"
+      ]
+    },
+    {
+      "id": "visitors",
+      "name": "Ancient intervention",
+      "text": "What, if anything, do you think visitors from another planet did here?",
+      "multi": true,
+      "options": [
+        {
+          "id": "edited-humans",
+          "text": "They changed the genes of early humans.",
+          "effects": {
+            "edited-humans": "yes"
+          }
+        },
+        {
+          "id": "taught-technology",
+          "text": "They taught ancient civilizations advanced techniques.",
+          "effects": {
+            "taught-technology": "yes"
+          }
+        },
+        {
+          "id": "inspired-religion",
+          "text": "People mistook them for gods, giving rise to major religions.",
+          "effects": {
+            "inspired-religion": "yes"
+          }
+        },
+        {
+          "id": "still-here",
+          "text": "They visited long ago and are still here, watching or influencing us.",
+          "effects": {
+            "still-here": "yes"
+          }
+        }
+      ],
+      "blocks": [
+        "ancient-contact"
+      ],
+      "expanded": true
+    },
+    {
+      "id": "secrets",
+      "name": "Hidden knowledge",
+      "text": "Which of these things, if any, do you think are being deliberately hidden from us?",
+      "multi": true,
+      "options": [
+        {
+          "id": "lost-history",
+          "text": "Evidence of entire civilizations missing from the history books.",
+          "effects": {
+            "lost-history": "yes"
+          }
+        },
+        {
+          "id": "suppressed-physics",
+          "text": "Discoveries that would overturn our understanding of physics.",
+          "effects": {
+            "suppressed-physics": "yes"
+          }
+        },
+        {
+          "id": "coordinated-deception",
+          "text": "How much powerful institutions work together to mislead the public.",
+          "effects": {
+            "coordinated-deception": "yes"
+          }
+        },
+        {
+          "id": "earth-concealment",
+          "text": "Evidence that the Earth is flat.",
+          "effects": {
+            "earth-concealment": "yes"
+          }
+        },
+        {
+          "id": "veil",
+          "text": "Our true nature and potential, because some force wants to keep us unaware.",
+          "effects": {
+            "veil": "yes"
+          }
+        }
+      ],
+      "blocks": [
+        "concealment"
+      ],
+      "expanded": true
+    },
+    {
+      "id": "quantum-mind",
+      "name": "Quantum observation",
+      "text": "Do you think a conscious observer can affect the outcome of a quantum experiment just by being aware of it?",
+      "note": "Imagine the measuring equipment works exactly the same way either way.",
+      "trial": true,
+      "binary": true,
+      "blocks": [],
+      "options": [
+        {
+          "id": "yes",
+          "text": "Yes",
+          "effects": {
+            "quantum-mind": "yes"
+          }
+        },
+        {
+          "id": "no",
+          "text": "No",
+          "effects": {
+            "quantum-mind": "no"
+          }
+        }
+      ]
+    },
+    {
+      "id": "life-force",
+      "name": "Life force",
+      "text": "Which of these do you think people can actually sense or direct?",
+      "note": "",
+      "trial": true,
+      "binary": false,
+      "blocks": [],
+      "options": [
+        {
+          "id": "shared",
+          "text": "A life force that flows through all living things.",
+          "effects": {
+            "vital-energy": "yes",
+            "shared-force": "yes"
+          }
+        },
+        {
+          "id": "subtle",
+          "text": "Subtle energies, like those associated with auras or chakras.",
+          "effects": {
+            "vital-energy": "yes",
+            "subtle-fields": "yes"
+          }
+        },
+        {
+          "id": "both",
+          "text": "Both.",
+          "effects": {
+            "vital-energy": "yes",
+            "shared-force": "yes",
+            "subtle-fields": "yes"
+          }
+        },
+        {
+          "id": "neither",
+          "text": "Neither. I don’t believe in a literal energy people can channel.",
+          "effects": {
+            "vital-energy": "no",
+            "shared-force": "no",
+            "subtle-fields": "no"
+          }
+        }
+      ]
+    },
+    {
+      "id": "divine-ai",
+      "name": "AI as a deity",
+      "text": "Could an artificial intelligence literally become a god?",
+      "note": "Think of an actual deity, beyond a machine that seems all-knowing or inspires worship.",
+      "trial": true,
+      "binary": true,
+      "blocks": [],
+      "options": [
+        {
+          "id": "yes",
+          "text": "Yes",
+          "effects": {
+            "divine-ai": "yes"
+          }
+        },
+        {
+          "id": "no",
+          "text": "No",
+          "effects": {
+            "divine-ai": "no"
+          }
+        }
+      ]
+    }
+  ]
+}

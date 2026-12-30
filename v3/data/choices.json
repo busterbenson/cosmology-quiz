@@ -1,0 +1,789 @@
+[
+  {
+    "id": "god-belief",
+    "name": "Belief in God",
+    "status": "candidate",
+    "text": "Do you believe in God?",
+    "note": "Choose the closest fit. You can worship one deity and allow others to exist. Choosing the universe as God or source leaves the number of deities open.",
+    "features": [
+      "one-god"
+    ],
+    "options": [
+      {
+        "id": "one",
+        "text": "Yes, one and only one God.",
+        "effects": {
+          "one-god": "yes"
+        }
+      },
+      {
+        "id": "plural",
+        "text": "Yes, potentially more than one god or deity.",
+        "effects": {
+          "one-god": "plural"
+        }
+      },
+      {
+        "id": "source",
+        "text": "I think of the universe itself as God or source.",
+        "effects": {
+          "one-god": "source"
+        }
+      },
+      {
+        "id": "none",
+        "text": "No, I do not.",
+        "effects": {
+          "one-god": "none"
+        }
+      },
+      {
+        "id": "unsure",
+        "text": "I’m not sure.",
+        "effects": {
+          "one-god": "belief-unsure"
+        }
+      },
+      {
+        "id": "skip",
+        "text": "Skip",
+        "effects": {
+          "one-god": "skip"
+        }
+      }
+    ],
+    "responses": {
+      "plural": {
+        "feature": "one-god",
+        "judgments": {
+          "view_ec868f0c80": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_6343117ae0": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_e9fa319353": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_1e67503e51": {
+            "factor": 5,
+            "why": "Several real gods fit directly. The answer expresses possibility, so it is weaker than a firm affirmation of many."
+          },
+          "view_da18c08275": {
+            "factor": 2,
+            "why": "Practice with several deities fits without settling belief about their independent existence."
+          },
+          "theism": {
+            "factor": 0.2,
+            "why": "Openness to additional gods is in strong tension with the explicit single God."
+          },
+          "view_b28bda1e73": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_d88c23add9": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_436c7d329e": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_d2d436b051": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_355510b16d": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_d1fe38d203": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_10b88d213e": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_913aa0bb28": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_9f498e0506": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_40fd6da7b9": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_276fda7085": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          },
+          "view_dfa682a807": {
+            "factor": 0.5,
+            "why": "The account centers on one God. Openness to other gods is weak counterevidence."
+          }
+        }
+      },
+      "source": {
+        "feature": "one-god",
+        "judgments": {
+          "view_d1fe38d203": {
+            "factor": 10,
+            "why": "Explicit identity between God and Nature."
+          },
+          "view_34d044f1db": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_d80070332c": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_3ddc1a78b4": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_4947866d0c": {
+            "factor": 5,
+            "why": "The whole cosmos is revered or understood as a divine unity. The wording allows impersonal source language."
+          },
+          "view_dcbac60557": {
+            "factor": 2,
+            "why": "Unity or divine manifestation fits some readings of source, without requiring the label God."
+          },
+          "view_412014dc41": {
+            "factor": 2,
+            "why": "Unity or divine manifestation fits some readings of source, without requiring the label God."
+          },
+          "view_355510b16d": {
+            "factor": 0.5,
+            "why": "The divine includes or exceeds the cosmos. Source language leaves some room for overlap."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.5,
+            "why": "The divine includes or exceeds the cosmos. Source language leaves some room for overlap."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.5,
+            "why": "The divine includes or exceeds the cosmos. Source language leaves some room for overlap."
+          },
+          "view_b28bda1e73": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_c661ecba66": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_d88c23add9": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_436c7d329e": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_276fda7085": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "view_dfa682a807": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          },
+          "theism": {
+            "factor": 0.5,
+            "why": "The account distinguishes the universe from its maker or sustaining ground. The word source leaves room for interpretation."
+          }
+        }
+      },
+      "none": {
+        "feature": "one-god",
+        "judgments": {
+          "view_b28bda1e73": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_a4ac6eb045": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_c661ecba66": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_d88c23add9": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_436c7d329e": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_d2d436b051": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_ec868f0c80": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_355510b16d": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_6343117ae0": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_e9fa319353": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_1e67503e51": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_10b88d213e": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_913aa0bb28": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_9f498e0506": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_40fd6da7b9": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_276fda7085": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_dfa682a807": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "theism": {
+            "factor": 0.1,
+            "why": "The description explicitly relies on at least one actual god. Denial conflicts with that commitment."
+          },
+          "view_cb257a41b5": {
+            "factor": 0.2,
+            "why": "Divine emanation or active worship of deities strongly suggests belief."
+          },
+          "view_da18c08275": {
+            "factor": 0.2,
+            "why": "Divine emanation or active worship of deities strongly suggests belief."
+          },
+          "view_15ebba2dda": {
+            "factor": 0.5,
+            "why": "An initiator or an impersonal divine reality need not be called God."
+          },
+          "view_b22fedf7d0": {
+            "factor": 0.5,
+            "why": "An initiator or an impersonal divine reality need not be called God."
+          },
+          "view_d1fe38d203": {
+            "factor": 0.5,
+            "why": "An initiator or an impersonal divine reality need not be called God."
+          },
+          "view_03b8587bfe": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          },
+          "view_33a18f0ed7": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          },
+          "view_6972a18ed5": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          },
+          "view_ad459614b9": {
+            "factor": 2,
+            "why": "A fully natural or physical account fits disbelief without requiring it."
+          }
+        }
+      },
+      "belief-unsure": {
+        "feature": "one-god",
+        "judgments": {
+          "view_d62373f871": {
+            "factor": 1.25,
+            "why": "Agnosticism about ultimate claims supports uncertainty here, though each profile is broader than a single question about God."
+          },
+          "view_ae7edd1933": {
+            "factor": 1.25,
+            "why": "Agnosticism about ultimate claims supports uncertainty here, though each profile is broader than a single question about God."
+          },
+          "view_b28bda1e73": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_a4ac6eb045": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_c661ecba66": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_d88c23add9": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_436c7d329e": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_d2d436b051": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_ec868f0c80": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_355510b16d": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_64c2a6174b": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_6343117ae0": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_e9fa319353": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_1e67503e51": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_10b88d213e": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_913aa0bb28": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_9f498e0506": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_40fd6da7b9": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_276fda7085": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_dfa682a807": {
+            "factor": 0.5,
+            "why": "At least one deity plays an explicit role. Doubt about existence carries more tension than doubt about the exact count."
+          },
+          "view_da18c08275": {
+            "factor": 0.8,
+            "why": "Divine emanation or worship suggests belief while allowing some uncertainty."
+          },
+          "view_34d044f1db": {
+            "factor": 1,
+            "why": "Reverence for nature is explicit. Uncertainty about calling it God is compatible with this account."
+          }
+        },
+        "kind": "unsure"
+      }
+    }
+  },
+  {
+    "id": "physical-reality",
+    "name": "Physical reality",
+    "status": "candidate",
+    "text": "Which of these views about reality feels most true?",
+    "note": "Choose the closest fit. “First” means more fundamental, even if individual minds appeared much later. If none fits, you can skip.",
+    "features": [
+      "physical"
+    ],
+    "options": [
+      {
+        "id": "matter",
+        "text": "Matter and energy are fundamental. They eventually gave rise to life and minds.",
+        "effects": {
+          "physical": "matter"
+        }
+      },
+      {
+        "id": "mind",
+        "text": "Mind or consciousness is fundamental. Matter and energy appear within it.",
+        "effects": {
+          "physical": "mind"
+        }
+      },
+      {
+        "id": "dual",
+        "text": "Mind and matter are both fundamental, like spirit and body. Neither comes from the other.",
+        "effects": {
+          "physical": "dual"
+        }
+      },
+      {
+        "id": "deeper",
+        "text": "Something else is more fundamental than both mind and matter.",
+        "effects": {
+          "physical": "deeper"
+        }
+      },
+      {
+        "id": "unsure",
+        "text": "I’m not sure.",
+        "effects": {
+          "physical": "foundation-unsure"
+        }
+      },
+      {
+        "id": "skip",
+        "text": "Skip",
+        "effects": {
+          "physical": "skip"
+        }
+      }
+    ],
+    "responses": {
+      "matter": {
+        "feature": "physical",
+        "judgments": {
+          "view_03b8587bfe": {
+            "factor": 10,
+            "why": "The profile puts physical reality at the base and treats individual minds as physically realized.",
+            "ifExcluded": {
+              "factor": 0.1,
+              "why": "Conflicts with the selected foundation. The profile puts physical reality at the base and treats individual minds as physically realized."
+            }
+          },
+          "view_33a18f0ed7": {
+            "factor": 10,
+            "why": "The profile puts physical reality at the base and treats individual minds as physically realized.",
+            "ifExcluded": {
+              "factor": 0.1,
+              "why": "Conflicts with the selected foundation. The profile puts physical reality at the base and treats individual minds as physically realized."
+            }
+          },
+          "view_6972a18ed5": {
+            "factor": 10,
+            "why": "The profile puts physical reality at the base and treats individual minds as physically realized.",
+            "ifExcluded": {
+              "factor": 0.1,
+              "why": "Conflicts with the selected foundation. The profile puts physical reality at the base and treats individual minds as physically realized."
+            }
+          },
+          "view_34d044f1db": {
+            "factor": 2,
+            "why": "The natural account fits an evolutionary origin of minds. It need not settle the ultimate foundation."
+          },
+          "view_d6c3b1ef5b": {
+            "factor": 2,
+            "why": "The natural account fits an evolutionary origin of minds. It need not settle the ultimate foundation."
+          },
+          "view_67ebd8d028": {
+            "factor": 2,
+            "why": "The natural account fits an evolutionary origin of minds. It need not settle the ultimate foundation."
+          },
+          "view_ad459614b9": {
+            "factor": 2,
+            "why": "The natural account fits an evolutionary origin of minds. It need not settle the ultimate foundation."
+          },
+          "view_2f53702b70": {
+            "factor": 2,
+            "why": "The natural account fits an evolutionary origin of minds. It need not settle the ultimate foundation."
+          },
+          "view_10b88d213e": {
+            "factor": 1,
+            "why": "An evolutionary history alone does not establish that matter is fundamental."
+          },
+          "view_913aa0bb28": {
+            "factor": 1,
+            "why": "An evolutionary history alone does not establish that matter is fundamental."
+          },
+          "view_9f498e0506": {
+            "factor": 1,
+            "why": "An evolutionary history alone does not establish that matter is fundamental."
+          },
+          "view_40fd6da7b9": {
+            "factor": 1,
+            "why": "An evolutionary history alone does not establish that matter is fundamental."
+          },
+          "view_186cdb37f7": {
+            "factor": 0.5,
+            "why": "The profile treats experience as intrinsic rather than a late arrival."
+          }
+        },
+        "contrasts": [
+          "mind",
+          "dual",
+          "deeper"
+        ]
+      },
+      "mind": {
+        "feature": "physical",
+        "judgments": {
+          "view_e0bb0ad5be": {
+            "factor": 10,
+            "why": "The description explicitly places consciousness before physical reality.",
+            "ifExcluded": {
+              "factor": 0.1,
+              "why": "Conflicts with the selected foundation. The description explicitly places consciousness before physical reality."
+            }
+          },
+          "view_7f1fd73c8a": {
+            "factor": 10,
+            "why": "The description explicitly places consciousness before physical reality.",
+            "ifExcluded": {
+              "factor": 0.1,
+              "why": "Conflicts with the selected foundation. The description explicitly places consciousness before physical reality."
+            }
+          },
+          "view_97233789c0": {
+            "factor": 5,
+            "why": "This specific account places experience or awareness at the ground of appearances. Other interpretations remain possible.",
+            "ifExcluded": {
+              "factor": 0.2,
+              "why": "Conflicts with the selected foundation. This specific account places experience or awareness at the ground of appearances. Other interpretations remain possible."
+            }
+          },
+          "view_a4e8ddb838": {
+            "factor": 5,
+            "why": "This specific account places experience or awareness at the ground of appearances. Other interpretations remain possible.",
+            "ifExcluded": {
+              "factor": 0.2,
+              "why": "Conflicts with the selected foundation. This specific account places experience or awareness at the ground of appearances. Other interpretations remain possible."
+            }
+          },
+          "view_c23f4bc72c": {
+            "factor": 5,
+            "why": "Consciousness generates the experienced world here. Its own ultimate status is less certain.",
+            "ifExcluded": {
+              "factor": 0.5,
+              "why": "Conflicts with the selected foundation. Consciousness generates the experienced world here. Its own ultimate status is less certain."
+            }
+          },
+          "view_412014dc41": {
+            "factor": 5,
+            "why": "Consciousness generates the experienced world here. Its own ultimate status is less certain.",
+            "ifExcluded": {
+              "factor": 0.5,
+              "why": "Conflicts with the selected foundation. Consciousness generates the experienced world here. Its own ultimate status is less certain."
+            }
+          },
+          "view_cf4ac9fe90": {
+            "factor": 5,
+            "why": "Consciousness generates the experienced world here. Its own ultimate status is less certain.",
+            "ifExcluded": {
+              "factor": 0.5,
+              "why": "Conflicts with the selected foundation. Consciousness generates the experienced world here. Its own ultimate status is less certain."
+            }
+          },
+          "view_dcbac60557": {
+            "factor": 5,
+            "why": "The profile identifies ultimate reality with the deepest self and describes a universe knowing itself."
+          },
+          "view_c26097c258": {
+            "factor": 1,
+            "why": "The mind structures experience. That leaves the nature of reality in itself open."
+          },
+          "view_186cdb37f7": {
+            "factor": 0.5,
+            "why": "The profile rejects matter emerging from consciousness."
+          }
+        },
+        "contrasts": [
+          "matter",
+          "dual",
+          "deeper"
+        ]
+      },
+      "dual": {
+        "feature": "physical",
+        "judgments": {
+          "view_186cdb37f7": {
+            "factor": 2,
+            "why": "Both matter and experience have basic roles. Intrinsic experience need not imply two substances."
+          },
+          "view_5cde3a7be7": {
+            "factor": 5,
+            "why": "Mind and matter are one explicit reading. The alternative good and evil reading does not settle this question."
+          },
+          "view_dcebf03875": {
+            "factor": 5,
+            "why": "Souls and matter are both listed as fundamental, alongside other ingredients.",
+            "ifExcluded": {
+              "factor": 0.2,
+              "why": "Conflicts with the selected foundation. Souls and matter are both listed as fundamental, alongside other ingredients."
+            }
+          },
+          "view_c661ecba66": {
+            "factor": 2,
+            "why": "The opposition of spirit and matter fits, though the origins of matter remain ambiguous."
+          },
+          "view_dcbac60557": {
+            "factor": 0.5,
+            "why": "A sharp division is in tension with the unity described here."
+          },
+          "view_d80070332c": {
+            "factor": 0.5,
+            "why": "A sharp division is in tension with the unity described here."
+          },
+          "view_4947866d0c": {
+            "factor": 0.5,
+            "why": "A sharp division is in tension with the unity described here."
+          }
+        },
+        "contrasts": [
+          "matter",
+          "mind",
+          "deeper"
+        ]
+      },
+      "deeper": {
+        "feature": "physical",
+        "judgments": {
+          "view_32f036c5e7": {
+            "factor": 5,
+            "why": "Information underlies matter. The position of mind relative to information is less explicit.",
+            "ifExcluded": {
+              "factor": 0.5,
+              "why": "Conflicts with the selected foundation. Information underlies matter. The position of mind relative to information is less explicit."
+            }
+          },
+          "mathematical-universe": {
+            "factor": 5,
+            "why": "Both particles and observers belong to a mathematical structure. This is a strong fit without uniquely identifying mathematics.",
+            "ifExcluded": {
+              "factor": 0.5,
+              "why": "Conflicts with the selected foundation. Both particles and observers belong to a mathematical structure. This is a strong fit without uniquely identifying mathematics."
+            }
+          },
+          "view_8cfee54d05": {
+            "factor": 5,
+            "why": "Underlying computation is a plausible common basis. It may also be intrinsic to physical reality."
+          },
+          "view_450274f0f3": {
+            "factor": 2,
+            "why": "Information underlies aspects of physical structure. The description does not settle the origin of mind."
+          },
+          "view_e1e244fdd8": {
+            "factor": 2,
+            "why": "Information underlies aspects of physical structure. The description does not settle the origin of mind."
+          },
+          "view_599d7279bc": {
+            "factor": 2,
+            "why": "A simulator can underlie this experienced world. Its own world might still be physical or mental."
+          },
+          "view_01963379d5": {
+            "factor": 2,
+            "why": "A simulator can underlie this experienced world. Its own world might still be physical or mental."
+          },
+          "view_f2c94d51f0": {
+            "factor": 2,
+            "why": "A simulator can underlie this experienced world. Its own world might still be physical or mental."
+          },
+          "view_cf4ac9fe90": {
+            "factor": 0.5,
+            "why": "The simulation is explicitly generated by consciousness in this account."
+          },
+          "view_d88c23add9": {
+            "factor": 2,
+            "why": "A divine ground can support both, though some respondents would count it as mind."
+          },
+          "view_436c7d329e": {
+            "factor": 2,
+            "why": "A divine ground can support both, though some respondents would count it as mind."
+          },
+          "view_cb257a41b5": {
+            "factor": 2,
+            "why": "A divine ground can support both, though some respondents would count it as mind."
+          },
+          "theism": {
+            "factor": 2,
+            "why": "A divine ground can support both, though some respondents would count it as mind."
+          },
+          "view_d1fe38d203": {
+            "factor": 2,
+            "why": "A single substance or underlying process can be understood as prior to mental and physical distinctions."
+          },
+          "view_d80070332c": {
+            "factor": 2,
+            "why": "A single substance or underlying process can be understood as prior to mental and physical distinctions."
+          },
+          "view_751c6ce9f3": {
+            "factor": 2,
+            "why": "A single substance or underlying process can be understood as prior to mental and physical distinctions."
+          },
+          "view_12aefa8ab4": {
+            "factor": 2,
+            "why": "The profile locates the parts in a deeper pattern without explicitly putting that pattern before mind."
+          },
+          "view_0241ca3326": {
+            "factor": 2,
+            "why": "The profile locates the parts in a deeper pattern without explicitly putting that pattern before mind."
+          },
+          "view_2be4569323": {
+            "factor": 1,
+            "why": "Rejecting independent foundations does not imply accepting a deeper substance."
+          },
+          "view_dcbac60557": {
+            "factor": 1,
+            "why": "The ultimate self may be understood as consciousness itself or as beyond the distinction."
+          }
+        },
+        "contrasts": [
+          "matter",
+          "mind",
+          "dual"
+        ]
+      },
+      "foundation-unsure": {
+        "feature": "physical",
+        "judgments": {
+          "view_d62373f871": {
+            "factor": 2,
+            "why": "The profile explicitly suspends judgment on ultimate explanations."
+          },
+          "view_ae7edd1933": {
+            "factor": 2,
+            "why": "The profile explicitly suspends judgment on ultimate explanations."
+          }
+        },
+        "kind": "unsure"
+      }
+    }
+  }
+]

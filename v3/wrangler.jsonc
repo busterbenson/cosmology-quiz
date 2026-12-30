@@ -1,0 +1,16 @@
+{
+  "name": "cosmology-quiz",
+  "compatibility_date": "2026-12-27",
+  "main": "worker.mjs",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "cosmology-quiz.com", "custom_domain": true },
+    { "pattern": "www.cosmology-quiz.com", "custom_domain": true }
+  ],
+  "vars": { "DELIVERY": "enabled", "REVIEW_OWNER_SHA256": "1476e5da8dbbe8f4659248b16cccca57e9a4aebdd60b5eefb16863a62792289d", "GOOGLE_CLIENT_ID": "815969108689-6iallbev9nh65sovdrvt2hnjl00gl3nl.apps.googleusercontent.com" },
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "d1_databases": [{"binding":"PILOT","database_name":"cosmology-quiz-pilot"}],
+  "triggers": {"crons":["17 * * * *"]},
+  "assets": { "directory": "./dist", "binding":"ASSETS", "run_worker_first":["/api/*","/review"] }
+}

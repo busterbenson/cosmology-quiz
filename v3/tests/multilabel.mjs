@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {dimensions} from '../experiment/dimensions.mjs';
+import {evaluate,summary} from '../experiment/metrics.mjs';
+const views=JSON.parse(readFileSync(new URL('../data/worldviews.json',import.meta.url)));
+assert.deepEqual(Object.keys(dimensions).sort(),views.map(v=>v.id).sort());
+const rows=views.slice(0,10).map(v=>({id:v.id,score:2}));
+const labels=rows.slice(0,2).map((v,i)=>({id:v.id,grade:2-i}));
+const tied=evaluate(rows,labels);
+assert.equal(tied.precision,.2);
+assert.equal(tied.recall,.5);
+assert.equal(summary([{labels,...tied}]).macro,.5);
+assert.deepEqual(evaluate([...rows].reverse(),labels),tied);
+rows[0].score=4;rows[1].score=3;
+assert.equal(evaluate(rows,labels).ndcg,1);
+assert.equal(evaluate([],labels).recall,0);
+console.log('107 profiles, graded relevance, abstention and fractional ties passed');

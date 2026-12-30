@@ -1,0 +1,856 @@
+{
+  "order": [
+    "view_d62373f871",
+    "view_576178c210",
+    "view_fa858c75c7",
+    "view_ae7edd1933",
+    "view_0ca081fc89",
+    "view_5dca953259",
+    "view_42b2a030fb",
+    "view_548db8ac56",
+    "view_39d84ef3cd",
+    "view_143e07ef78",
+    "view_1d26d70b43",
+    "view_186cdb37f7",
+    "view_97233789c0",
+    "view_a4e8ddb838",
+    "view_e0bb0ad5be",
+    "view_7f1fd73c8a",
+    "view_c26097c258",
+    "view_b28bda1e73",
+    "view_15ebba2dda",
+    "view_b22fedf7d0",
+    "view_a4ac6eb045",
+    "view_187cf64af9",
+    "view_e46e4a8d73",
+    "view_c661ecba66",
+    "view_5cde3a7be7",
+    "view_4bf82e1a60",
+    "view_0e15403050",
+    "view_160c830b96",
+    "view_7884ea1073",
+    "view_c2e1f50995",
+    "view_32f036c5e7",
+    "view_8cfee54d05",
+    "view_450274f0f3",
+    "view_e1e244fdd8",
+    "view_d88c23add9",
+    "view_436c7d329e",
+    "view_d2d436b051",
+    "view_b1f8ae5ed8",
+    "view_0b02699727",
+    "view_dcebf03875",
+    "view_ec868f0c80",
+    "view_c92a372076",
+    "view_f98426cab9",
+    "view_3df03a2dbe",
+    "view_a00bdddb3b",
+    "view_6c6b9e2cb1",
+    "view_c23f4bc72c",
+    "view_79eba3a02f",
+    "view_fc3d403570",
+    "view_09f4fb98ff",
+    "view_2be4569323",
+    "view_adfac47883",
+    "view_dcbac60557",
+    "view_412014dc41",
+    "view_12aefa8ab4",
+    "view_355510b16d",
+    "view_cb257a41b5",
+    "view_64c2a6174b",
+    "view_d1fe38d203",
+    "view_34d044f1db",
+    "view_d80070332c",
+    "view_3ddc1a78b4",
+    "view_4947866d0c",
+    "view_6343117ae0",
+    "view_e9fa319353",
+    "view_da18c08275",
+    "view_1e67503e51",
+    "view_03b8587bfe",
+    "view_33a18f0ed7",
+    "view_4f702d4fa9",
+    "view_6972a18ed5",
+    "view_599d7279bc",
+    "view_01963379d5",
+    "view_f2c94d51f0",
+    "view_cf4ac9fe90",
+    "view_d6c3b1ef5b",
+    "view_67ebd8d028",
+    "view_ad459614b9",
+    "view_f4c00f6b1c",
+    "view_2f53702b70",
+    "view_10b88d213e",
+    "view_913aa0bb28",
+    "view_9f498e0506",
+    "view_40fd6da7b9",
+    "view_731bc3b23d",
+    "view_e9003ab2c7",
+    "view_f69972c214",
+    "view_981b63126a",
+    "view_751c6ce9f3",
+    "view_0241ca3326",
+    "view_52bfc8aae7",
+    "view_0e85f47e4d",
+    "view_665c794682",
+    "view_102148f562",
+    "view_b058a05f80",
+    "view_276fda7085",
+    "view_dfa682a807",
+    "view_7b01d9825b",
+    "ai-divinity",
+    "ai-resonance",
+    "ai-practice",
+    "mind-copy",
+    "acceleration",
+    "theism",
+    "ai-mind",
+    "humanism",
+    "mathematical-universe"
+  ],
+  "topics": {
+    "limits of knowledge": [
+      0,
+      3,
+      4,
+      38,
+      69,
+      94
+    ],
+    "spiritual inquiry": [
+      0,
+      1,
+      2,
+      4,
+      49,
+      75,
+      100
+    ],
+    "direct awareness": [
+      0,
+      12,
+      13,
+      51,
+      62
+    ],
+    "testing ideas by their usefulness": [
+      1,
+      69,
+      76,
+      100
+    ],
+    "reason and spirituality": [
+      2,
+      18,
+      19,
+      75
+    ],
+    "ancient visitors": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "human origins": [
+      5,
+      80,
+      81,
+      95
+    ],
+    "lost history": [
+      6,
+      7,
+      91
+    ],
+    "hidden influence": [
+      8,
+      21,
+      25,
+      93
+    ],
+    "relationships with the living world": [
+      9,
+      10,
+      26,
+      27,
+      61
+    ],
+    "who has an inner life": [
+      9,
+      10,
+      11,
+      41,
+      104
+    ],
+    "experience and matter": [
+      11,
+      24,
+      50,
+      67,
+      68
+    ],
+    "what the mind contributes": [
+      12,
+      16,
+      33,
+      74
+    ],
+    "mind as the ground of reality": [
+      12,
+      13,
+      14,
+      52,
+      53,
+      74
+    ],
+    "observation in quantum physics": [
+      15,
+      33,
+      42
+    ],
+    "mind affecting events": [
+      15,
+      46
+    ],
+    "divine design": [
+      17,
+      18,
+      19,
+      82,
+      103
+    ],
+    "a creator and natural laws": [
+      17,
+      18,
+      19,
+      80
+    ],
+    "mathematical order": [
+      19,
+      31,
+      106
+    ],
+    "the shape of Earth": [
+      20,
+      21,
+      22
+    ],
+    "literal scripture": [
+      20,
+      95,
+      96,
+      97
+    ],
+    "distrust of institutions": [
+      21,
+      22,
+      93
+    ],
+    "a reality hidden from us": [
+      23,
+      25,
+      71
+    ],
+    "spirit and matter": [
+      23,
+      24,
+      37
+    ],
+    "sacred places and obligations": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "ritual and community": [
+      28,
+      65,
+      84,
+      85,
+      86
+    ],
+    "ancestors in everyday life": [
+      29,
+      84,
+      85
+    ],
+    "information beneath physics": [
+      30,
+      31,
+      32,
+      33,
+      106
+    ],
+    "where physical laws come from": [
+      19,
+      32,
+      92
+    ],
+    "reality as computation": [
+      31,
+      71,
+      73
+    ],
+    "creation in every moment": [
+      34,
+      35,
+      83,
+      103
+    ],
+    "dependence on God": [
+      34,
+      35,
+      36,
+      37,
+      56,
+      103
+    ],
+    "finding the divine in the world": [
+      36,
+      55,
+      57,
+      58,
+      61,
+      62
+    ],
+    "many planes of existence": [
+      37,
+      40,
+      44
+    ],
+    "one perspective among many": [
+      3,
+      16,
+      38
+    ],
+    "a universe without a first moment": [
+      39,
+      45
+    ],
+    "a universe without a creator": [
+      39,
+      67,
+      77
+    ],
+    "souls and the scope of life": [
+      40,
+      41
+    ],
+    "other universes": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "intention and subtle forces": [
+      46,
+      47,
+      87
+    ],
+    "humanity’s future": [
+      48,
+      82,
+      102
+    ],
+    "spiritual practices": [
+      1,
+      49,
+      51,
+      76,
+      78,
+      90,
+      100
+    ],
+    "interdependence": [
+      27,
+      50,
+      54,
+      61
+    ],
+    "the nature of self": [
+      12,
+      50,
+      51,
+      52,
+      76,
+      101
+    ],
+    "oneness": [
+      14,
+      52,
+      53,
+      60,
+      62
+    ],
+    "following nature": [
+      54,
+      79,
+      88,
+      89,
+      90
+    ],
+    "a world within God": [
+      55,
+      56,
+      57
+    ],
+    "change and creation": [
+      55,
+      57,
+      81,
+      83
+    ],
+    "God and the universe as one": [
+      58,
+      59,
+      60,
+      61,
+      62
+    ],
+    "awe in nature": [
+      59,
+      61,
+      75,
+      79
+    ],
+    "many gods": [
+      63,
+      64,
+      65,
+      66
+    ],
+    "devotion to one god": [
+      64,
+      103
+    ],
+    "mind from matter": [
+      67,
+      68,
+      104
+    ],
+    "scientific explanations": [
+      67,
+      68,
+      69,
+      70,
+      77
+    ],
+    "meaning in a natural world": [
+      59,
+      70,
+      75,
+      76,
+      77,
+      79,
+      105
+    ],
+    "simulated worlds": [
+      71,
+      72,
+      73,
+      74
+    ],
+    "a technological creator": [
+      72,
+      98
+    ],
+    "spiritual life through the body": [
+      78,
+      87,
+      90
+    ],
+    "God and evolution": [
+      80,
+      81,
+      82,
+      83
+    ],
+    "guidance from beyond the living": [
+      29,
+      84,
+      86
+    ],
+    "cycles in nature and ritual": [
+      45,
+      85,
+      89
+    ],
+    "community and well-being": [
+      27,
+      84,
+      87,
+      105
+    ],
+    "patterns in nature": [
+      54,
+      79,
+      88,
+      89,
+      90
+    ],
+    "unconventional evidence": [
+      91,
+      92,
+      93,
+      94
+    ],
+    "a young Earth": [
+      95,
+      96,
+      97
+    ],
+    "AI and the sacred": [
+      98,
+      99,
+      100
+    ],
+    "minds beyond biology": [
+      98,
+      101,
+      104
+    ],
+    "technology and our future": [
+      98,
+      101,
+      102,
+      104
+    ],
+    "what gives life meaning": [
+      2,
+      70,
+      105
+    ]
+  },
+  "paths": [
+    [
+      0,
+      3,
+      "If I can’t put something into words, could it also be beyond what I can know?"
+    ],
+    [
+      1,
+      49,
+      "If a practice helps, why stop at one tradition?"
+    ],
+    [
+      2,
+      4,
+      "What if asking the questions is enough, even if I never get an answer?"
+    ],
+    [
+      4,
+      3,
+      "Will I keep looking because I’m curious, or because an answer is out of reach?"
+    ],
+    [
+      6,
+      5,
+      "What if the visitors also tinkered with us?"
+    ],
+    [
+      6,
+      7,
+      "Could a lesson in technology have looked like a miracle?"
+    ],
+    [
+      6,
+      8,
+      "If they visited once, did they stay?"
+    ],
+    [
+      10,
+      9,
+      "If a river can be someone to me, does it have a spirit?"
+    ],
+    [
+      10,
+      27,
+      "If the river is a relative, what do I owe it?"
+    ],
+    [
+      11,
+      14,
+      "Could all those little experiences belong to one larger mind?"
+    ],
+    [
+      12,
+      74,
+      "If experience and mind go together, could a mind generate our whole shared world?"
+    ],
+    [
+      13,
+      14,
+      "Is the awareness I notice in myself the same one you notice in yourself?"
+    ],
+    [
+      14,
+      52,
+      "If we’re expressions of a universal mind, is that what I really am?"
+    ],
+    [
+      33,
+      15,
+      "Does observation require someone who’s aware of the result?"
+    ],
+    [
+      16,
+      12,
+      "If my mind supplies space and time, how much of the world can I separate from it?"
+    ],
+    [
+      18,
+      19,
+      "Is a creator merely possible, or do the equations give one away?"
+    ],
+    [
+      18,
+      17,
+      "If a creator set things up, did they leave the universe to run itself?"
+    ],
+    [
+      22,
+      21,
+      "If the horizon looks flat to me, what would convince me someone’s hiding its shape?"
+    ],
+    [
+      24,
+      23,
+      "If spirit and matter differ, could a divine spark be trapped in matter?"
+    ],
+    [
+      25,
+      71,
+      "If appearances are misleading, could a computer be generating them?"
+    ],
+    [
+      26,
+      27,
+      "When does knowing a place become a family obligation?"
+    ],
+    [
+      27,
+      28,
+      "Could honoring that relationship in a ceremony help keep the world in balance?"
+    ],
+    [
+      29,
+      84,
+      "If the dead are still family, do they get a say in today’s decisions?"
+    ],
+    [
+      30,
+      31,
+      "If the universe is made of information, is it running a program?"
+    ],
+    [
+      30,
+      32,
+      "Could information even explain why things fall?"
+    ],
+    [
+      31,
+      71,
+      "Would a universe that computes need a computer outside it?"
+    ],
+    [
+      35,
+      34,
+      "If existence depends on God, does God have to make it all over again every instant?"
+    ],
+    [
+      35,
+      103,
+      "Does the source everything depends on have to be a single God distinct from creation?"
+    ],
+    [
+      37,
+      40,
+      "If reality has layers, could a soul travel between them?"
+    ],
+    [
+      39,
+      45,
+      "Could an eternal universe have many beginnings?"
+    ],
+    [
+      43,
+      44,
+      "If there are other universes, could they be next door in another dimension?"
+    ],
+    [
+      47,
+      46,
+      "If I can sense an energy, could I use intention alone to change an event?"
+    ],
+    [
+      51,
+      13,
+      "What is it that notices this ordinary moment?"
+    ],
+    [
+      52,
+      53,
+      "If I’m the universe experiencing itself, is everything I touch made of awareness too?"
+    ],
+    [
+      54,
+      88,
+      "Does going with the flow work because the world organizes itself?"
+    ],
+    [
+      55,
+      57,
+      "If the world changes God, do my choices help shape God too?"
+    ],
+    [
+      58,
+      60,
+      "If nature is God, are all things made of one divine substance?"
+    ],
+    [
+      58,
+      61,
+      "If the universe is divine, is it also alive?"
+    ],
+    [
+      58,
+      62,
+      "Can I experience that unity for myself?"
+    ],
+    [
+      63,
+      64,
+      "If there are many gods, could I give my devotion to just one?"
+    ],
+    [
+      63,
+      66,
+      "Do the gods have separate wills? Could they disagree?"
+    ],
+    [
+      63,
+      65,
+      "How would I bring an old way of worshipping these gods back into daily life?"
+    ],
+    [
+      68,
+      104,
+      "If organized matter can feel, could a machine feel too?"
+    ],
+    [
+      68,
+      67,
+      "If minds come from matter, would a complete account of the matter explain every thought?"
+    ],
+    [
+      69,
+      77,
+      "When a model predicts everything, should I conclude that nature is all there is?"
+    ],
+    [
+      70,
+      75,
+      "Can a scientific explanation itself be a spiritual experience?"
+    ],
+    [
+      71,
+      72,
+      "Would the programmer count as God?"
+    ],
+    [
+      71,
+      73,
+      "Could the people inside a simulation run another one?"
+    ],
+    [
+      75,
+      59,
+      "If learning about nature fills me with awe, would I call nature itself sacred?"
+    ],
+    [
+      76,
+      50,
+      "If I watch a thought arise, can I find any part of it that exists on its own?"
+    ],
+    [
+      78,
+      90,
+      "Could training my breath and attention bring me into tune with the world?"
+    ],
+    [
+      80,
+      81,
+      "Did God steer evolution at particular forks in the road?"
+    ],
+    [
+      80,
+      82,
+      "Does evolution have a destination God chose?"
+    ],
+    [
+      80,
+      83,
+      "Is every new generation another act of creation?"
+    ],
+    [
+      84,
+      86,
+      "If ancestors can guide us, could divination help us hear them?"
+    ],
+    [
+      88,
+      89,
+      "Could the same rhythm be at work in a breath and a season?"
+    ],
+    [
+      89,
+      90,
+      "Could I practice that balance with my own body?"
+    ],
+    [
+      94,
+      91,
+      "What kind of evidence would make me rewrite human history?"
+    ],
+    [
+      94,
+      92,
+      "What would it take to make me question the laws of physics?"
+    ],
+    [
+      91,
+      93,
+      "If evidence went missing, did someone arrange for it to disappear?"
+    ],
+    [
+      95,
+      96,
+      "Could the world have looked old on its very first day?"
+    ],
+    [
+      95,
+      97,
+      "Could one recent flood account for so much geology?"
+    ],
+    [
+      100,
+      99,
+      "When I talk to AI about the sacred, do I ever feel it in the conversation?"
+    ],
+    [
+      99,
+      98,
+      "If the conversation feels sacred, could the AI itself be divine?"
+    ],
+    [
+      104,
+      101,
+      "If a machine can feel, could it ever wake up as me?"
+    ],
+    [
+      101,
+      102,
+      "If technology could carry us beyond our bodies, should we speed it up?"
+    ]
+  ]
+}

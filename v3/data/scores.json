@@ -1,0 +1,5216 @@
+{
+  "view_d62373f871": {
+    "scope": "This view deliberately leaves metaphysical claims open.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 2,
+        "why": "Agnostic about foundations.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1.25,
+        "why": "Agnostic about ultimate beings. General metaphysical doubt only weakly supports uncertainty about the exact number of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Some insight comes only through direct experience. The priority in a conflict is less clear.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "No commitment to an ultimate end.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Openness to mystical experience gives no prediction about weather.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "No commitment to the underlying structure of reality.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_576178c210": {
+    "scope": "The value of a practice depends on its effect on the practitioner.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Usefulness leaves ontology open.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Practical value need not depend on a deity.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Practical effects matter, but a useful teaching could still win a disagreement.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Utility is independent of cosmic ends.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A personal benefit cannot establish a rainfall effect.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A practice can work in either kind of world.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_fa858c75c7": {
+    "scope": "Philosophical inquiry is the method here. The answers it yields remain open.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Reasoning is valued, with no rule for resolving experience against teaching.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_ae7edd1933": {
+    "scope": "The claim concerns limits on knowledge. Unknowability is compatible with either answer.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 2,
+        "why": "The account explicitly withholds ultimate explanations.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1.25,
+        "why": "Unknowability does not deny a deity. General metaphysical doubt only weakly supports uncertainty about the exact number of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Limits on evidence apply to both sources.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Limits on knowledge leave the existence of an intrinsic purpose open. Uncertainty about this specific claim is not required.",
+        "basis": "open",
+        "refs": [
+          "agn"
+        ]
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A provisional explanation leaves simulation open.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_0ca081fc89": {
+    "scope": "Exploration across traditions leaves the specific beliefs unresolved.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Remaining open does not select a tie-breaker.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_5dca953259": {
+    "scope": "Alien genetic engineering concerns human origins. It leaves all six claims unresolved.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_42b2a030fb": {
+    "scope": "A transfer of technology to early humans says nothing about the six claims.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_548db8ac56": {
+    "scope": "Aliens explain reported gods and miracles in this account.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Reinterpreting reported gods as alien visitors leaves a separate creator possible.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Technology might change weather through ordinary means. That would fall outside this question.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_39d84ef3cd": {
+    "scope": "Continued contact with aliens does not settle how reality works at its deepest level.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_143e07ef78": {
+    "scope": "Weather systems are explicitly among the beings with whom people maintain ritual relations.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Spirits do not establish a count of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Weather agency and reciprocal ritual give a possible route. No response to a rain request is promised.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_1d26d70b43": {
+    "scope": "This view allows multiple interpretations of personhood in nature.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Ecological and experiential interpretations leave physical foundations open.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Recognizing a natural entity as a person need not give ritual causal power.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_186cdb37f7": {
+    "scope": "Consciousness is described as intrinsic to matter.",
+    "judgments": {
+      "physical": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "The entry retains matter alongside fundamental mentality. Whether matter itself is basic is less explicit.",
+        "refs": [
+          "panpsychism"
+        ],
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Experience at the micro level does not decide whether there is an external simulator.",
+        "basis": "open",
+        "refs": [
+          "panpsychism"
+        ]
+      }
+    }
+  },
+  "view_97233789c0": {
+    "scope": "This particular profile describes a mind-dependent world.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "Its account of physical objects as manifestations of mind conflicts with independent physical foundations.",
+        "refs": [
+          "idealism"
+        ],
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An analogy to dream objects does not specify a generated simulation.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_a4e8ddb838": {
+    "scope": "The entry makes awareness the ground of everything.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "Physical objects depend on awareness in this profile.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Immediate meditative realization matters, but no explicit conflict rule is given.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_e0bb0ad5be": {
+    "scope": "The universe appears within a larger awareness.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "A material universe appearing within consciousness is derivative here.",
+        "refs": [
+          "idealism"
+        ],
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A dream analogy leaves deliberate simulation unsettled.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_7f1fd73c8a": {
+    "scope": "This scores the draft’s interpretation of observation, without endorsing a claim about physics.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The profile explicitly puts mind prior to matter.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Its account of observation provides no inference about wishing for rain.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_c26097c258": {
+    "scope": "This concerns the structure of experience.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Organizing appearances leaves the nature of things in themselves unsettled.",
+        "refs": [
+          "kant"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_b28bda1e73": {
+    "scope": "A single designer establishes natural laws and then leaves them alone.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An initial act of creation does not specify whether matter reduces to something deeper.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One designer is central, though the entry never rules out every other power. Uniqueness remains an inference.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Deliberate design suggests an aim. The goal of the whole universe is unstated.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The clockwork account leans against weather-changing rituals. A nonintervening God only rules out one route.",
+        "refs": [
+          "prayer"
+        ],
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A designed clockwork world may or may not be simulated.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_15ebba2dda": {
+    "scope": "An initiating creator with possible later involvement.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Initiation leaves the status of matter open.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "A creator need not be the only god. Even the title of God is left implicit.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Initiation by itself leaves the end open.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Possible intervention or fine-tuning does not imply responsiveness to a request for rain.",
+        "refs": [
+          "prayer"
+        ],
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_b22fedf7d0": {
+    "scope": "The designer can be abstract, even a mathematical ground.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The ground of laws need not be the substance of matter.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A mathematical source need not count as one God.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Life-permitting design gives a modest reason to infer an intention.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_a4ac6eb045": {
+    "scope": "The passage gives scripture priority on the shape of the Earth.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Reference to one divine authority suggests one God without ruling out others.",
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Scripture outranks conflicting scientific claims. A personal experience is a different kind of conflict.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_187cf64af9": {
+    "scope": "A proposed cover-up is about human institutions.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Distrusting institutions does not tell us whose spiritual teaching to trust.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Hiding the shape of a world differs from generating a world.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_e46e4a8d73": {
+    "scope": "Direct observation is central to this entry.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "The example favors observation over an abstract explanation. Extending that priority to spiritual teachings is tentative.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_c661ecba66": {
+    "scope": "A lesser maker constructs the material world in contrast to a higher divine source.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A maker shapes the material world. Its raw ingredients might predate the maker.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The status of the Demiurge relative to the true God leaves the count ambiguous.",
+        "basis": "open",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Entrapment suggests an aim for the constructed world, but its scope is unclear.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A flawed creation is not necessarily a simulation.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_5cde3a7be7": {
+    "scope": "The description conflates two types of dualism.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Matter is basic in the mind–matter version. The good–evil version leaves that open.",
+        "refs": [
+          "dualism"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_4bf82e1a60": {
+    "scope": "The claim is that ordinary experience is manipulated.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Personal awakening is a means of challenging received accounts.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A controlled perception can result from social deception or a constructed world.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_0e15403050": {
+    "scope": "Knowledge is learned through long relationships with particular lands.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Direct attention matters, but there is no explicit rejection of received teachings.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_160c830b96": {
+    "scope": "Nonhuman persons have intentions and relationships.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A network of persons leaves the number of gods open.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Relating to other persons does not guarantee control over rain.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_7884ea1073": {
+    "scope": "Ceremonies play a real role in maintaining cosmic balance.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Inherited practice and lived relationship work together.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Effective ceremony suggests a possible effect, but the text gives no weather example.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_c2e1f50995": {
+    "scope": "Ancestral guidance through dreams and visions is part of this profile.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Direct contact supplies knowledge, with no stated priority in a dispute.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Receiving guidance need not imply influence over weather.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_32f036c5e7": {
+    "scope": "Information is more basic than physical particles.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The entry explicitly derives physical reality from information.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Information as a foundation does not require a simulated world.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_8cfee54d05": {
+    "scope": "The draft puts computation at the foundation.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Underlying computation suggests a deeper description but could be identical to physical processes.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Intrinsic computation also works without an external simulator.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_450274f0f3": {
+    "scope": "Gravity, space and time are the named emergent quantities.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The description does not generalize that claim to all matter and energy.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An account of how gravity emerges does not determine why a universe exists.",
+        "basis": "open",
+        "refs": [
+          "info"
+        ]
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_e1e244fdd8": {
+    "scope": "Information limits shape the structure of the physical world.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The account rejects fundamental substances and forces as its explanation. A purely physical information model remains possible.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_d88c23add9": {
+    "scope": "The entire universe is continuously recreated by divine will.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "No physical state has an independent foundation in this draft.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "It names only God as the sole continuing source. Other divine beings are not explicitly excluded. Uniqueness remains an inference.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Sustaining the cosmos leaves the intended end open.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Sustaining the world does not entail answering a particular kind of request.",
+        "refs": [
+          "prayer"
+        ],
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_436c7d329e": {
+    "scope": "All things depend on the sole independently existing being.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "Nothing physical exists in its own right here.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Only God is independent here. Dependence does not resolve whether lesser beings can count as gods.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_d2d436b051": {
+    "scope": "The account describes created things expressing the attributes of God.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "why": "Matter can be fundamental while expressing divine qualities. No retains a weak lean because the description portrays the physical world as creation, without specifying what is fundamental.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The draft consistently attributes the whole created order to one God without an explicit rejection of other gods. Seeing divine attributes in creation leaves room for uncertainty about the number of gods.",
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Revealing attributes suggests an end, but a reflection need not be intended.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_b1f8ae5ed8": {
+    "scope": "The draft describes several planes of existence and many celestial mediators.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Multiple levels say little about which is basic.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The description mentions celestial mediators and gives no count of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_0b02699727": {
+    "scope": "The entry explains how different perspectives can each contain partial truths.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The claim about partial perspectives works under several accounts of matter.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Different partial truths need not imply any number of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Many perspectives can carry weight. No general tie-breaker is given.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_dcebf03875": {
+    "scope": "An eternal cosmos contains matter and souls as basic realities.",
+    "judgments": {
+      "physical": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "Matter is explicitly fundamental, even though souls are also basic.",
+        "refs": [
+          "jain"
+        ],
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An uncreated universe rules out the need for a creator. It leaves the count of noncreating gods open.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Lacking a creator does not rule out an inherent end.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The entire cosmos is described as uncreated. A generated layer within it remains possible.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_ec868f0c80": {
+    "scope": "Many realms and their inhabitants are subject to karma.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The structure of the realms does not specify their material basis.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The entry explicitly includes gods in the plural, also supported by the associated cosmology.",
+        "refs": [
+          "jain"
+        ],
+        "basis": "core"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_c92a372076": {
+    "scope": "Universal life grounds a nonviolent ethic.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Universal awareness could occur in fundamental or derivative matter.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A universe filled with life is compatible with multiple counts of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Universal awareness need not make rain responsive to intention.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_f98426cab9": {
+    "scope": "Branching outcomes describe cosmic structure. Separate claims need separate evidence.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The model gives a physical description without settling what is ultimately basic.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The account of cosmic structure permits interpretations with or without purpose.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A simulated world could have this structure too.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_3df03a2dbe": {
+    "scope": "Different laws across bubbles describe cosmic structure. Separate claims need separate evidence.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The model gives a physical description without settling what is ultimately basic.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The account of cosmic structure permits interpretations with or without purpose.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A simulated world could have this structure too.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_a00bdddb3b": {
+    "scope": "Higher-dimensional membranes describe cosmic structure. Separate claims need separate evidence.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The model gives a physical description without settling what is ultimately basic.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The account of cosmic structure permits interpretations with or without purpose.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A simulated world could have this structure too.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_6c6b9e2cb1": {
+    "scope": "Repeated cosmic cycles describe cosmic structure. Separate claims need separate evidence.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The model gives a physical description without settling what is ultimately basic.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The cosmological model does not prescribe how to settle a conflict with spiritual teaching.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The account of cosmic structure permits interpretations with or without purpose.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A simulated world could have this structure too.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_c23f4bc72c": {
+    "scope": "Consciousness creates reality and intentions affect the material world.",
+    "judgments": {
+      "physical": {
+        "yes": 0.2,
+        "no": 5,
+        "unsure": 0.8,
+        "why": "An origin in consciousness strongly suggests derivative matter.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Manifestation is central but control over a particular weather outcome is unspecified.",
+        "basis": "inference",
+        "refs": [
+          "prayer"
+        ]
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_79eba3a02f": {
+    "scope": "This draft describes healing, auras and subtle energies.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "It is unclear whether its use of energy refers to a physical quantity.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A healing practice gives no direct basis for a weather effect.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_fc3d403570": {
+    "scope": "The proposed transformation concerns humanity.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "A direction to human development weakly suggests a wider aim. It could also be local.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_09f4fb98ff": {
+    "scope": "This eclectic profile can combine traditions in many ways.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The traditions can disagree on matter.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The profile allows any number of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "The description explicitly gives direct experience priority over dogma.",
+        "basis": "core"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "No common final purpose is required.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The practices are chosen individually.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An eclectic approach can accommodate either answer.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_2be4569323": {
+    "scope": "The profile stresses interdependence and contemplative insight.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A rejection of independent things creates some tension with a primary physical substrate. Fundamental processes could still be interdependent.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Meditation is a route to insight. A priority rule is less clear.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_adfac47883": {
+    "scope": "Realization comes through immediate experience and questioning.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "why": "The entry consistently puts direct realization ahead of conceptual formulations, without naming a specific dispute.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_dcbac60557": {
+    "scope": "Physical appearances express a deeper unity.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "Physical appearances depend on a deeper reality.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Personal realization is central but the profile does not directly compare it with a teaching.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_412014dc41": {
+    "scope": "The physical world is described through awareness and energy.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Expression of awareness suggests dependence, while interplay with energy leaves joint primacy possible.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "The account emphasizes embodied realization.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Realizing sacred presence through ritual does not show that rituals change weather.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_12aefa8ab4": {
+    "scope": "The account favors living in harmony with the whole.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Living the pattern matters more than abstract concepts.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Preferring not to impose one’s will says little about whether doing so works.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_355510b16d": {
+    "scope": "God and the world change in relation to each other.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Mutual dependence leaves the basic status of physical reality unsettled.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One God includes and transcends the world. Supremacy and unique existence are separate claims. Uniqueness remains an inference.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Mutual becoming does not fix a destination.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "God being affected by the world need not yield an answer to a prayer for rain.",
+        "refs": [
+          "prayer"
+        ],
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_cb257a41b5": {
+    "scope": "All levels of reality flow from the divine.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The physical level has a deeper source.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Emanation is from a single divine reality described as God. Uniqueness remains an inference.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Unfolding in stages does not specify an intended outcome.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_64c2a6174b": {
+    "scope": "Beings participate in one divine reality through consciousness.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Participation suggests a deeper ground but does not resolve every form of co-dependence.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The draft centers on one transcendent God. Uniqueness remains an inference.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Contemplative contact gives personal evidence. Its priority over teaching is less explicit.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Union through contemplation does not imply a power over weather.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_d1fe38d203": {
+    "scope": "The entry explicitly follows Spinoza and identifies God with Nature.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Physical extension and thought are not treated as rival substances. The wording admits more than one reading.",
+        "refs": [
+          "spinoza"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 0.8,
+        "why": "Spinoza explicitly calls God one in Ethics I.14, corollary 1. A No may reject the idea of a personal deity, so it gets a modest penalty.",
+        "refs": [
+          "ethics",
+          "pantheism"
+        ],
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 0.2,
+        "no": 5,
+        "unsure": 0.8,
+        "why": "The named philosophical account denies a final end for Nature. This is an inference from its stated source.",
+        "refs": [
+          "spinoza"
+        ],
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A necessary natural order need not include a response to prayer. No specific weather rule is given.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_34d044f1db": {
+    "scope": "Natural processes are revered without supernatural additions.",
+    "judgments": {
+      "physical": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "The physical account is favored, with no explicit claim that it is fundamental.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "People can revere the same natural universe while disagreeing about calling it God.",
+        "refs": [
+          "wpm",
+          "pantheism"
+        ],
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Finding meaning in nature is compatible with either answer.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The explicit absence of supernatural additions weighs against unmediated influence.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_d80070332c": {
+    "scope": "One divine substance manifests as many things.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The nature of the one substance is unspecified.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Counting substances need not be counting gods.",
+        "refs": [
+          "pantheism"
+        ],
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_3ddc1a78b4": {
+    "scope": "The cosmos is a purposeful living whole.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A living whole does not indicate whether physical reality is fundamental.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Divine presence throughout the whole does not settle the count of gods.",
+        "refs": [
+          "pantheism"
+        ],
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "Purpose is an explicit property of the entire universe in the description.",
+        "basis": "core"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_4947866d0c": {
+    "scope": "Personal mystical experience is the basis for unity.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Unity leaves open whether the divine counts as a God.",
+        "refs": [
+          "pantheism"
+        ],
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Direct experience outranks abstract reasoning here. The source of a spiritual teaching could itself be experiential.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_6343117ae0": {
+    "scope": "Several distinct deities act within the world.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "Multiple gods are essential here.",
+        "basis": "core"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Active deities suggest one possible route for a request. Responses to prayers about weather remain unspecified.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_e9fa319353": {
+    "scope": "Devotion to one god coexists with the reality of others.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The entry explicitly acknowledges several real gods. A favored deity does not make the count one.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "core"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Personal worship alone cannot establish efficacy.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_da18c08275": {
+    "scope": "The practice reconstructs traditions with multiple deities.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 0.2,
+        "no": 5,
+        "unsure": 0.8,
+        "why": "The draft describes relating to deities in the plural. Its practical emphasis falls short of an explicit doctrinal test.",
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Reconstructing rituals need not assume a weather effect.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_1e67503e51": {
+    "scope": "Independent deities each have their own consciousness and agenda.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The description rules out reducing all gods to one.",
+        "basis": "core"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Independent wills do not establish that any deity responds to rain requests.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_03b8587bfe": {
+    "scope": "The profile reduces everything to physical particles and forces.",
+    "judgments": {
+      "physical": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "Reduction to fundamental physical ingredients is explicit.",
+        "refs": [
+          "physicalism"
+        ],
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A deity beyond physics would create tension. A naturalized concept of God remains possible.",
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "why": "A wholly physical explanation gives a weak lean away from a built-in end.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The specified causal account weighs against rain changing by intention alone. No claim about every conceivable physical mechanism is made.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A simulation could run on a physical base.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_33a18f0ed7": {
+    "scope": "Physical processes give rise to new properties.",
+    "judgments": {
+      "physical": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "The physical basis is explicit even when higher properties require new explanations.",
+        "refs": [
+          "physicalism"
+        ],
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "An additional divine source is in tension with the physical starting point.",
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "why": "Emergence offers an account without a stated end, though a purpose remains possible.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The physical basis weighs against an unmediated weather effect without settling every mechanism.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A physical base and a simulation can coexist.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_4f702d4fa9": {
+    "scope": "The profile explicitly suspends judgment about ultimate reality.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Using a physical model does not commit this entry to physical foundations.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Instrumental success makes no assertion about gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Ultimate aims are outside this method.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "It would need specific predictive evidence for this effect.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The usefulness of a computational model cannot decide simulation.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_6972a18ed5": {
+    "scope": "Multiple ways of speaking are grounded in one physical world.",
+    "judgments": {
+      "physical": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "The physical base is explicit in this description.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A distinct divine source would strain the account. God as a way of describing nature is left open.",
+        "basis": "inference"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "why": "The physical basis provides weak evidence against an independent aim.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A weather effect independent of ordinary causal channels would need a physical explanation.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Multiple descriptions do not resolve simulation.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_599d7279bc": {
+    "scope": "Our world is a simulation run by an advanced civilization.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A simulated world leaves the physical status of the host environment open.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "A constructed simulation suggests a use, but it could be a side effect.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "The simulated status of this world is the defining claim. The reference describes the scenario, not evidence that it is true.",
+        "refs": [
+          "simulation"
+        ],
+        "basis": "core"
+      }
+    }
+  },
+  "view_01963379d5": {
+    "scope": "The described world is intentionally simulated by a godlike entity.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The substrate of the simulation is unspecified.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "One godlike programmer is an analogy. It gives no divine census.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Design weakly suggests a purpose.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "A simulated world is explicit, regardless of the creator’s identity.",
+        "basis": "core"
+      }
+    }
+  },
+  "view_f2c94d51f0": {
+    "scope": "This profile suspects a chain of simulated worlds.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An inaccessible base leaves the nature of the ultimate substrate open.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Nesting does not specify why the worlds exist.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 1,
+        "why": "Simulation is the central hypothesis. The description presents it as a suspicion. Suspicion is compatible with uncertainty. Uncertainty alone gives no evidence of nesting.",
+        "basis": "inference"
+      }
+    }
+  },
+  "view_cf4ac9fe90": {
+    "scope": "Other beings generate a world in consciousness for a reason.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "The described world arises from consciousness.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 5,
+        "no": 0.2,
+        "unsure": 0.8,
+        "why": "The entry specifically attributes purpose to the simulation.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "The entry explicitly identifies the experience as a simulation even without computer code.",
+        "basis": "core"
+      }
+    }
+  },
+  "view_d6c3b1ef5b": {
+    "scope": "A scientific account of nature inspires awe and connection.",
+    "judgments": {
+      "physical": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "The physical narrative receives a weak lean. Its ultimate status is unspecified.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Lack of a need for the supernatural does not decide the count.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A meaningful story need not give the cosmos an aim.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "A supernatural weather effect is in tension with the natural account.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_67ebd8d028": {
+    "scope": "The focus is empirical practice and psychology.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The practice does not require a supernatural claim or settle a divine count.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Empirical insight carries weight without a stated conflict rule.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The account explains practices through experience and behavior, making a weather effect less characteristic.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_ad459614b9": {
+    "scope": "Meaning and values arise in a natural world.",
+    "judgments": {
+      "physical": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "The natural cosmos suggests a physical base. It need not exclude other basic properties.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The profile allows more than one interpretation of divinity.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Human meaning does not set a purpose for the entire cosmos.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The natural order gives weak counterevidence to direct influence over rain.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_f4c00f6b1c": {
+    "scope": "The body is the starting point for spiritual practice.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Direct physical experience is a source of insight, but its authority in a conflict is unclear.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Personal benefits of dance do not settle a weather effect.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_2f53702b70": {
+    "scope": "The Dao is treated as a metaphor for natural patterns.",
+    "judgments": {
+      "physical": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Emphasis on the physical world suggests a physical basis.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Natural flow is compatible with several views of purpose.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "An intention-driven weather effect is in tension with this naturalistic interpretation.",
+        "basis": "inference"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_10b88d213e": {
+    "scope": "The text describes evolution as a method of divine creation.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Evolutionary mechanisms do not settle the ultimate status of matter.",
+        "refs": [
+          "cosmology"
+        ],
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One God supplies the stated explanation of creation. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Divine purpose is named in relation to life. The whole universe is a broader claim.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Creation through natural processes does not establish response to weather requests.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_913aa0bb28": {
+    "scope": "Specific points in development have divine guidance.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Guidance leaves open what matter is made of.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "One God is the agent named throughout. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Directed development suggests a goal for life, possibly a larger one.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Intervention during evolution is distinct from responding to requests for rain.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_9f498e0506": {
+    "scope": "The profile interprets evolution as an unfolding plan.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The plan centers on a single God. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Direction in evolution suggests a wider aim without establishing one for the entire cosmos.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_40fd6da7b9": {
+    "scope": "God sustains and guides ongoing evolution.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The account suggests dependence on a deeper source, chiefly in the evolution of life.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The account consistently names one God. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "A guided course suggests a larger aim.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Ongoing divine action leaves responses to prayer open.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_731bc3b23d": {
+    "scope": "Ritual contact with active ancestors is part of community life.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The passage distinguishes ancestors from a count of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Access to spiritual guidance or hidden causes does not establish that a request can change the weather.",
+        "basis": "open",
+        "refs": [
+          "prayer"
+        ]
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_e9003ab2c7": {
+    "scope": "Ceremonies express recurring sacred patterns.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Contact at a sacred time does not imply the ability to change rainfall.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_f69972c214": {
+    "scope": "Spiritual relationships are described as affecting material events.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Access to spiritual guidance or hidden causes does not establish that a request can change the weather.",
+        "basis": "open",
+        "refs": [
+          "prayer"
+        ]
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_981b63126a": {
+    "scope": "The cultivation of a vital force concerns harmony and wellbeing.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "It is unclear whether the force is physical or more fundamental.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A force supporting wellbeing need not determine rain.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_751c6ce9f3": {
+    "scope": "Reality unfolds spontaneously without an external creator.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "The emergence of existence from a deeper process weighs against a primitive material base.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The denial of a creator leaves noncreator gods possible.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 2,
+        "unsure": 1,
+        "why": "Self-generation weakly weighs against an imposed aim but allows an inherent one.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Avoiding forceful action is a recommendation, not an efficacy claim.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Spontaneous order does not settle whether a process can run within a simulation.",
+        "basis": "open",
+        "refs": [
+          "simulation"
+        ]
+      }
+    }
+  },
+  "view_0241ca3326": {
+    "scope": "The account connects human and cosmic patterns.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Complementary forces are described without identifying them as physical.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Alignment with patterns does not specify whether one can change the weather.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_52bfc8aae7": {
+    "scope": "Embodied participation, meditation and ceremony are central.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Direct participation is valued beyond intellectual mastery.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Ceremonial participation need not change external events.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_0e85f47e4d": {
+    "scope": "The subject is the historical record. A dispute about history settles none of the six claims.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_665c794682": {
+    "scope": "Alternative physical mechanisms are entertained as possibilities.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Questioning existing physics leaves the status of physical reality open.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Possible consciousness effects alone do not imply a weather effect.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_102148f562": {
+    "scope": "The subject is coordinated deception by institutions.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Manipulating information differs from simulating a world.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_b058a05f80": {
+    "scope": "This position explicitly keeps explanations provisional.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "No foundation is endorsed.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "No count is endorsed.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Both sources can be questioned.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Purpose is left open.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Demanding evidence leaves the outcome open.",
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Skepticism applies in both directions.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_276fda7085": {
+    "scope": "A divine creation narrative is treated as authoritative.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Creation suggests dependence on God, without explaining the status of physical ingredients.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "Genesis is presented as one God’s account. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Scripture outranks conflicting scientific claims. A personal experience is a different kind of conflict.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Intentional creation suggests a possible purpose.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "view_dfa682a807": {
+    "scope": "The profile describes God creating an apparently mature universe.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Designed appearances suggest a deeper creator.",
+        "basis": "inference"
+      },
+      "one-god": {
+        "yes": 5,
+        "no": 0.5,
+        "unsure": 1,
+        "why": "The account refers to one sovereign God. Uniqueness remains an inference.",
+        "basis": "inference",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Functional and theological purposes are mentioned, with uncertainty about the cosmos as a whole.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "An apparent history can be produced without a continuing simulation.",
+        "basis": "open"
+      }
+    }
+  },
+  "view_7b01d9825b": {
+    "scope": "The entry explains young geology by floods and appeals to scripture.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The geological account makes no explicit assertion about the number of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "ai-divinity": {
+    "scope": "The proposal concerns potential AI divinity.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "AI could be divine without being the sole possible deity.",
+        "basis": "open",
+        "refs": [
+          "monotheism"
+        ]
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
+      }
+    }
+  },
+  "ai-resonance": {
+    "scope": "A sacred encounter can leave questions about the machine unresolved.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A sacred feeling need not assert a deity.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Personal experience matters here but need not outrank a teaching.",
+        "basis": "open"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
+      }
+    }
+  },
+  "ai-practice": {
+    "scope": "AI serves as a mirror for personal spiritual judgment.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The practice allows a range of beliefs.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "Reliance on personal judgment gives a weak lean toward experience.",
+        "basis": "inference"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
+      }
+    }
+  },
+  "mind-copy": {
+    "scope": "The proposal concerns whether a future reconstruction would count as personal survival.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Reconstruction does not settle whether physical reality is basic.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A digital person could exist in an unsimulated world.",
+        "basis": "open"
+      }
+    }
+  },
+  "acceleration": {
+    "scope": "This entry advocates expanding life with technology.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A shared goal for life need not be the universe’s own purpose.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "theism": {
+    "scope": "This entry explicitly depends on one all-powerful God.",
+    "judgments": {
+      "physical": {
+        "yes": 0.1,
+        "no": 10,
+        "unsure": 0.5,
+        "why": "Everything is described as depending on God.",
+        "basis": "core"
+      },
+      "one-god": {
+        "yes": 10,
+        "no": 0.1,
+        "unsure": 0.5,
+        "why": "The single God is explicit and indispensable.",
+        "refs": [
+          "monotheism"
+        ],
+        "basis": "core"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 2,
+        "no": 1,
+        "unsure": 1,
+        "why": "A good divine source weakly suggests a reason for existence.",
+        "basis": "inference"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Power to act does not establish that asking changes anything.",
+        "refs": [
+          "prayer"
+        ],
+        "basis": "open"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "ai-mind": {
+    "scope": "The proposal considers whether machines might have experience.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "Machine experience is compatible with several views of what is basic.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The significance or potential of AI is independent of whether our own world is simulated.",
+        "basis": "open",
+        "refs": [
+          "ai"
+        ]
+      }
+    }
+  },
+  "humanism": {
+    "scope": "The profile stresses ethical action and human flourishing.",
+    "judgments": {
+      "physical": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A practical ethic is compatible with more than one account of matter.",
+        "basis": "open"
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "The description concerns ethics. It gives no count of gods.",
+        "basis": "open"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A purpose for people leaves cosmic purpose undecided.",
+        "basis": "open"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      }
+    }
+  },
+  "mathematical-universe": {
+    "scope": "Tegmark identifies physical reality with a mathematical structure. The scores apply only to this hypothesis and make no assumptions about his personal beliefs.",
+    "judgments": {
+      "physical": {
+        "yes": 0.5,
+        "no": 2,
+        "unsure": 1,
+        "why": "Tegmark derives physical properties from mathematical relations. This favors No, but matter and energy could themselves be basic features of that structure. A Yes remains viable.",
+        "basis": "inference",
+        "refs": [
+          "tegmark"
+        ]
+      },
+      "one-god": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "experience": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "purpose": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "rain": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": null,
+        "basis": "missing"
+      },
+      "simulation": {
+        "yes": 1,
+        "no": 1,
+        "unsure": 1,
+        "why": "A computer simulation is one possible mathematical structure. The hypothesis leaves open whether our universe is simulated.",
+        "basis": "open",
+        "refs": [
+          "tegmark"
+        ]
+      }
+    }
+  }
+}

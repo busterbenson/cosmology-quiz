@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171932">
+<title>Constellation Lab · V3</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><div class="line wrap"><h1>✧ Constellation Lab <small>V3</small></h1><div>Question bank · Editorial audit</div></div></header>
+<main class="wrap">
+<p><a href="interview.html">Try the adaptive interview · multiple choice and select all</a></p>
+<section><div class="line"><h2 id="bank"></h2><a id="switch"></a></div>
+<p id="limits" class="minor"></p>
+<label>Compare by <select id="order">
+<option value="weak">Minimum exits</option><option value="reach">Minimum movement</option>
+<option value="separate">Live pair separation</option><option value="gaps">Newly reaching both thresholds</option>
+<option value="splits">Previously indistinguishable pairs split</option></select></label>
+</section>
+<div id="stage" aria-live="polite">Loading the question bank…</div>
+<section id="audit">
+<div class="line"><h2>Inspect the scores</h2><button id="export">Export audit CSV</button></div>
+<div class="tools">
+<input aria-label="Search cosmologies" id="find" type="search" placeholder="Search by name or family">
+<select aria-label="Filter scores" id="filter">
+<option value="all">All cosmologies</option><option value="gaps">Newly reaching both thresholds</option><option value="active">Changes on any answer</option><option value="unsure">Changes on Unsure</option>
+<option value="outY">Newly out on Yes</option><option value="outN">Newly out on No</option>
+<option value="backY">Back on Yes</option><option value="backN">Back on No</option>
+<option value="boostY">Boosted on Yes</option><option value="boostN">Boosted on No</option>
+<option value="open">Yes and No both possible</option><option value="missing">Insufficient evidence</option>
+<option value="flat">Neutral across this bank</option><option value="proposal">Proposals only</option>
+</select><span class="minor" id="count" aria-live="polite"></span></div>
+<p class="minor">Select a name to see all judgments, notes and sources. Scores start at 1. The three previews include previous answers.</p>
+<div id="records"></div>
+</section>
+<dialog id="detail" aria-label="Worldview evidence"><form method="dialog"><button>Close</button></form><div id="content"></div></dialog>
+</main><footer class="wrap">V3 research draft · Compatibility scores are independent and can recover. These are editorial judgments, not probabilities.</footer>
+<script type="module" src="lab.mjs"></script>
+</body></html>
